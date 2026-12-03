@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-page-lang="en" data-language-counterpart="../benchmarks.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local benchmarks — Yuzuha documentation</title>
+  <meta name="description" content="Yuzuha static documentation 0.9.0.">
+  <meta name="theme-color" content="#14120b">
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('yuzuha-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+      else root.removeAttribute('data-theme');
+      const storedLanguage = localStorage.getItem('yuzuha-language');
+      const systemLanguage = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const wantedLanguage = storedLanguage === 'pt' || storedLanguage === 'en' ? storedLanguage : systemLanguage;
+      if (wantedLanguage !== root.dataset.pageLang && root.dataset.languageCounterpart) {
+        location.replace(new URL(root.dataset.languageCounterpart, location.href).href);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../index.html" aria-label="Yuzuha, início">
+        <img class="brand-mark" src="../../assets/logo.svg" alt="" width="28" height="28">
+        <span>yuzuha</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../../docs/en/quickstart.html">Get started</a>
+        <a href="../../docs/en/functions/functions.html">Functions</a>
+        <a href="../../docs/en/integrations.html">Resources</a>
+        <a href="../../docs/en/changelog.html">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action" type="button" data-copy="npm install yuzuha@0.9.0" data-copied-label="Copied" data-adopt>Adopt</button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="docs-main shell">
+    <div class="docs-layout has-toc">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <details open>
+          <summary>Documentation</summary>
+          <nav><section><h2>Get started</h2><div><a href="index.html">Overview</a><a href="quickstart.html">Quickstart: your first bot in JavaScript or TypeScript</a><a href="cookbook.html">Cookbook</a><a href="tutorials/first-command.html">First command: create and test `!hello`</a><a href="tutorials/function-mode.html">Function mode: write your first script</a><a href="tutorials/data.html">Per-server data: a counter with atomic increments</a><a href="tutorials/testing.html">Test a command without a token</a></div></section><section><h2>Native API</h2><div><a href="native.html">Main guide: bots in JavaScript and TypeScript</a><a href="framework.html">JS/TS framework</a><a href="api.html">Public API</a><a href="events.html">Events in function mode</a><a href="storage.html">State, failures, and execution</a><a href="scheduler.html">Scheduled tasks</a><a href="http.html">HTTP</a><a href="embeds.html">Embeds and messages</a><a href="bot-bases.html">Bot bases</a></div></section><section><h2>Function mode</h2><div><a href="functions/index.html">Function mode (optional)</a><a href="functions/language.html">Function mode: scripting language</a><a href="functions/functions.html">Function reference</a><a href="functions/language-extensions.html">Loops and data operations</a><a href="functions/function-gaps.html">Safe coverage and exclusions</a><a href="functions/sdk-values.html">SDK values in function mode</a></div></section><section><h2>Functions</h2><div class="sidebar-function-groups"><details class="sidebar-function-category">
+  <summary>Context</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/context/index.html">Overview</a>
+    <a href="functions/reference/context/arg.html">$arg</a><a href="functions/reference/context/authorID.html">$authorID</a><a href="functions/reference/context/authorName.html">$authorName</a><a href="functions/reference/context/botID.html">$botID</a><a href="functions/reference/context/caseID.html">$caseID</a><a href="functions/reference/context/channelID.html">$channelID</a><a href="functions/reference/context/guildID.html">$guildID</a><a href="functions/reference/context/help.html">$help</a><a href="functions/reference/context/mentioned.html">$mentioned</a><a href="functions/reference/context/message.html">$message</a><a href="functions/reference/context/messageID.html">$messageID</a><a href="functions/reference/context/messageSlice.html">$messageSlice</a><a href="functions/reference/context/ping.html">$ping</a><a href="functions/reference/context/username.html">$username</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Flow</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/flow/index.html">Overview</a>
+    <a href="functions/reference/flow/get.html">$get</a><a href="functions/reference/flow/if.html">$if</a><a href="functions/reference/flow/let.html">$let</a><a href="functions/reference/flow/stop.html">$stop</a><a href="functions/reference/flow/throw.html">$throw</a><a href="functions/reference/flow/try.html">$try</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Guards</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/guards/index.html">Overview</a>
+    <a href="functions/reference/guards/cooldown.html">$cooldown</a><a href="functions/reference/guards/onlyBotPerms.html">$onlyBotPerms</a><a href="functions/reference/guards/onlyIf.html">$onlyIf</a><a href="functions/reference/guards/onlyPerms.html">$onlyPerms</a><a href="functions/reference/guards/requireBotReady.html">$requireBotReady</a><a href="functions/reference/guards/requireGuild.html">$requireGuild</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Values</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/values/index.html">Overview</a>
+    <a href="functions/reference/values/and.html">$and</a><a href="functions/reference/values/eq.html">$eq</a><a href="functions/reference/values/join.html">$join</a><a href="functions/reference/values/length.html">$length</a><a href="functions/reference/values/lowercase.html">$lowercase</a><a href="functions/reference/values/math.html">$math</a><a href="functions/reference/values/ne.html">$ne</a><a href="functions/reference/values/not.html">$not</a><a href="functions/reference/values/or.html">$or</a><a href="functions/reference/values/prop.html">$prop</a><a href="functions/reference/values/random.html">$random</a><a href="functions/reference/values/replace.html">$replace</a><a href="functions/reference/values/timestamp.html">$timestamp</a><a href="functions/reference/values/trim.html">$trim</a><a href="functions/reference/values/uppercase.html">$uppercase</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Messages</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/messages/index.html">Overview</a>
+    <a href="functions/reference/messages/acknowledgePins.html">$acknowledgePins</a><a href="functions/reference/messages/attachment.html">$attachment</a><a href="functions/reference/messages/bulkDelete.html">$bulkDelete</a><a href="functions/reference/messages/bulkDeleteMyMessages.html">$bulkDeleteMyMessages</a><a href="functions/reference/messages/bulkFetchMessages.html">$bulkFetchMessages</a><a href="functions/reference/messages/cachedMessage.html">$cachedMessage</a><a href="functions/reference/messages/clearReactions.html">$clearReactions</a><a href="functions/reference/messages/clearReadState.html">$clearReadState</a><a href="functions/reference/messages/createDM.html">$createDM</a><a href="functions/reference/messages/crosspost.html">$crosspost</a><a href="functions/reference/messages/crosspostSource.html">$crosspostSource</a><a href="functions/reference/messages/deleteAttachment.html">$deleteAttachment</a><a href="functions/reference/messages/deleteMessage.html">$deleteMessage</a><a href="functions/reference/messages/dm.html">$dm</a><a href="functions/reference/messages/editMessage.html">$editMessage</a><a href="functions/reference/messages/fetchMessage.html">$fetchMessage</a><a href="functions/reference/messages/fileBase64.html">$fileBase64</a><a href="functions/reference/messages/forward.html">$forward</a><a href="functions/reference/messages/messageOptions.html">$messageOptions</a><a href="functions/reference/messages/messages.html">$messages</a><a href="functions/reference/messages/pin.html">$pin</a><a href="functions/reference/messages/pinnedMessages.html">$pinnedMessages</a><a href="functions/reference/messages/pinnedMessagesPage.html">$pinnedMessagesPage</a><a href="functions/reference/messages/preloadMessages.html">$preloadMessages</a><a href="functions/reference/messages/purgeMessages.html">$purgeMessages</a><a href="functions/reference/messages/react.html">$react</a><a href="functions/reference/messages/reactionInfo.html">$reactionInfo</a><a href="functions/reference/messages/reactionUsers.html">$reactionUsers</a><a href="functions/reference/messages/reactionUsersPage.html">$reactionUsersPage</a><a href="functions/reference/messages/refreshAttachmentUrls.html">$refreshAttachmentUrls</a><a href="functions/reference/messages/removeReaction.html">$removeReaction</a><a href="functions/reference/messages/reply.html">$reply</a><a href="functions/reference/messages/searchMessages.html">$searchMessages</a><a href="functions/reference/messages/searchMessagesAdvanced.html">$searchMessagesAdvanced</a><a href="functions/reference/messages/sendAttachments.html">$sendAttachments</a><a href="functions/reference/messages/sendFileBase64.html">$sendFileBase64</a><a href="functions/reference/messages/sendFiles.html">$sendFiles</a><a href="functions/reference/messages/sendMessage.html">$sendMessage</a><a href="functions/reference/messages/unpin.html">$unpin</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Embeds</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/embeds/index.html">Overview</a>
+    <a href="functions/reference/embeds/addEmbed.html">$addEmbed</a><a href="functions/reference/embeds/addField.html">$addField</a><a href="functions/reference/embeds/author.html">$author</a><a href="functions/reference/embeds/color.html">$color</a><a href="functions/reference/embeds/description.html">$description</a><a href="functions/reference/embeds/editField.html">$editField</a><a href="functions/reference/embeds/embed.html">$embed</a><a href="functions/reference/embeds/embedFromObject.html">$embedFromObject</a><a href="functions/reference/embeds/embeds.html">$embeds</a><a href="functions/reference/embeds/embedTimestamp.html">$embedTimestamp</a><a href="functions/reference/embeds/field.html">$field</a><a href="functions/reference/embeds/fields.html">$fields</a><a href="functions/reference/embeds/footer.html">$footer</a><a href="functions/reference/embeds/footerIcon.html">$footerIcon</a><a href="functions/reference/embeds/image.html">$image</a><a href="functions/reference/embeds/imageAlt.html">$imageAlt</a><a href="functions/reference/embeds/removeField.html">$removeField</a><a href="functions/reference/embeds/thumbnail.html">$thumbnail</a><a href="functions/reference/embeds/thumbnailAlt.html">$thumbnailAlt</a><a href="functions/reference/embeds/title.html">$title</a><a href="functions/reference/embeds/url.html">$url</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Moderation</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/moderation/index.html">Overview</a>
+    <a href="functions/reference/moderation/ban.html">$ban</a><a href="functions/reference/moderation/deafenMember.html">$deafenMember</a><a href="functions/reference/moderation/kick.html">$kick</a><a href="functions/reference/moderation/modBan.html">$modBan</a><a href="functions/reference/moderation/modDeafenMember.html">$modDeafenMember</a><a href="functions/reference/moderation/modKick.html">$modKick</a><a href="functions/reference/moderation/modMoveMember.html">$modMoveMember</a><a href="functions/reference/moderation/modMuteMember.html">$modMuteMember</a><a href="functions/reference/moderation/modTimeout.html">$modTimeout</a><a href="functions/reference/moderation/modUnban.html">$modUnban</a><a href="functions/reference/moderation/moveMember.html">$moveMember</a><a href="functions/reference/moderation/muteMember.html">$muteMember</a><a href="functions/reference/moderation/timeout.html">$timeout</a><a href="functions/reference/moderation/unban.html">$unban</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Storage</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/storage/index.html">Overview</a>
+    <a href="functions/reference/storage/case.html">$case</a><a href="functions/reference/storage/dataTransaction.html">$dataTransaction</a><a href="functions/reference/storage/deleteGuildVar.html">$deleteGuildVar</a><a href="functions/reference/storage/deleteUserVar.html">$deleteUserVar</a><a href="functions/reference/storage/deleteVar.html">$deleteVar</a><a href="functions/reference/storage/expireGuildVar.html">$expireGuildVar</a><a href="functions/reference/storage/expireUserVar.html">$expireUserVar</a><a href="functions/reference/storage/expireVar.html">$expireVar</a><a href="functions/reference/storage/getGuildVar.html">$getGuildVar</a><a href="functions/reference/storage/getUserVar.html">$getUserVar</a><a href="functions/reference/storage/getVar.html">$getVar</a><a href="functions/reference/storage/queryVars.html">$queryVars</a><a href="functions/reference/storage/setGuildVar.html">$setGuildVar</a><a href="functions/reference/storage/setUserVar.html">$setUserVar</a><a href="functions/reference/storage/setVar.html">$setVar</a><a href="functions/reference/storage/ttlGuildVar.html">$ttlGuildVar</a><a href="functions/reference/storage/ttlUserVar.html">$ttlUserVar</a><a href="functions/reference/storage/ttlVar.html">$ttlVar</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Users</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/users/index.html">Overview</a>
+    <a href="functions/reference/users/applyForDiscovery.html">$applyForDiscovery</a><a href="functions/reference/users/auditLogs.html">$auditLogs</a><a href="functions/reference/users/avatar.html">$avatar</a><a href="functions/reference/users/banInfo.html">$banInfo</a><a href="functions/reference/users/bans.html">$bans</a><a href="functions/reference/users/channelCounts.html">$channelCounts</a><a href="functions/reference/users/deleteMyMessages.html">$deleteMyMessages</a><a href="functions/reference/users/discoveryStatus.html">$discoveryStatus</a><a href="functions/reference/users/displayName.html">$displayName</a><a href="functions/reference/users/editDiscoveryApplication.html">$editDiscoveryApplication</a><a href="functions/reference/users/editGuild.html">$editGuild</a><a href="functions/reference/users/editMember.html">$editMember</a><a href="functions/reference/users/guild.html">$guild</a><a href="functions/reference/users/guildBanner.html">$guildBanner</a><a href="functions/reference/users/guildCounts.html">$guildCounts</a><a href="functions/reference/users/guildFeatures.html">$guildFeatures</a><a href="functions/reference/users/guildIcon.html">$guildIcon</a><a href="functions/reference/users/guildMe.html">$guildMe</a><a href="functions/reference/users/leaveGuild.html">$leaveGuild</a><a href="functions/reference/users/member.html">$member</a><a href="functions/reference/users/memberCount.html">$memberCount</a><a href="functions/reference/users/members.html">$members</a><a href="functions/reference/users/nickname.html">$nickname</a><a href="functions/reference/users/searchMembers.html">$searchMembers</a><a href="functions/reference/users/selfGuilds.html">$selfGuilds</a><a href="functions/reference/users/selfLeaveGuild.html">$selfLeaveGuild</a><a href="functions/reference/users/selfUser.html">$selfUser</a><a href="functions/reference/users/setActivity.html">$setActivity</a><a href="functions/reference/users/setPresence.html">$setPresence</a><a href="functions/reference/users/setStatus.html">$setStatus</a><a href="functions/reference/users/transferOwnership.html">$transferOwnership</a><a href="functions/reference/users/user.html">$user</a><a href="functions/reference/users/userBanner.html">$userBanner</a><a href="functions/reference/users/userCreated.html">$userCreated</a><a href="functions/reference/users/userProfile.html">$userProfile</a><a href="functions/reference/users/withdrawDiscoveryApplication.html">$withdrawDiscoveryApplication</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Roles</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/roles/index.html">Overview</a>
+    <a href="functions/reference/roles/addRole.html">$addRole</a><a href="functions/reference/roles/createRole.html">$createRole</a><a href="functions/reference/roles/deleteRole.html">$deleteRole</a><a href="functions/reference/roles/editRole.html">$editRole</a><a href="functions/reference/roles/hasRole.html">$hasRole</a><a href="functions/reference/roles/moveRole.html">$moveRole</a><a href="functions/reference/roles/removeRole.html">$removeRole</a><a href="functions/reference/roles/resetRoleHoistPositions.html">$resetRoleHoistPositions</a><a href="functions/reference/roles/role.html">$role</a><a href="functions/reference/roles/roleHasPermission.html">$roleHasPermission</a><a href="functions/reference/roles/roles.html">$roles</a><a href="functions/reference/roles/setMemberRoles.html">$setMemberRoles</a><a href="functions/reference/roles/setRoleHoistPositions.html">$setRoleHoistPositions</a><a href="functions/reference/roles/setRolePositions.html">$setRolePositions</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Channels</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/channels/index.html">Overview</a>
+    <a href="functions/reference/channels/addRecipient.html">$addRecipient</a><a href="functions/reference/channels/announcementFollowerStats.html">$announcementFollowerStats</a><a href="functions/reference/channels/canSend.html">$canSend</a><a href="functions/reference/channels/channel.html">$channel</a><a href="functions/reference/channels/channelPerms.html">$channelPerms</a><a href="functions/reference/channels/channelPermsOf.html">$channelPermsOf</a><a href="functions/reference/channels/channelPostData.html">$channelPostData</a><a href="functions/reference/channels/channelRtcRegions.html">$channelRtcRegions</a><a href="functions/reference/channels/channels.html">$channels</a><a href="functions/reference/channels/channelSlowmode.html">$channelSlowmode</a><a href="functions/reference/channels/createChannel.html">$createChannel</a><a href="functions/reference/channels/createLinkChannel.html">$createLinkChannel</a><a href="functions/reference/channels/deleteChannel.html">$deleteChannel</a><a href="functions/reference/channels/deleteChannelOverwrite.html">$deleteChannelOverwrite</a><a href="functions/reference/channels/editChannel.html">$editChannel</a><a href="functions/reference/channels/editLinkChannel.html">$editLinkChannel</a><a href="functions/reference/channels/fetchSlowmode.html">$fetchSlowmode</a><a href="functions/reference/channels/followAnnouncement.html">$followAnnouncement</a><a href="functions/reference/channels/moveChannel.html">$moveChannel</a><a href="functions/reference/channels/removeRecipient.html">$removeRecipient</a><a href="functions/reference/channels/rtcRegions.html">$rtcRegions</a><a href="functions/reference/channels/sendTyping.html">$sendTyping</a><a href="functions/reference/channels/setCategory.html">$setCategory</a><a href="functions/reference/channels/setChannelPositions.html">$setChannelPositions</a><a href="functions/reference/channels/setContentWarning.html">$setContentWarning</a><a href="functions/reference/channels/setDefaultForumLayout.html">$setDefaultForumLayout</a><a href="functions/reference/channels/slowmode.html">$slowmode</a><a href="functions/reference/channels/typing.html">$typing</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Collectors</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/collectors/index.html">Overview</a>
+    <a href="functions/reference/collectors/awaitMessage.html">$awaitMessage</a><a href="functions/reference/collectors/awaitReaction.html">$awaitReaction</a><a href="functions/reference/collectors/collectMessages.html">$collectMessages</a><a href="functions/reference/collectors/collectReactions.html">$collectReactions</a><a href="functions/reference/collectors/confirm.html">$confirm</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Webhooks</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/webhooks/index.html">Overview</a>
+    <a href="functions/reference/webhooks/createWebhook.html">$createWebhook</a><a href="functions/reference/webhooks/deleteWebhook.html">$deleteWebhook</a><a href="functions/reference/webhooks/deleteWebhookMessage.html">$deleteWebhookMessage</a><a href="functions/reference/webhooks/editWebhook.html">$editWebhook</a><a href="functions/reference/webhooks/editWebhookMessage.html">$editWebhookMessage</a><a href="functions/reference/webhooks/fetchWebhookMessage.html">$fetchWebhookMessage</a><a href="functions/reference/webhooks/sendWebhook.html">$sendWebhook</a><a href="functions/reference/webhooks/webhookInfo.html">$webhookInfo</a><a href="functions/reference/webhooks/webhooks.html">$webhooks</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Expressions</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/expressions/index.html">Overview</a>
+    <a href="functions/reference/expressions/cloneEmoji.html">$cloneEmoji</a><a href="functions/reference/expressions/cloneSticker.html">$cloneSticker</a><a href="functions/reference/expressions/createEmoji.html">$createEmoji</a><a href="functions/reference/expressions/createEmojisBulk.html">$createEmojisBulk</a><a href="functions/reference/expressions/createSticker.html">$createSticker</a><a href="functions/reference/expressions/createStickersBulk.html">$createStickersBulk</a><a href="functions/reference/expressions/deleteEmoji.html">$deleteEmoji</a><a href="functions/reference/expressions/deleteSticker.html">$deleteSticker</a><a href="functions/reference/expressions/editEmoji.html">$editEmoji</a><a href="functions/reference/expressions/editSticker.html">$editSticker</a><a href="functions/reference/expressions/emoji.html">$emoji</a><a href="functions/reference/expressions/emojis.html">$emojis</a><a href="functions/reference/expressions/sticker.html">$sticker</a><a href="functions/reference/expressions/stickers.html">$stickers</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Threads</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/threads/index.html">Overview</a>
+    <a href="functions/reference/threads/activeThreads.html">$activeThreads</a><a href="functions/reference/threads/addThreadMember.html">$addThreadMember</a><a href="functions/reference/threads/archivedThreads.html">$archivedThreads</a><a href="functions/reference/threads/archiveThread.html">$archiveThread</a><a href="functions/reference/threads/createThread.html">$createThread</a><a href="functions/reference/threads/editThread.html">$editThread</a><a href="functions/reference/threads/editThreadDefaults.html">$editThreadDefaults</a><a href="functions/reference/threads/editThreadSelf.html">$editThreadSelf</a><a href="functions/reference/threads/forumPost.html">$forumPost</a><a href="functions/reference/threads/joinThread.html">$joinThread</a><a href="functions/reference/threads/leaveThread.html">$leaveThread</a><a href="functions/reference/threads/lockThread.html">$lockThread</a><a href="functions/reference/threads/removeThreadMember.html">$removeThreadMember</a><a href="functions/reference/threads/searchThreads.html">$searchThreads</a><a href="functions/reference/threads/threadInfo.html">$threadInfo</a><a href="functions/reference/threads/threadMember.html">$threadMember</a><a href="functions/reference/threads/threadMembers.html">$threadMembers</a><a href="functions/reference/threads/unarchiveThread.html">$unarchiveThread</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Invites</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/invites/index.html">Overview</a>
+    <a href="functions/reference/invites/createInvite.html">$createInvite</a><a href="functions/reference/invites/deleteInvite.html">$deleteInvite</a><a href="functions/reference/invites/invite.html">$invite</a><a href="functions/reference/invites/inviteInfo.html">$inviteInfo</a><a href="functions/reference/invites/invites.html">$invites</a><a href="functions/reference/invites/setVanity.html">$setVanity</a><a href="functions/reference/invites/vanity.html">$vanity</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Language</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/language/index.html">Overview</a>
+    <a href="functions/reference/language/abs.html">$abs</a><a href="functions/reference/language/array.html">$array</a><a href="functions/reference/language/arrayChunk.html">$arrayChunk</a><a href="functions/reference/language/arrayConcat.html">$arrayConcat</a><a href="functions/reference/language/arrayDifference.html">$arrayDifference</a><a href="functions/reference/language/arrayEvery.html">$arrayEvery</a><a href="functions/reference/language/arrayFilter.html">$arrayFilter</a><a href="functions/reference/language/arrayFind.html">$arrayFind</a><a href="functions/reference/language/arrayFlat.html">$arrayFlat</a><a href="functions/reference/language/arrayGet.html">$arrayGet</a><a href="functions/reference/language/arrayIncludes.html">$arrayIncludes</a><a href="functions/reference/language/arrayIndexOf.html">$arrayIndexOf</a><a href="functions/reference/language/arrayIntersection.html">$arrayIntersection</a><a href="functions/reference/language/arrayJoin.html">$arrayJoin</a><a href="functions/reference/language/arrayLength.html">$arrayLength</a><a href="functions/reference/language/arrayMap.html">$arrayMap</a><a href="functions/reference/language/arrayPush.html">$arrayPush</a><a href="functions/reference/language/arrayReduce.html">$arrayReduce</a><a href="functions/reference/language/arrayReverse.html">$arrayReverse</a><a href="functions/reference/language/arraySlice.html">$arraySlice</a><a href="functions/reference/language/arraySome.html">$arraySome</a><a href="functions/reference/language/arraySort.html">$arraySort</a><a href="functions/reference/language/arraySortBy.html">$arraySortBy</a><a href="functions/reference/language/arraySortWith.html">$arraySortWith</a><a href="functions/reference/language/arrayUnion.html">$arrayUnion</a><a href="functions/reference/language/arrayUnique.html">$arrayUnique</a><a href="functions/reference/language/break.html">$break</a><a href="functions/reference/language/caseCount.html">$caseCount</a><a href="functions/reference/language/caseList.html">$caseList</a><a href="functions/reference/language/ceil.html">$ceil</a><a href="functions/reference/language/clamp.html">$clamp</a><a href="functions/reference/language/continue.html">$continue</a><a href="functions/reference/language/date.html">$date</a><a href="functions/reference/language/decimal.html">$decimal</a><a href="functions/reference/language/decimalCompare.html">$decimalCompare</a><a href="functions/reference/language/decimalRound.html">$decimalRound</a><a href="functions/reference/language/endsWith.html">$endsWith</a><a href="functions/reference/language/escapeMarkdown.html">$escapeMarkdown</a><a href="functions/reference/language/fixed.html">$fixed</a><a href="functions/reference/language/floor.html">$floor</a><a href="functions/reference/language/forEach.html">$forEach</a><a href="functions/reference/language/formatBytes.html">$formatBytes</a><a href="functions/reference/language/formatNumber.html">$formatNumber</a><a href="functions/reference/language/fromBase.html">$fromBase</a><a href="functions/reference/language/hasProp.html">$hasProp</a><a href="functions/reference/language/includes.html">$includes</a><a href="functions/reference/language/incrementGuildVar.html">$incrementGuildVar</a><a href="functions/reference/language/incrementUserVar.html">$incrementUserVar</a><a href="functions/reference/language/incrementVar.html">$incrementVar</a><a href="functions/reference/language/jsonDecode.html">$jsonDecode</a><a href="functions/reference/language/jsonDelete.html">$jsonDelete</a><a href="functions/reference/language/jsonEncode.html">$jsonEncode</a><a href="functions/reference/language/jsonEntries.html">$jsonEntries</a><a href="functions/reference/language/jsonGet.html">$jsonGet</a><a href="functions/reference/language/jsonKeys.html">$jsonKeys</a><a href="functions/reference/language/jsonMerge.html">$jsonMerge</a><a href="functions/reference/language/jsonSet.html">$jsonSet</a><a href="functions/reference/language/jsonValues.html">$jsonValues</a><a href="functions/reference/language/loopAccumulator.html">$loopAccumulator</a><a href="functions/reference/language/loopIndex.html">$loopIndex</a><a href="functions/reference/language/loopValue.html">$loopValue</a><a href="functions/reference/language/mention.html">$mention</a><a href="functions/reference/language/object.html">$object</a><a href="functions/reference/language/padEnd.html">$padEnd</a><a href="functions/reference/language/padStart.html">$padStart</a><a href="functions/reference/language/paginate.html">$paginate</a><a href="functions/reference/language/parseDate.html">$parseDate</a><a href="functions/reference/language/percent.html">$percent</a><a href="functions/reference/language/pullGuildVar.html">$pullGuildVar</a><a href="functions/reference/language/pullUserVar.html">$pullUserVar</a><a href="functions/reference/language/pullVar.html">$pullVar</a><a href="functions/reference/language/pushGuildVar.html">$pushGuildVar</a><a href="functions/reference/language/pushUserVar.html">$pushUserVar</a><a href="functions/reference/language/pushVar.html">$pushVar</a><a href="functions/reference/language/range.html">$range</a><a href="functions/reference/language/regexMatch.html">$regexMatch</a><a href="functions/reference/language/regexReplace.html">$regexReplace</a><a href="functions/reference/language/regexTest.html">$regexTest</a><a href="functions/reference/language/relativeTime.html">$relativeTime</a><a href="functions/reference/language/repeat.html">$repeat</a><a href="functions/reference/language/repeatText.html">$repeatText</a><a href="functions/reference/language/round.html">$round</a><a href="functions/reference/language/setGuildVarPath.html">$setGuildVarPath</a><a href="functions/reference/language/setUserVarPath.html">$setUserVarPath</a><a href="functions/reference/language/setVarPath.html">$setVarPath</a><a href="functions/reference/language/sliceText.html">$sliceText</a><a href="functions/reference/language/sortLeft.html">$sortLeft</a><a href="functions/reference/language/sortRight.html">$sortRight</a><a href="functions/reference/language/split.html">$split</a><a href="functions/reference/language/startsWith.html">$startsWith</a><a href="functions/reference/language/toBase.html">$toBase</a><a href="functions/reference/language/truncate.html">$truncate</a><a href="functions/reference/language/while.html">$while</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Scheduling</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/schedule/index.html">Overview</a>
+    <a href="functions/reference/schedule/editSchedule.html">$editSchedule</a><a href="functions/reference/schedule/failedSchedules.html">$failedSchedules</a><a href="functions/reference/schedule/pauseSchedule.html">$pauseSchedule</a><a href="functions/reference/schedule/resumeSchedule.html">$resumeSchedule</a><a href="functions/reference/schedule/retrySchedule.html">$retrySchedule</a><a href="functions/reference/schedule/schedule.html">$schedule</a><a href="functions/reference/schedule/scheduleCron.html">$scheduleCron</a><a href="functions/reference/schedule/scheduleEvery.html">$scheduleEvery</a><a href="functions/reference/schedule/scheduleHistory.html">$scheduleHistory</a><a href="functions/reference/schedule/schedules.html">$schedules</a><a href="functions/reference/schedule/unschedule.html">$unschedule</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Network</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/network/index.html">Overview</a>
+    <a href="functions/reference/network/http.html">$http</a><a href="functions/reference/network/httpChunk.html">$httpChunk</a><a href="functions/reference/network/httpChunkIndex.html">$httpChunkIndex</a><a href="functions/reference/network/httpJson.html">$httpJson</a><a href="functions/reference/network/httpMultipart.html">$httpMultipart</a><a href="functions/reference/network/httpStream.html">$httpStream</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canvas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/canvas/index.html">Overview</a>
+    <a href="functions/reference/canvas/canvasAvatar.html">$canvasAvatar</a><a href="functions/reference/canvas/canvasBadges.html">$canvasBadges</a><a href="functions/reference/canvas/canvasCircle.html">$canvasCircle</a><a href="functions/reference/canvas/canvasCreate.html">$canvasCreate</a><a href="functions/reference/canvas/canvasDispose.html">$canvasDispose</a><a href="functions/reference/canvas/canvasFont.html">$canvasFont</a><a href="functions/reference/canvas/canvasImage.html">$canvasImage</a><a href="functions/reference/canvas/canvasLine.html">$canvasLine</a><a href="functions/reference/canvas/canvasProgress.html">$canvasProgress</a><a href="functions/reference/canvas/canvasRect.html">$canvasRect</a><a href="functions/reference/canvas/canvasSend.html">$canvasSend</a><a href="functions/reference/canvas/canvasText.html">$canvasText</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Events</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/events/index.html">Overview</a>
+    <a href="functions/reference/events/eventChannelID.html">$eventChannelID</a><a href="functions/reference/events/eventContent.html">$eventContent</a><a href="functions/reference/events/eventData.html">$eventData</a><a href="functions/reference/events/eventEmoji.html">$eventEmoji</a><a href="functions/reference/events/eventErrorCode.html">$eventErrorCode</a><a href="functions/reference/events/eventErrorMessage.html">$eventErrorMessage</a><a href="functions/reference/events/eventGuildID.html">$eventGuildID</a><a href="functions/reference/events/eventMessageID.html">$eventMessageID</a><a href="functions/reference/events/eventName.html">$eventName</a><a href="functions/reference/events/eventOldContent.html">$eventOldContent</a><a href="functions/reference/events/eventUserID.html">$eventUserID</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>SDK</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/sdk/index.html">Overview</a>
+    <a href="functions/reference/sdk/cdnURL.html">$cdnURL</a><a href="functions/reference/sdk/flags.html">$flags</a><a href="functions/reference/sdk/instanceValue.html">$instanceValue</a><a href="functions/reference/sdk/inviteURL.html">$inviteURL</a><a href="functions/reference/sdk/sdkCacheLimit.html">$sdkCacheLimit</a><a href="functions/reference/sdk/sdkCollection.html">$sdkCollection</a><a href="functions/reference/sdk/sdkConstant.html">$sdkConstant</a><a href="functions/reference/sdk/sdkError.html">$sdkError</a><a href="functions/reference/sdk/sdkFormat.html">$sdkFormat</a><a href="functions/reference/sdk/sdkParse.html">$sdkParse</a><a href="functions/reference/sdk/snowflake.html">$snowflake</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Instance</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/instance/index.html">Overview</a>
+    <a href="functions/reference/instance/applicationInfo.html">$applicationInfo</a><a href="functions/reference/instance/botReadiness.html">$botReadiness</a><a href="functions/reference/instance/discoveryCategories.html">$discoveryCategories</a><a href="functions/reference/instance/emojiMetadata.html">$emojiMetadata</a><a href="functions/reference/instance/emojiSource.html">$emojiSource</a><a href="functions/reference/instance/experiments.html">$experiments</a><a href="functions/reference/instance/gatewayInfo.html">$gatewayInfo</a><a href="functions/reference/instance/instanceBadges.html">$instanceBadges</a><a href="functions/reference/instance/instanceInfo.html">$instanceInfo</a><a href="functions/reference/instance/oauthApplications.html">$oauthApplications</a><a href="functions/reference/instance/resolveEmoji.html">$resolveEmoji</a><a href="functions/reference/instance/searchDiscoveryGuilds.html">$searchDiscoveryGuilds</a><a href="functions/reference/instance/stickerMetadata.html">$stickerMetadata</a><a href="functions/reference/instance/stickerSource.html">$stickerSource</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cache</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/cache/index.html">Overview</a>
+    <a href="functions/reference/cache/cacheStats.html">$cacheStats</a><a href="functions/reference/cache/cascadeCache.html">$cascadeCache</a><a href="functions/reference/cache/evictCachedChannel.html">$evictCachedChannel</a><a href="functions/reference/cache/sweepCache.html">$sweepCache</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Gateway</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/gateway/index.html">Overview</a>
+    <a href="functions/reference/gateway/clusterInfo.html">$clusterInfo</a><a href="functions/reference/gateway/fetchGatewayMembers.html">$fetchGatewayMembers</a><a href="functions/reference/gateway/gatewayConstants.html">$gatewayConstants</a><a href="functions/reference/gateway/gatewaySessionFresh.html">$gatewaySessionFresh</a><a href="functions/reference/gateway/gatewayShouldReconnect.html">$gatewayShouldReconnect</a><a href="functions/reference/gateway/gatewayStatus.html">$gatewayStatus</a><a href="functions/reference/gateway/guildMatchesShard.html">$guildMatchesShard</a><a href="functions/reference/gateway/normalizeGatewayPayload.html">$normalizeGatewayPayload</a><a href="functions/reference/gateway/recommendedShardCount.html">$recommendedShardCount</a><a href="functions/reference/gateway/requestChannelCounts.html">$requestChannelCounts</a><a href="functions/reference/gateway/requestForumUnreads.html">$requestForumUnreads</a><a href="functions/reference/gateway/requestGatewayMembers.html">$requestGatewayMembers</a><a href="functions/reference/gateway/requestGuildCounts.html">$requestGuildCounts</a><a href="functions/reference/gateway/restDefaults.html">$restDefaults</a><a href="functions/reference/gateway/restRateLimits.html">$restRateLimits</a><a href="functions/reference/gateway/shardIdForGuild.html">$shardIdForGuild</a><a href="functions/reference/gateway/shardInfo.html">$shardInfo</a><a href="functions/reference/gateway/subscribeThreads.html">$subscribeThreads</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Voice</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/voice/index.html">Overview</a>
+    <a href="functions/reference/voice/botVoiceChannel.html">$botVoiceChannel</a><a href="functions/reference/voice/botVoiceState.html">$botVoiceState</a><a href="functions/reference/voice/voiceChannelOf.html">$voiceChannelOf</a><a href="functions/reference/voice/voiceJoin.html">$voiceJoin</a><a href="functions/reference/voice/voiceLeave.html">$voiceLeave</a><a href="functions/reference/voice/voiceMembers.html">$voiceMembers</a><a href="functions/reference/voice/voiceState.html">$voiceState</a><a href="functions/reference/voice/voiceStates.html">$voiceStates</a><a href="functions/reference/voice/voiceStatus.html">$voiceStatus</a><a href="functions/reference/voice/voiceStop.html">$voiceStop</a><a href="functions/reference/voice/voiceVolume.html">$voiceVolume</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Music</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/music/index.html">Overview</a>
+    <a href="functions/reference/music/musicClear.html">$musicClear</a><a href="functions/reference/music/musicFilters.html">$musicFilters</a><a href="functions/reference/music/musicLoop.html">$musicLoop</a><a href="functions/reference/music/musicMove.html">$musicMove</a><a href="functions/reference/music/musicNowPlaying.html">$musicNowPlaying</a><a href="functions/reference/music/musicPause.html">$musicPause</a><a href="functions/reference/music/musicPlay.html">$musicPlay</a><a href="functions/reference/music/musicQueue.html">$musicQueue</a><a href="functions/reference/music/musicRemove.html">$musicRemove</a><a href="functions/reference/music/musicResume.html">$musicResume</a><a href="functions/reference/music/musicSearch.html">$musicSearch</a><a href="functions/reference/music/musicSeek.html">$musicSeek</a><a href="functions/reference/music/musicShuffle.html">$musicShuffle</a><a href="functions/reference/music/musicSkip.html">$musicSkip</a><a href="functions/reference/music/musicStop.html">$musicStop</a><a href="functions/reference/music/musicVolume.html">$musicVolume</a>
+  </div>
+</details></div></section><section><h2>Resources</h2><div><a href="music.html">Music and voice</a><a href="canvas.html">Canvas for cards</a><a href="images.html">Images and streamed attachments</a><a href="integrations.html">Integrations and platform support</a><a href="observability.html">Logs, correlation, and metrics</a></div></section><section><h2>Reference</h2><div><a href="cli.html">CLI reference</a><a href="testing.html">Testing and validation</a><a href="troubleshooting.html">Common problems</a><a href="parity.html">Coverage and compatibility</a><a href="parity-matrix.html">Automated parity matrix</a><a href="editor.html">Editor and local diagnostics</a></div></section><section><h2>History</h2><div><a href="changelog.html">Changelog</a><a href="versioning.html">Versioning</a></div></section><section><h2>Project</h2><div><a href="architecture.html">Architecture</a><a href="benchmarks.html" aria-current="page">Local benchmarks</a><a href="repository.html">Working in the repository</a><a href="plan.html">Yuzuha implementation plan</a><a href="project.html">The Yuzuha project</a><a href="validation.html">Local validation</a></div></section></nav>
+        </details>
+      </aside>
+      <article class="docs-content">
+<h1 id="local-benchmarks">Local benchmarks</h1>
+<p>The runner uses <code>MockTransport</code>, <code>MemoryStore</code>, and deterministic functions, with no token, network, or real actions. It measures nine scenarios with the default configuration:</p>
+<ul>
+<li>Native and function mode dispatch, sequential and with configurable concurrency.</li><li>Compilation of a fixed script and evaluation of an already-compiled program.</li><li>Concurrent transactions on two keys, verifying that no increments are lost.</li><li>Dispatch with 1000 commands and evaluation of a 4096-character payload.</li>
+</ul>
+<p>After the measurements, it runs five additional rounds of 1000 dispatches and records heap/RSS between rounds, with explicit GC when available. The commands do not send messages or accumulate responses in the mock.</p>
+<h2 id="running">Running</h2>
+<pre><code class="language-sh">npm run bench
+npm run bench -- --iterations 1000 --samples 7 --concurrency 16 --json</code></pre>
+<p>To save JSON without npm notices:</p>
+<pre><code class="language-sh">npm run build
+node --expose-gc benchmarks/run.mjs --iterations 1000 --samples 7 --concurrency 16 --json &gt; resultado.json</code></pre>
+<p>The npm package also includes <code>benchmarks/run.mjs</code>, usable against the installed <code>dist</code> files. The runner validates results during measurement.</p>
+<h2 id="reading-the-results">Reading the results</h2>
+<p>Each scenario warms up for up to 200 operations before measuring. The report records samples, median, p95 of the total time per sample, operations per second, and heap/RSS delta, as well as Node, package version, CPU, platform, and parameters. With <code>--expose-gc</code>, explicit GC runs before and after the series, outside measured times.</p>
+<p>Concurrency means simultaneous tasks on the event loop, not CPU parallelism. Dispatch includes context, routing, and deduplication. The commands used do not send replies, and data does not accumulate in the message mock.</p>
+<p>The p95 is across samples, not individual latencies. Memory deltas can be negative and include effects from caches, GC, and the process; they do not prove the absence of leaks. Scenarios perform different work and do not represent a direct cost comparison between equivalent commands.</p>
+<h2 id="comparing-against-a-saved-baseline">Comparing against a saved baseline</h2>
+<pre><code class="language-sh">node --expose-gc benchmarks/run.mjs --json &gt; baseline.json
+node --expose-gc benchmarks/run.mjs --baseline baseline.json --json &gt; atual.json
+node --expose-gc benchmarks/run.mjs --baseline baseline.json --max-regression 20</code></pre>
+<p>The comparator requires matching CPU, platform, architecture, exact Node version, GC mode, and parameters. Keep the same background load when comparing versions. New scenarios appear as <code>new</code>; shared ones show percentage throughput change and heap difference. <code>--max-regression 20</code> exits with code 1 if any comparable scenario loses more than 20% operations per second. Without that flag, the comparison is informational. The p95 remains per-sample.</p>
+<p>Reports from 0.1.2 can serve as a baseline for the seven shared scenarios. New parameters absent from those reports do not block comparison; workloads that did not exist appear as <code>new</code>, with no percentage or threshold applied.</p>
+<p>Additional parameters are <code>--catalog-size</code> (1–10000), <code>--payload-size</code> (1–99000 characters), and <code>--soak-rounds</code> (1–1000). To observe a longer series:</p>
+<pre><code class="language-sh">node --expose-gc benchmarks/run.mjs --iterations 1000 --soak-rounds 200 --json &gt; memoria.json</code></pre>
+<p>This adds 200000 dispatches and 201 memory points to the report. Heap growth is not automatically diagnosed as a leak: bounded caches, JIT, and GC also affect the series. Repeat measurements and keep the original JSON. There is no mandatory performance threshold in CI, nor any measurement of Fluxer API/gateway latency.</p>
+<h2 id="rest-call-counts">REST call counts</h2>
+<p><code>benchmarks/rest-calls.mjs</code> deterministically and offline measures how many transport and REST operations are triggered in the main flows:</p>
+<pre><code class="language-sh">npm run build
+node benchmarks/rest-calls.mjs
+node benchmarks/rest-calls.mjs --rounds 10 --json &gt; rest-calls.json</code></pre>
+<p>The runner uses <code>MockTransport.calls</code> (with separate counters for <code>reply</code> and <code>send</code>) and <code>FluxerTransport</code> + <code>MemberCache</code> over a simulated offline <code>Client</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>Member lookups</th><th>Actions / replies</th></tr></thead>
+<tbody><tr><td>Command with 3 author permissions + 3 bot permissions and <code>requirePermission</code></td><td><code>2</code> (<code>author</code> and <code>bot</code> in parallel in <code>MemberMemo</code>)</td><td><code>1</code> <code>reply</code></td></tr><tr><td><code>ban</code> command with declarative permissions and <code>ctx.mod.ban</code></td><td><code>3</code> (<code>author</code> and <code>bot</code> reused; <code>target</code> refreshed)</td><td><code>1</code> <code>moderate</code>, <code>1</code> <code>reply</code></td></tr><tr><td>10 consecutive runs with <code>memberCache</code></td><td><code>6</code> cold REST calls on the 1st run; <code>0</code> on the next 9</td><td><code>10</code> sends (<code>54</code> REST calls saved)</td></tr></tbody>
+</table></div>
+<h2 id="store-throughput">Store throughput</h2>
+<p><code>benchmarks/store-throughput.mjs</code> measures, offline and reproducibly, point writes (<code>updateSingle</code>), point reads (<code>readVariable</code>, with a clean fallback to <code>store.read</code> when the backend does not expose <code>readVariable</code>), and paginated prefix queries (<code>queryPrefix</code>) on <code>MemoryStore</code>, <code>JsonStore</code>, and <code>SQLiteStore</code>:</p>
+<pre><code class="language-sh">npm run build
+node benchmarks/store-throughput.mjs
+node benchmarks/store-throughput.mjs --entries 10000 --iterations 100 --json &gt; store-throughput.json
+node benchmarks/store-throughput.mjs --entries 100000 --iterations 20</code></pre>
+<p>Supported options:</p>
+<ul>
+<li><code>--entries</code>: number of variables pre-populated in batches in guild <code>100</code> (<code>100</code> to <code>100000</code>; default <code>10000</code>).</li><li><code>--iterations</code>: number of measured operations per scenario after up to 5 warmups (<code>1</code> to <code>10000</code>; default <code>100</code>).</li><li><code>--json</code>: emits a structured report with <code>entries</code>, <code>iterations</code>, runtime metadata (<code>node</code>, <code>version</code>), per-backend summary (<code>stores</code>), and per-scenario results (<code>opsPerSec</code>, <code>totalMs</code>, <code>avgUsPerOp</code>, <code>fileBytes</code>).</li>
+</ul>
+<p>Each run creates its own temporary directory with <code>mkdtemp</code>, closes the stores before measuring <code>fileBytes</code> (allowing the SQLite WAL checkpoint), and removes all temporary files in <code>try/finally</code>. Results reflect synthetic local disk and memory workloads and do not measure network or Fluxer API latency.</p>
+<h2 id="cooldowns-and-deduplication-after-017">Cooldowns and deduplication after 0.1.7</h2>
+<p><code>benchmarks/rate-limits.mjs</code> compares the current build against the frozen implementation from commit <code>a227759f726420471ade044a3cf9600a6359a668</code>. The baseline ships with the runner; it does not depend on Git at runtime. Samples alternate implementation order and verify equivalent results. There is no network or bot.</p>
+<pre><code class="language-sh">npm run build
+node --expose-gc benchmarks/rate-limits.mjs --samples 15 --normal-iterations 90000 --json &gt; resultado.json</code></pre>
+<p>The <a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/rate-limits-comparison.json">local report</a> records Node, CPU, parameters, samples, and hashes of the runner and implementations. In the 28/10/2026 measurement on Node 26.11.1, the medians were:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>Operations</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>Deduplication, same tick</td><td>90,000</td><td>83.919 ms</td><td>90.966 ms</td></tr><tr><td>New cooldowns, same tick</td><td>90,000</td><td>65.651 ms</td><td>68.182 ms</td></tr><tr><td>Active cooldown, same tick</td><td>90,000</td><td>5.040 ms</td><td>4.217 ms</td></tr><tr><td>Deduplication, 25,000 active cooldowns</td><td>1,000</td><td>352.340 ms</td><td>0.630 ms</td></tr><tr><td>Cooldown lookup, 25,000 active</td><td>1,000</td><td>332.808 ms</td><td>0.159 ms</td></tr></tbody>
+</table></div>
+<p>The last two scenarios advance the fake clock by 1 second on each operation, triggering the cleanup points of the previous implementation. They demonstrate the removed maintenance cost: messages and active cooldown lookups no longer scan the map. They do not represent overall dispatch throughput or Fluxer latency. The same-tick scenarios varied by +8.4%, +3.9%, and −16.3% in measured time; they do not prove a general improvement.</p>
+<p>Expired entries may remain until a new cooldown attempt. The map remains capped at 100,000 entries; upon reaching the cap, insertion sweeps expired entries before rejecting a new key.</p>
+<h2 id="parsing-in-017">Parsing in 0.1.7</h2>
+<p><code>benchmarks/parser.mjs</code> measures parsing only, with no transport, evaluator, or dispatch. 0.1.7 scans for the next delimiter after 16 characters of plain text; short spans stay on the character-by-character path. The dense scenario guards that case.</p>
+<p>To measure the current build:</p>
+<pre><code class="language-sh">npm run build
+node benchmarks/parser.mjs &gt; parser-atual.json</code></pre>
+<p>To reproduce the comparison with the previous parser, use the same runner for both implementations. The temporary file is placed next to the parser to preserve its relative imports and is removed when the shell exits:</p>
+<pre><code class="language-sh">(
+  set -eu
+  baseline_file=src/scripting/parser-baseline.tmp.ts
+  trap &#39;rm -f &quot;$baseline_file&quot;&#39; EXIT
+  git show 98c7f4233fa84889f1e9325b53795533d000363d:src/scripting/parser.ts &gt; &quot;$baseline_file&quot;
+  ./node_modules/.bin/tsx benchmarks/parser.mjs \
+    --parser-module src/functions/runtime/parser.ts \
+    --baseline-module &quot;$baseline_file&quot; &gt; parser-comparacao.json
+)</code></pre>
+<p>The runner compares ASTs and errors across 20,000 deterministic scripts before measuring. Each implementation receives 2,000 warmup parses before each sample; there are nine samples of 20,000 parses, alternating implementation order. The report retains all samples and the SHA-256 of both modules.</p>
+<p>The <a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.7/parser-comparison.json">preserved run</a> uses Node <strong>26.11.1</strong>, Linux x64, and AMD Ryzen 5 5625U. Times below are medians in milliseconds per full sample:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>Characters</th><th>Baseline</th><th>0.1.7</th></tr></thead>
+<tbody><tr><td>Plain text</td><td>8,000</td><td>1,063.084</td><td>231.883</td></tr><tr><td>Interpolated text</td><td>820</td><td>141.410</td><td>58.194</td></tr><tr><td>Short expression</td><td>22</td><td>45.428</td><td>44.917</td></tr><tr><td>Dense calls</td><td>260</td><td>958.666</td><td>963.572</td></tr></tbody>
+</table></div>
+<p>Gains are concentrated in long plain-text spans. The short and dense scenarios stayed close in this run, which does not show a gain in those cases. These are local microbenchmarks with TypeScript loaded via tsx, subject to JIT, GC, and machine load. They do not measure network latency or demonstrate a speedup in full dispatch. Earlier exploratory runs had no preserved raw report and are not the source of this table.</p>
+<h2 id="additional-performance-workloads-in-016">Additional performance workloads in 0.1.6</h2>
+<pre><code class="language-sh">npm run bench:performance
+node --expose-gc benchmarks/performance.mjs --json &gt; performance.json
+node --expose-gc benchmarks/performance.mjs --baseline referencia.json --json</code></pre>
+<p>This suite measures regular messages, bot messages, and unknown commands that will be ignored, dispatch with 4096 characters of plain, quoted, or apostrophe input, registration of 1000 commands, and reading one variable from a state with 2000 keys. These are the paths changed in 0.1.6. It uses no token, real HTTP, or audio.</p>
+<p>To reproduce a baseline with the same runner and the build of another version:</p>
+<pre><code class="language-sh">node --expose-gc benchmarks/performance.mjs --package-root /caminho/versao-anterior --json &gt; referencia.json
+node --expose-gc benchmarks/performance.mjs --baseline referencia.json --json &gt; atual.json</code></pre>
+<p>The specified directory must contain the trusted package already compiled in <code>dist</code>. The runner imports that native package, just as an application would; it is not a script evaluator. Use the same runner file across both versions. The default is 10000 operations and nine samples; long dispatch and state reads use one-tenth of the iterations, and each registration operation installs a full catalog. In that last scenario, <code>operationsPerSecond</code> counts registered commands, including construction, catalog inspection, and bot shutdown. <code>unitsPerOperation</code> and <code>iterations</code> record those differences; p95 remains time per sample.</p>
+<p>Additional options are <code>--state-keys</code> (1–10000), <code>--catalog-size</code>, <code>--payload-size</code>, <code>--iterations</code>, and <code>--samples</code>. Comparisons require the exact Node version, same GC mode, same suite, and same parameters/units per scenario. Old reports from a different Node version must be re-run.</p>
+<h2 id="016-vs-015-results">0.1.6 vs. 0.1.5 results</h2>
+<p>Local measurements from 22/10/2026, Node <strong>26.11.1</strong>, Linux x64, explicit GC, and the same CPU. The baseline was compiled from commit <code>556e76d</code> (0.1.5), with SDK 3.3.0. The main suite uses 10000 operations/sample, nine samples, concurrency 16, a 1000-command catalog, a 4096-character payload, and 20 memory rounds.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>0.1.5 ops/s</th><th>Refined 0.1.6, ops/s</th><th>Ratio</th></tr></thead>
+<tbody><tr><td>Native dispatch</td><td>85058</td><td>257320</td><td>3.03×</td></tr><tr><td>Concurrent native dispatch</td><td>86765</td><td>251574</td><td>2.90×</td></tr><tr><td>Script dispatch</td><td>69638</td><td>120503</td><td>1.73×</td></tr><tr><td>Concurrent script dispatch</td><td>67126</td><td>139221</td><td>2.07×</td></tr><tr><td>Compilation</td><td>513687</td><td>585644</td><td>1.14×</td></tr><tr><td>Evaluation</td><td>31327</td><td>42950</td><td>1.37×</td></tr><tr><td>Concurrent transaction</td><td>130871</td><td>122902</td><td>0.94×</td></tr><tr><td>Large-catalog dispatch</td><td>90543</td><td>235365</td><td>2.60×</td></tr><tr><td>Larger script payload</td><td>643479</td><td>818820</td><td>1.27×</td></tr></tbody>
+</table></div>
+<p>The two runs prior to refinement measured <strong>3.42–3.68×</strong> on native dispatch, <strong>1.98–2.48×</strong> on scripts, and <strong>1.45–1.54×</strong> on evaluation. The table uses the re-run of the refined build; all reports remain available. Transactions ranged from <strong>−7.2%</strong> to <strong>+4.9%</strong>, landing at <strong>−6.1%</strong> on the refined build: there is no evidence of a general transaction speedup. The runner and metrics are the same as the baseline; dispatch sends no replies and performs no network I/O.</p>
+<p>The additional suite uses the same runner for both versions&#39; builds. Its numbers were collected on the initial 0.1.6 implementation, before the music and flags refinement:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>0.1.5 ops/s</th><th>Initial 0.1.6, ops/s</th><th>Ratio</th></tr></thead>
+<tbody><tr><td>Ignored regular message</td><td>727224</td><td>4779755</td><td>6.57×</td></tr><tr><td>Ignored unknown command</td><td>565066</td><td>2262446</td><td>4.00×</td></tr><tr><td>Ignored bot message</td><td>1007243</td><td>10268073</td><td>10.19×</td></tr><tr><td>Dispatch with 4096-character plain input</td><td>567</td><td>106062</td><td>187.09×</td></tr><tr><td>Dispatch with 4096 quoted characters</td><td>4946</td><td>20372</td><td>4.12×</td></tr><tr><td>Dispatch with 4096 characters and apostrophe</td><td>460</td><td>8289</td><td>18.01×</td></tr><tr><td>Catalog registration, commands/s</td><td>27768</td><td>224929</td><td>8.10×</td></tr><tr><td>Single-key read in 2000-key state</td><td>348</td><td>257377</td><td>740.45×</td></tr></tbody>
+</table></div>
+<p>The larger ratios are specific to those workloads: tokenizing plain text without quotes/escapes and reading a value without copying the rest of the state. They do not represent a speedup for every command, disk persistence, or audio streaming. The point-read gain applies to in-memory/already-loaded JSON; SQLite still reads and validates its snapshot.</p>
+<p>Raw reports, including all samples, p95, heap/RSS, and configurations:</p>
+<ul>
+<li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/runtime-0.1.5.json">Main suite baseline</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/runtime-0.1.6.json">Main suite, run 1</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/runtime-0.1.6-repeat.json">Main suite, run 2</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/runtime-0.1.6-refined.json">Main suite, refined build</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/performance-0.1.5.json">Additional workloads baseline</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/performance-0.1.6.json">0.1.6 additional workloads</a>.</li>
+</ul>
+<h2 id="music-and-flags-refinement">Music and flags refinement</h2>
+<p><code>npm run bench:refinement</code> exercises parsing seven typed flags, dispatch with those flags, 25-track pages in a 5000-track queue, and batches of 32 identical searches with independent signals. The search backend is a simulated offline fetch that returns one track after <code>setImmediate</code>. Each call receives its own copy.</p>
+<pre><code class="language-sh">npm run build
+node --expose-gc benchmarks/refinement.mjs --package-root /caminho/referencia --json &gt; /tmp/refinement-baseline.json
+node --expose-gc benchmarks/refinement.mjs --baseline /tmp/refinement-baseline.json --json &gt; /tmp/refinement-current.json</code></pre>
+<p>This comparison uses the first local implementation of <strong>0.1.6</strong>, prior to the refinement, as the baseline. The original tarball was preserved locally at <code>artifacts/yuzuha-0.1.6-initial.tgz</code>; it is not a separate npm version. Both sides use the same runner, Node <strong>26.11.1</strong>, Ryzen 5 5625U, explicit GC, and seven samples. There are 10000 operations per sample for flags/dispatch, with 2000 warmup operations, and 100 operations per sample for music, with 100 warmup operations. Reports record module SHA-256 hashes to distinguish the two builds of the same version.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>First 0.1.6, ops/s</th><th>Refined, run 1</th><th>Refined, run 2</th><th>With audio bridge</th><th>Ratio</th></tr></thead>
+<tbody><tr><td>Flag parsing</td><td>245078</td><td>361187</td><td>382458</td><td>362426</td><td>1.47–1.56×</td></tr><tr><td>Dispatch with flags</td><td>65096</td><td>62084</td><td>90629</td><td>92253</td><td>0.95–1.42×</td></tr><tr><td>Queue page</td><td>82</td><td>18369</td><td>17767</td><td>18363</td><td>217–224×</td></tr><tr><td>Search batch with signals</td><td>553</td><td>3511</td><td>3368</td><td>3387</td><td>6.09–6.34×</td></tr></tbody>
+</table></div>
+<p>The baseline paginates with <code>player.queue.slice(...)</code>, copying the entire queue; <code>queuePage</code> copies only the 25 requested tracks. The gain depends on the ratio between queue size and page size and does not accelerate audio transmission. In the search batch, the count dropped from <strong>32 to 1 simulated request</strong>, or <strong>96.875% fewer</strong>, while preserving per-call cancellation and copies. This measures client cost and deduplication, not the latency of a real Lavalink server.</p>
+<p>Isolated parsing improved across all three runs. Dispatch with flags ranged from −4.6% to +41.7%; no stable gain is demonstrated in that end-to-end scenario. Pilot runs with shorter warmup also varied and remain in local artifacts; the table numbers use the warmup and hashes recorded above.</p>
+<ul>
+<li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/refinement-initial.json">First 0.1.6 implementation</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/refinement-final.json">Refinement, run 1</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/refinement-final-repeat.json">Refinement, run 2</a>.</li><li><a href="https://github.com/horizzon3507/yuzuha/blob/main/benchmarks/results/v0.1.6/refinement-audio.json">Re-run after the audio bridge</a>.</li>
+</ul>
+<p>The final run uses the build with <code>FluxerLavalinkBridge</code>, keeping the same offline workloads and one request per search batch. Real audio integration is a separate functional verification, described in <a href="music.html">MUSIC.md</a>; these numbers do not measure audio quality or latency.</p>
+<h2 id="014-series">0.1.4 series</h2>
+<p>The local 0.1.4 comparison re-runs 0.1.3 from the previous tarball, using the same runner and the exact same Node version, <strong>26.11.1</strong>. Older series on Node 26.8.2 remain historical; changing the runtime prevents attributing their variance to the library.</p>
+<p><code>artifacts/benchmark-0.1.3-reference-0.1.4-long.json</code> contains the refreshed baseline; <code>artifacts/benchmark-0.1.4-long.json</code> contains the current version and comparison. Both use 10000 operations per sample, seven samples, concurrency 16, 1000 commands, a 4096-character payload, and 20 memory rounds. The default 1000-operation series were also preserved, though their results varied more. Numbers and limitations are in <a href="validation.html">VALIDATION.md</a>.</p>
+      </article>
+      <aside class="docs-toc" aria-label="On this page"><h2>On this page</h2><nav><a class="toc-level-2" href="#running">Running</a><a class="toc-level-2" href="#reading-the-results">Reading the results</a><a class="toc-level-2" href="#comparing-against-a-saved-baseline">Comparing against a saved baseline</a><a class="toc-level-2" href="#rest-call-counts">REST call counts</a><a class="toc-level-2" href="#store-throughput">Store throughput</a><a class="toc-level-2" href="#cooldowns-and-deduplication-after-017">Cooldowns and deduplication after 0.1.7</a><a class="toc-level-2" href="#parsing-in-017">Parsing in 0.1.7</a><a class="toc-level-2" href="#additional-performance-workloads-in-016">Additional performance workloads in 0.1.6</a><a class="toc-level-2" href="#016-vs-015-results">0.1.6 vs. 0.1.5 results</a><a class="toc-level-2" href="#music-and-flags-refinement">Music and flags refinement</a><a class="toc-level-2" href="#014-series">0.1.4 series</a></nav></aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 horyworks — v0.9.0 (<a href="https://github.com/horizzon3507/yuzuha/commit/e1b39c880ffd70dde9f247cbd4ea4a21dde34e58">e1b39c8</a>)</p>
+      <div class="footer-controls">
+        <a class="language-switch" href="../benchmarks.html" hreflang="pt-BR" data-language-choice="pt" aria-label="Leia esta página em português">PT</a>
+        <details class="theme-menu" data-theme-menu>
+  <summary aria-label="Select theme" title="Select theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </summary>
+  <div class="theme-options" role="menu" aria-label="Select theme">
+    <button type="button" role="menuitemradio" data-theme-choice="system">System</button>
+    <button type="button" role="menuitemradio" data-theme-choice="dark">Dark</button>
+    <button type="button" role="menuitemradio" data-theme-choice="light">Light</button>
+  </div>
+</details>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/horizzon3507/yuzuha">GitHub</a>
+        <a href="https://www.npmjs.com/package/yuzuha">npm</a>
+        <a href="https://github.com/horizzon3507/yuzuha/blob/main/LICENSE">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

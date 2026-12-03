@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR" data-page-lang="pt" data-language-counterpart="en/cli.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referência da CLI — Documentação Yuzuha</title>
+  <meta name="description" content="Documentação estática do Yuzuha 0.9.0.">
+  <meta name="theme-color" content="#14120b">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('yuzuha-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+      else root.removeAttribute('data-theme');
+      const storedLanguage = localStorage.getItem('yuzuha-language');
+      const systemLanguage = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const wantedLanguage = storedLanguage === 'pt' || storedLanguage === 'en' ? storedLanguage : systemLanguage;
+      if (wantedLanguage !== root.dataset.pageLang && root.dataset.languageCounterpart) {
+        location.replace(new URL(root.dataset.languageCounterpart, location.href).href);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Yuzuha, início">
+        <img class="brand-mark" src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>yuzuha</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../docs/quickstart.html">Começar</a>
+        <a href="../docs/functions/functions.html">Funções</a>
+        <a href="../docs/integrations.html">Recursos</a>
+        <a href="../docs/changelog.html">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action" type="button" data-copy="npm install yuzuha@0.9.0" data-copied-label="Copiado" data-adopt>Adotar</button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="docs-main shell">
+    <div class="docs-layout has-toc">
+      <aside class="docs-sidebar" aria-label="Navegação da documentação">
+        <details open>
+          <summary>Documentação</summary>
+          <nav><section><h2>Começar</h2><div><a href="index.html">Visão geral</a><a href="quickstart.html">Guia inicial: primeiro bot em JavaScript ou TypeScript</a><a href="cookbook.html">Receitas</a><a href="tutorials/first-command.html">Primeiro comando: crie e teste `!hello`</a><a href="tutorials/function-mode.html">Function mode: crie seu primeiro script</a><a href="tutorials/data.html">Dados por servidor: contador com incrementos atômicos</a><a href="tutorials/testing.html">Teste um comando sem token</a></div></section><section><h2>API nativa</h2><div><a href="native.html">Guia principal: bots em JavaScript e TypeScript</a><a href="framework.html">Framework JS/TS</a><a href="api.html">API pública</a><a href="events.html">Eventos no function mode</a><a href="storage.html">Estado, falhas e execução</a><a href="scheduler.html">Agendamentos</a><a href="http.html">HTTP</a><a href="embeds.html">Embeds e mensagens</a><a href="bot-bases.html">Bases de bots</a></div></section><section><h2>Function mode</h2><div><a href="functions/index.html">Function mode (opcional)</a><a href="functions/language.html">Function mode: linguagem de scripts</a><a href="functions/functions.html">Referência das funções</a><a href="functions/language-extensions.html">Loops e operações de dados</a><a href="functions/function-gaps.html">Cobertura segura e exclusões</a><a href="functions/sdk-values.html">Valores do SDK no function mode</a></div></section><section><h2>Funções</h2><div class="sidebar-function-groups"><details class="sidebar-function-category">
+  <summary>Contexto</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/context/index.html">Visão geral</a>
+    <a href="functions/reference/context/arg.html">$arg</a><a href="functions/reference/context/authorID.html">$authorID</a><a href="functions/reference/context/authorName.html">$authorName</a><a href="functions/reference/context/botID.html">$botID</a><a href="functions/reference/context/caseID.html">$caseID</a><a href="functions/reference/context/channelID.html">$channelID</a><a href="functions/reference/context/guildID.html">$guildID</a><a href="functions/reference/context/help.html">$help</a><a href="functions/reference/context/mentioned.html">$mentioned</a><a href="functions/reference/context/message.html">$message</a><a href="functions/reference/context/messageID.html">$messageID</a><a href="functions/reference/context/messageSlice.html">$messageSlice</a><a href="functions/reference/context/ping.html">$ping</a><a href="functions/reference/context/username.html">$username</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Fluxo</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/flow/index.html">Visão geral</a>
+    <a href="functions/reference/flow/get.html">$get</a><a href="functions/reference/flow/if.html">$if</a><a href="functions/reference/flow/let.html">$let</a><a href="functions/reference/flow/stop.html">$stop</a><a href="functions/reference/flow/throw.html">$throw</a><a href="functions/reference/flow/try.html">$try</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Guardas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/guards/index.html">Visão geral</a>
+    <a href="functions/reference/guards/cooldown.html">$cooldown</a><a href="functions/reference/guards/onlyBotPerms.html">$onlyBotPerms</a><a href="functions/reference/guards/onlyIf.html">$onlyIf</a><a href="functions/reference/guards/onlyPerms.html">$onlyPerms</a><a href="functions/reference/guards/requireBotReady.html">$requireBotReady</a><a href="functions/reference/guards/requireGuild.html">$requireGuild</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Valores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/values/index.html">Visão geral</a>
+    <a href="functions/reference/values/and.html">$and</a><a href="functions/reference/values/eq.html">$eq</a><a href="functions/reference/values/join.html">$join</a><a href="functions/reference/values/length.html">$length</a><a href="functions/reference/values/lowercase.html">$lowercase</a><a href="functions/reference/values/math.html">$math</a><a href="functions/reference/values/ne.html">$ne</a><a href="functions/reference/values/not.html">$not</a><a href="functions/reference/values/or.html">$or</a><a href="functions/reference/values/prop.html">$prop</a><a href="functions/reference/values/random.html">$random</a><a href="functions/reference/values/replace.html">$replace</a><a href="functions/reference/values/timestamp.html">$timestamp</a><a href="functions/reference/values/trim.html">$trim</a><a href="functions/reference/values/uppercase.html">$uppercase</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Mensagens</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/messages/index.html">Visão geral</a>
+    <a href="functions/reference/messages/acknowledgePins.html">$acknowledgePins</a><a href="functions/reference/messages/attachment.html">$attachment</a><a href="functions/reference/messages/bulkDelete.html">$bulkDelete</a><a href="functions/reference/messages/bulkDeleteMyMessages.html">$bulkDeleteMyMessages</a><a href="functions/reference/messages/bulkFetchMessages.html">$bulkFetchMessages</a><a href="functions/reference/messages/cachedMessage.html">$cachedMessage</a><a href="functions/reference/messages/clearReactions.html">$clearReactions</a><a href="functions/reference/messages/clearReadState.html">$clearReadState</a><a href="functions/reference/messages/createDM.html">$createDM</a><a href="functions/reference/messages/crosspost.html">$crosspost</a><a href="functions/reference/messages/crosspostSource.html">$crosspostSource</a><a href="functions/reference/messages/deleteAttachment.html">$deleteAttachment</a><a href="functions/reference/messages/deleteMessage.html">$deleteMessage</a><a href="functions/reference/messages/dm.html">$dm</a><a href="functions/reference/messages/editMessage.html">$editMessage</a><a href="functions/reference/messages/fetchMessage.html">$fetchMessage</a><a href="functions/reference/messages/fileBase64.html">$fileBase64</a><a href="functions/reference/messages/forward.html">$forward</a><a href="functions/reference/messages/messageOptions.html">$messageOptions</a><a href="functions/reference/messages/messages.html">$messages</a><a href="functions/reference/messages/pin.html">$pin</a><a href="functions/reference/messages/pinnedMessages.html">$pinnedMessages</a><a href="functions/reference/messages/pinnedMessagesPage.html">$pinnedMessagesPage</a><a href="functions/reference/messages/preloadMessages.html">$preloadMessages</a><a href="functions/reference/messages/purgeMessages.html">$purgeMessages</a><a href="functions/reference/messages/react.html">$react</a><a href="functions/reference/messages/reactionInfo.html">$reactionInfo</a><a href="functions/reference/messages/reactionUsers.html">$reactionUsers</a><a href="functions/reference/messages/reactionUsersPage.html">$reactionUsersPage</a><a href="functions/reference/messages/refreshAttachmentUrls.html">$refreshAttachmentUrls</a><a href="functions/reference/messages/removeReaction.html">$removeReaction</a><a href="functions/reference/messages/reply.html">$reply</a><a href="functions/reference/messages/searchMessages.html">$searchMessages</a><a href="functions/reference/messages/searchMessagesAdvanced.html">$searchMessagesAdvanced</a><a href="functions/reference/messages/sendAttachments.html">$sendAttachments</a><a href="functions/reference/messages/sendFileBase64.html">$sendFileBase64</a><a href="functions/reference/messages/sendFiles.html">$sendFiles</a><a href="functions/reference/messages/sendMessage.html">$sendMessage</a><a href="functions/reference/messages/unpin.html">$unpin</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Embeds</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/embeds/index.html">Visão geral</a>
+    <a href="functions/reference/embeds/addEmbed.html">$addEmbed</a><a href="functions/reference/embeds/addField.html">$addField</a><a href="functions/reference/embeds/author.html">$author</a><a href="functions/reference/embeds/color.html">$color</a><a href="functions/reference/embeds/description.html">$description</a><a href="functions/reference/embeds/editField.html">$editField</a><a href="functions/reference/embeds/embed.html">$embed</a><a href="functions/reference/embeds/embedFromObject.html">$embedFromObject</a><a href="functions/reference/embeds/embeds.html">$embeds</a><a href="functions/reference/embeds/embedTimestamp.html">$embedTimestamp</a><a href="functions/reference/embeds/field.html">$field</a><a href="functions/reference/embeds/fields.html">$fields</a><a href="functions/reference/embeds/footer.html">$footer</a><a href="functions/reference/embeds/footerIcon.html">$footerIcon</a><a href="functions/reference/embeds/image.html">$image</a><a href="functions/reference/embeds/imageAlt.html">$imageAlt</a><a href="functions/reference/embeds/removeField.html">$removeField</a><a href="functions/reference/embeds/thumbnail.html">$thumbnail</a><a href="functions/reference/embeds/thumbnailAlt.html">$thumbnailAlt</a><a href="functions/reference/embeds/title.html">$title</a><a href="functions/reference/embeds/url.html">$url</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Moderação</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/moderation/index.html">Visão geral</a>
+    <a href="functions/reference/moderation/ban.html">$ban</a><a href="functions/reference/moderation/deafenMember.html">$deafenMember</a><a href="functions/reference/moderation/kick.html">$kick</a><a href="functions/reference/moderation/modBan.html">$modBan</a><a href="functions/reference/moderation/modDeafenMember.html">$modDeafenMember</a><a href="functions/reference/moderation/modKick.html">$modKick</a><a href="functions/reference/moderation/modMoveMember.html">$modMoveMember</a><a href="functions/reference/moderation/modMuteMember.html">$modMuteMember</a><a href="functions/reference/moderation/modTimeout.html">$modTimeout</a><a href="functions/reference/moderation/modUnban.html">$modUnban</a><a href="functions/reference/moderation/moveMember.html">$moveMember</a><a href="functions/reference/moderation/muteMember.html">$muteMember</a><a href="functions/reference/moderation/timeout.html">$timeout</a><a href="functions/reference/moderation/unban.html">$unban</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Armazenamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/storage/index.html">Visão geral</a>
+    <a href="functions/reference/storage/case.html">$case</a><a href="functions/reference/storage/dataTransaction.html">$dataTransaction</a><a href="functions/reference/storage/deleteGuildVar.html">$deleteGuildVar</a><a href="functions/reference/storage/deleteUserVar.html">$deleteUserVar</a><a href="functions/reference/storage/deleteVar.html">$deleteVar</a><a href="functions/reference/storage/expireGuildVar.html">$expireGuildVar</a><a href="functions/reference/storage/expireUserVar.html">$expireUserVar</a><a href="functions/reference/storage/expireVar.html">$expireVar</a><a href="functions/reference/storage/getGuildVar.html">$getGuildVar</a><a href="functions/reference/storage/getUserVar.html">$getUserVar</a><a href="functions/reference/storage/getVar.html">$getVar</a><a href="functions/reference/storage/queryVars.html">$queryVars</a><a href="functions/reference/storage/setGuildVar.html">$setGuildVar</a><a href="functions/reference/storage/setUserVar.html">$setUserVar</a><a href="functions/reference/storage/setVar.html">$setVar</a><a href="functions/reference/storage/ttlGuildVar.html">$ttlGuildVar</a><a href="functions/reference/storage/ttlUserVar.html">$ttlUserVar</a><a href="functions/reference/storage/ttlVar.html">$ttlVar</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Usuários</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/users/index.html">Visão geral</a>
+    <a href="functions/reference/users/applyForDiscovery.html">$applyForDiscovery</a><a href="functions/reference/users/auditLogs.html">$auditLogs</a><a href="functions/reference/users/avatar.html">$avatar</a><a href="functions/reference/users/banInfo.html">$banInfo</a><a href="functions/reference/users/bans.html">$bans</a><a href="functions/reference/users/channelCounts.html">$channelCounts</a><a href="functions/reference/users/deleteMyMessages.html">$deleteMyMessages</a><a href="functions/reference/users/discoveryStatus.html">$discoveryStatus</a><a href="functions/reference/users/displayName.html">$displayName</a><a href="functions/reference/users/editDiscoveryApplication.html">$editDiscoveryApplication</a><a href="functions/reference/users/editGuild.html">$editGuild</a><a href="functions/reference/users/editMember.html">$editMember</a><a href="functions/reference/users/guild.html">$guild</a><a href="functions/reference/users/guildBanner.html">$guildBanner</a><a href="functions/reference/users/guildCounts.html">$guildCounts</a><a href="functions/reference/users/guildFeatures.html">$guildFeatures</a><a href="functions/reference/users/guildIcon.html">$guildIcon</a><a href="functions/reference/users/guildMe.html">$guildMe</a><a href="functions/reference/users/leaveGuild.html">$leaveGuild</a><a href="functions/reference/users/member.html">$member</a><a href="functions/reference/users/memberCount.html">$memberCount</a><a href="functions/reference/users/members.html">$members</a><a href="functions/reference/users/nickname.html">$nickname</a><a href="functions/reference/users/searchMembers.html">$searchMembers</a><a href="functions/reference/users/selfGuilds.html">$selfGuilds</a><a href="functions/reference/users/selfLeaveGuild.html">$selfLeaveGuild</a><a href="functions/reference/users/selfUser.html">$selfUser</a><a href="functions/reference/users/setActivity.html">$setActivity</a><a href="functions/reference/users/setPresence.html">$setPresence</a><a href="functions/reference/users/setStatus.html">$setStatus</a><a href="functions/reference/users/transferOwnership.html">$transferOwnership</a><a href="functions/reference/users/user.html">$user</a><a href="functions/reference/users/userBanner.html">$userBanner</a><a href="functions/reference/users/userCreated.html">$userCreated</a><a href="functions/reference/users/userProfile.html">$userProfile</a><a href="functions/reference/users/withdrawDiscoveryApplication.html">$withdrawDiscoveryApplication</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cargos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/roles/index.html">Visão geral</a>
+    <a href="functions/reference/roles/addRole.html">$addRole</a><a href="functions/reference/roles/createRole.html">$createRole</a><a href="functions/reference/roles/deleteRole.html">$deleteRole</a><a href="functions/reference/roles/editRole.html">$editRole</a><a href="functions/reference/roles/hasRole.html">$hasRole</a><a href="functions/reference/roles/moveRole.html">$moveRole</a><a href="functions/reference/roles/removeRole.html">$removeRole</a><a href="functions/reference/roles/resetRoleHoistPositions.html">$resetRoleHoistPositions</a><a href="functions/reference/roles/role.html">$role</a><a href="functions/reference/roles/roleHasPermission.html">$roleHasPermission</a><a href="functions/reference/roles/roles.html">$roles</a><a href="functions/reference/roles/setMemberRoles.html">$setMemberRoles</a><a href="functions/reference/roles/setRoleHoistPositions.html">$setRoleHoistPositions</a><a href="functions/reference/roles/setRolePositions.html">$setRolePositions</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canais</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/channels/index.html">Visão geral</a>
+    <a href="functions/reference/channels/addRecipient.html">$addRecipient</a><a href="functions/reference/channels/announcementFollowerStats.html">$announcementFollowerStats</a><a href="functions/reference/channels/canSend.html">$canSend</a><a href="functions/reference/channels/channel.html">$channel</a><a href="functions/reference/channels/channelPerms.html">$channelPerms</a><a href="functions/reference/channels/channelPermsOf.html">$channelPermsOf</a><a href="functions/reference/channels/channelPostData.html">$channelPostData</a><a href="functions/reference/channels/channelRtcRegions.html">$channelRtcRegions</a><a href="functions/reference/channels/channels.html">$channels</a><a href="functions/reference/channels/channelSlowmode.html">$channelSlowmode</a><a href="functions/reference/channels/createChannel.html">$createChannel</a><a href="functions/reference/channels/createLinkChannel.html">$createLinkChannel</a><a href="functions/reference/channels/deleteChannel.html">$deleteChannel</a><a href="functions/reference/channels/deleteChannelOverwrite.html">$deleteChannelOverwrite</a><a href="functions/reference/channels/editChannel.html">$editChannel</a><a href="functions/reference/channels/editLinkChannel.html">$editLinkChannel</a><a href="functions/reference/channels/fetchSlowmode.html">$fetchSlowmode</a><a href="functions/reference/channels/followAnnouncement.html">$followAnnouncement</a><a href="functions/reference/channels/moveChannel.html">$moveChannel</a><a href="functions/reference/channels/removeRecipient.html">$removeRecipient</a><a href="functions/reference/channels/rtcRegions.html">$rtcRegions</a><a href="functions/reference/channels/sendTyping.html">$sendTyping</a><a href="functions/reference/channels/setCategory.html">$setCategory</a><a href="functions/reference/channels/setChannelPositions.html">$setChannelPositions</a><a href="functions/reference/channels/setContentWarning.html">$setContentWarning</a><a href="functions/reference/channels/setDefaultForumLayout.html">$setDefaultForumLayout</a><a href="functions/reference/channels/slowmode.html">$slowmode</a><a href="functions/reference/channels/typing.html">$typing</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Coletores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/collectors/index.html">Visão geral</a>
+    <a href="functions/reference/collectors/awaitMessage.html">$awaitMessage</a><a href="functions/reference/collectors/awaitReaction.html">$awaitReaction</a><a href="functions/reference/collectors/collectMessages.html">$collectMessages</a><a href="functions/reference/collectors/collectReactions.html">$collectReactions</a><a href="functions/reference/collectors/confirm.html">$confirm</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Webhooks</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/webhooks/index.html">Visão geral</a>
+    <a href="functions/reference/webhooks/createWebhook.html">$createWebhook</a><a href="functions/reference/webhooks/deleteWebhook.html">$deleteWebhook</a><a href="functions/reference/webhooks/deleteWebhookMessage.html">$deleteWebhookMessage</a><a href="functions/reference/webhooks/editWebhook.html">$editWebhook</a><a href="functions/reference/webhooks/editWebhookMessage.html">$editWebhookMessage</a><a href="functions/reference/webhooks/fetchWebhookMessage.html">$fetchWebhookMessage</a><a href="functions/reference/webhooks/sendWebhook.html">$sendWebhook</a><a href="functions/reference/webhooks/webhookInfo.html">$webhookInfo</a><a href="functions/reference/webhooks/webhooks.html">$webhooks</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Expressões</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/expressions/index.html">Visão geral</a>
+    <a href="functions/reference/expressions/cloneEmoji.html">$cloneEmoji</a><a href="functions/reference/expressions/cloneSticker.html">$cloneSticker</a><a href="functions/reference/expressions/createEmoji.html">$createEmoji</a><a href="functions/reference/expressions/createEmojisBulk.html">$createEmojisBulk</a><a href="functions/reference/expressions/createSticker.html">$createSticker</a><a href="functions/reference/expressions/createStickersBulk.html">$createStickersBulk</a><a href="functions/reference/expressions/deleteEmoji.html">$deleteEmoji</a><a href="functions/reference/expressions/deleteSticker.html">$deleteSticker</a><a href="functions/reference/expressions/editEmoji.html">$editEmoji</a><a href="functions/reference/expressions/editSticker.html">$editSticker</a><a href="functions/reference/expressions/emoji.html">$emoji</a><a href="functions/reference/expressions/emojis.html">$emojis</a><a href="functions/reference/expressions/sticker.html">$sticker</a><a href="functions/reference/expressions/stickers.html">$stickers</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Threads</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/threads/index.html">Visão geral</a>
+    <a href="functions/reference/threads/activeThreads.html">$activeThreads</a><a href="functions/reference/threads/addThreadMember.html">$addThreadMember</a><a href="functions/reference/threads/archivedThreads.html">$archivedThreads</a><a href="functions/reference/threads/archiveThread.html">$archiveThread</a><a href="functions/reference/threads/createThread.html">$createThread</a><a href="functions/reference/threads/editThread.html">$editThread</a><a href="functions/reference/threads/editThreadDefaults.html">$editThreadDefaults</a><a href="functions/reference/threads/editThreadSelf.html">$editThreadSelf</a><a href="functions/reference/threads/forumPost.html">$forumPost</a><a href="functions/reference/threads/joinThread.html">$joinThread</a><a href="functions/reference/threads/leaveThread.html">$leaveThread</a><a href="functions/reference/threads/lockThread.html">$lockThread</a><a href="functions/reference/threads/removeThreadMember.html">$removeThreadMember</a><a href="functions/reference/threads/searchThreads.html">$searchThreads</a><a href="functions/reference/threads/threadInfo.html">$threadInfo</a><a href="functions/reference/threads/threadMember.html">$threadMember</a><a href="functions/reference/threads/threadMembers.html">$threadMembers</a><a href="functions/reference/threads/unarchiveThread.html">$unarchiveThread</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Convites</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/invites/index.html">Visão geral</a>
+    <a href="functions/reference/invites/createInvite.html">$createInvite</a><a href="functions/reference/invites/deleteInvite.html">$deleteInvite</a><a href="functions/reference/invites/invite.html">$invite</a><a href="functions/reference/invites/inviteInfo.html">$inviteInfo</a><a href="functions/reference/invites/invites.html">$invites</a><a href="functions/reference/invites/setVanity.html">$setVanity</a><a href="functions/reference/invites/vanity.html">$vanity</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Linguagem</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/language/index.html">Visão geral</a>
+    <a href="functions/reference/language/abs.html">$abs</a><a href="functions/reference/language/array.html">$array</a><a href="functions/reference/language/arrayChunk.html">$arrayChunk</a><a href="functions/reference/language/arrayConcat.html">$arrayConcat</a><a href="functions/reference/language/arrayDifference.html">$arrayDifference</a><a href="functions/reference/language/arrayEvery.html">$arrayEvery</a><a href="functions/reference/language/arrayFilter.html">$arrayFilter</a><a href="functions/reference/language/arrayFind.html">$arrayFind</a><a href="functions/reference/language/arrayFlat.html">$arrayFlat</a><a href="functions/reference/language/arrayGet.html">$arrayGet</a><a href="functions/reference/language/arrayIncludes.html">$arrayIncludes</a><a href="functions/reference/language/arrayIndexOf.html">$arrayIndexOf</a><a href="functions/reference/language/arrayIntersection.html">$arrayIntersection</a><a href="functions/reference/language/arrayJoin.html">$arrayJoin</a><a href="functions/reference/language/arrayLength.html">$arrayLength</a><a href="functions/reference/language/arrayMap.html">$arrayMap</a><a href="functions/reference/language/arrayPush.html">$arrayPush</a><a href="functions/reference/language/arrayReduce.html">$arrayReduce</a><a href="functions/reference/language/arrayReverse.html">$arrayReverse</a><a href="functions/reference/language/arraySlice.html">$arraySlice</a><a href="functions/reference/language/arraySome.html">$arraySome</a><a href="functions/reference/language/arraySort.html">$arraySort</a><a href="functions/reference/language/arraySortBy.html">$arraySortBy</a><a href="functions/reference/language/arraySortWith.html">$arraySortWith</a><a href="functions/reference/language/arrayUnion.html">$arrayUnion</a><a href="functions/reference/language/arrayUnique.html">$arrayUnique</a><a href="functions/reference/language/break.html">$break</a><a href="functions/reference/language/caseCount.html">$caseCount</a><a href="functions/reference/language/caseList.html">$caseList</a><a href="functions/reference/language/ceil.html">$ceil</a><a href="functions/reference/language/clamp.html">$clamp</a><a href="functions/reference/language/continue.html">$continue</a><a href="functions/reference/language/date.html">$date</a><a href="functions/reference/language/decimal.html">$decimal</a><a href="functions/reference/language/decimalCompare.html">$decimalCompare</a><a href="functions/reference/language/decimalRound.html">$decimalRound</a><a href="functions/reference/language/endsWith.html">$endsWith</a><a href="functions/reference/language/escapeMarkdown.html">$escapeMarkdown</a><a href="functions/reference/language/fixed.html">$fixed</a><a href="functions/reference/language/floor.html">$floor</a><a href="functions/reference/language/forEach.html">$forEach</a><a href="functions/reference/language/formatBytes.html">$formatBytes</a><a href="functions/reference/language/formatNumber.html">$formatNumber</a><a href="functions/reference/language/fromBase.html">$fromBase</a><a href="functions/reference/language/hasProp.html">$hasProp</a><a href="functions/reference/language/includes.html">$includes</a><a href="functions/reference/language/incrementGuildVar.html">$incrementGuildVar</a><a href="functions/reference/language/incrementUserVar.html">$incrementUserVar</a><a href="functions/reference/language/incrementVar.html">$incrementVar</a><a href="functions/reference/language/jsonDecode.html">$jsonDecode</a><a href="functions/reference/language/jsonDelete.html">$jsonDelete</a><a href="functions/reference/language/jsonEncode.html">$jsonEncode</a><a href="functions/reference/language/jsonEntries.html">$jsonEntries</a><a href="functions/reference/language/jsonGet.html">$jsonGet</a><a href="functions/reference/language/jsonKeys.html">$jsonKeys</a><a href="functions/reference/language/jsonMerge.html">$jsonMerge</a><a href="functions/reference/language/jsonSet.html">$jsonSet</a><a href="functions/reference/language/jsonValues.html">$jsonValues</a><a href="functions/reference/language/loopAccumulator.html">$loopAccumulator</a><a href="functions/reference/language/loopIndex.html">$loopIndex</a><a href="functions/reference/language/loopValue.html">$loopValue</a><a href="functions/reference/language/mention.html">$mention</a><a href="functions/reference/language/object.html">$object</a><a href="functions/reference/language/padEnd.html">$padEnd</a><a href="functions/reference/language/padStart.html">$padStart</a><a href="functions/reference/language/paginate.html">$paginate</a><a href="functions/reference/language/parseDate.html">$parseDate</a><a href="functions/reference/language/percent.html">$percent</a><a href="functions/reference/language/pullGuildVar.html">$pullGuildVar</a><a href="functions/reference/language/pullUserVar.html">$pullUserVar</a><a href="functions/reference/language/pullVar.html">$pullVar</a><a href="functions/reference/language/pushGuildVar.html">$pushGuildVar</a><a href="functions/reference/language/pushUserVar.html">$pushUserVar</a><a href="functions/reference/language/pushVar.html">$pushVar</a><a href="functions/reference/language/range.html">$range</a><a href="functions/reference/language/regexMatch.html">$regexMatch</a><a href="functions/reference/language/regexReplace.html">$regexReplace</a><a href="functions/reference/language/regexTest.html">$regexTest</a><a href="functions/reference/language/relativeTime.html">$relativeTime</a><a href="functions/reference/language/repeat.html">$repeat</a><a href="functions/reference/language/repeatText.html">$repeatText</a><a href="functions/reference/language/round.html">$round</a><a href="functions/reference/language/setGuildVarPath.html">$setGuildVarPath</a><a href="functions/reference/language/setUserVarPath.html">$setUserVarPath</a><a href="functions/reference/language/setVarPath.html">$setVarPath</a><a href="functions/reference/language/sliceText.html">$sliceText</a><a href="functions/reference/language/sortLeft.html">$sortLeft</a><a href="functions/reference/language/sortRight.html">$sortRight</a><a href="functions/reference/language/split.html">$split</a><a href="functions/reference/language/startsWith.html">$startsWith</a><a href="functions/reference/language/toBase.html">$toBase</a><a href="functions/reference/language/truncate.html">$truncate</a><a href="functions/reference/language/while.html">$while</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Agendamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/schedule/index.html">Visão geral</a>
+    <a href="functions/reference/schedule/editSchedule.html">$editSchedule</a><a href="functions/reference/schedule/failedSchedules.html">$failedSchedules</a><a href="functions/reference/schedule/pauseSchedule.html">$pauseSchedule</a><a href="functions/reference/schedule/resumeSchedule.html">$resumeSchedule</a><a href="functions/reference/schedule/retrySchedule.html">$retrySchedule</a><a href="functions/reference/schedule/schedule.html">$schedule</a><a href="functions/reference/schedule/scheduleCron.html">$scheduleCron</a><a href="functions/reference/schedule/scheduleEvery.html">$scheduleEvery</a><a href="functions/reference/schedule/scheduleHistory.html">$scheduleHistory</a><a href="functions/reference/schedule/schedules.html">$schedules</a><a href="functions/reference/schedule/unschedule.html">$unschedule</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Rede</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/network/index.html">Visão geral</a>
+    <a href="functions/reference/network/http.html">$http</a><a href="functions/reference/network/httpChunk.html">$httpChunk</a><a href="functions/reference/network/httpChunkIndex.html">$httpChunkIndex</a><a href="functions/reference/network/httpJson.html">$httpJson</a><a href="functions/reference/network/httpMultipart.html">$httpMultipart</a><a href="functions/reference/network/httpStream.html">$httpStream</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canvas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/canvas/index.html">Visão geral</a>
+    <a href="functions/reference/canvas/canvasAvatar.html">$canvasAvatar</a><a href="functions/reference/canvas/canvasBadges.html">$canvasBadges</a><a href="functions/reference/canvas/canvasCircle.html">$canvasCircle</a><a href="functions/reference/canvas/canvasCreate.html">$canvasCreate</a><a href="functions/reference/canvas/canvasDispose.html">$canvasDispose</a><a href="functions/reference/canvas/canvasFont.html">$canvasFont</a><a href="functions/reference/canvas/canvasImage.html">$canvasImage</a><a href="functions/reference/canvas/canvasLine.html">$canvasLine</a><a href="functions/reference/canvas/canvasProgress.html">$canvasProgress</a><a href="functions/reference/canvas/canvasRect.html">$canvasRect</a><a href="functions/reference/canvas/canvasSend.html">$canvasSend</a><a href="functions/reference/canvas/canvasText.html">$canvasText</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Eventos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/events/index.html">Visão geral</a>
+    <a href="functions/reference/events/eventChannelID.html">$eventChannelID</a><a href="functions/reference/events/eventContent.html">$eventContent</a><a href="functions/reference/events/eventData.html">$eventData</a><a href="functions/reference/events/eventEmoji.html">$eventEmoji</a><a href="functions/reference/events/eventErrorCode.html">$eventErrorCode</a><a href="functions/reference/events/eventErrorMessage.html">$eventErrorMessage</a><a href="functions/reference/events/eventGuildID.html">$eventGuildID</a><a href="functions/reference/events/eventMessageID.html">$eventMessageID</a><a href="functions/reference/events/eventName.html">$eventName</a><a href="functions/reference/events/eventOldContent.html">$eventOldContent</a><a href="functions/reference/events/eventUserID.html">$eventUserID</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>SDK</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/sdk/index.html">Visão geral</a>
+    <a href="functions/reference/sdk/cdnURL.html">$cdnURL</a><a href="functions/reference/sdk/flags.html">$flags</a><a href="functions/reference/sdk/instanceValue.html">$instanceValue</a><a href="functions/reference/sdk/inviteURL.html">$inviteURL</a><a href="functions/reference/sdk/sdkCacheLimit.html">$sdkCacheLimit</a><a href="functions/reference/sdk/sdkCollection.html">$sdkCollection</a><a href="functions/reference/sdk/sdkConstant.html">$sdkConstant</a><a href="functions/reference/sdk/sdkError.html">$sdkError</a><a href="functions/reference/sdk/sdkFormat.html">$sdkFormat</a><a href="functions/reference/sdk/sdkParse.html">$sdkParse</a><a href="functions/reference/sdk/snowflake.html">$snowflake</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Instância</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/instance/index.html">Visão geral</a>
+    <a href="functions/reference/instance/applicationInfo.html">$applicationInfo</a><a href="functions/reference/instance/botReadiness.html">$botReadiness</a><a href="functions/reference/instance/discoveryCategories.html">$discoveryCategories</a><a href="functions/reference/instance/emojiMetadata.html">$emojiMetadata</a><a href="functions/reference/instance/emojiSource.html">$emojiSource</a><a href="functions/reference/instance/experiments.html">$experiments</a><a href="functions/reference/instance/gatewayInfo.html">$gatewayInfo</a><a href="functions/reference/instance/instanceBadges.html">$instanceBadges</a><a href="functions/reference/instance/instanceInfo.html">$instanceInfo</a><a href="functions/reference/instance/oauthApplications.html">$oauthApplications</a><a href="functions/reference/instance/resolveEmoji.html">$resolveEmoji</a><a href="functions/reference/instance/searchDiscoveryGuilds.html">$searchDiscoveryGuilds</a><a href="functions/reference/instance/stickerMetadata.html">$stickerMetadata</a><a href="functions/reference/instance/stickerSource.html">$stickerSource</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cache</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/cache/index.html">Visão geral</a>
+    <a href="functions/reference/cache/cacheStats.html">$cacheStats</a><a href="functions/reference/cache/cascadeCache.html">$cascadeCache</a><a href="functions/reference/cache/evictCachedChannel.html">$evictCachedChannel</a><a href="functions/reference/cache/sweepCache.html">$sweepCache</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Gateway</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/gateway/index.html">Visão geral</a>
+    <a href="functions/reference/gateway/clusterInfo.html">$clusterInfo</a><a href="functions/reference/gateway/fetchGatewayMembers.html">$fetchGatewayMembers</a><a href="functions/reference/gateway/gatewayConstants.html">$gatewayConstants</a><a href="functions/reference/gateway/gatewaySessionFresh.html">$gatewaySessionFresh</a><a href="functions/reference/gateway/gatewayShouldReconnect.html">$gatewayShouldReconnect</a><a href="functions/reference/gateway/gatewayStatus.html">$gatewayStatus</a><a href="functions/reference/gateway/guildMatchesShard.html">$guildMatchesShard</a><a href="functions/reference/gateway/normalizeGatewayPayload.html">$normalizeGatewayPayload</a><a href="functions/reference/gateway/recommendedShardCount.html">$recommendedShardCount</a><a href="functions/reference/gateway/requestChannelCounts.html">$requestChannelCounts</a><a href="functions/reference/gateway/requestForumUnreads.html">$requestForumUnreads</a><a href="functions/reference/gateway/requestGatewayMembers.html">$requestGatewayMembers</a><a href="functions/reference/gateway/requestGuildCounts.html">$requestGuildCounts</a><a href="functions/reference/gateway/restDefaults.html">$restDefaults</a><a href="functions/reference/gateway/restRateLimits.html">$restRateLimits</a><a href="functions/reference/gateway/shardIdForGuild.html">$shardIdForGuild</a><a href="functions/reference/gateway/shardInfo.html">$shardInfo</a><a href="functions/reference/gateway/subscribeThreads.html">$subscribeThreads</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Voz</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/voice/index.html">Visão geral</a>
+    <a href="functions/reference/voice/botVoiceChannel.html">$botVoiceChannel</a><a href="functions/reference/voice/botVoiceState.html">$botVoiceState</a><a href="functions/reference/voice/voiceChannelOf.html">$voiceChannelOf</a><a href="functions/reference/voice/voiceJoin.html">$voiceJoin</a><a href="functions/reference/voice/voiceLeave.html">$voiceLeave</a><a href="functions/reference/voice/voiceMembers.html">$voiceMembers</a><a href="functions/reference/voice/voiceState.html">$voiceState</a><a href="functions/reference/voice/voiceStates.html">$voiceStates</a><a href="functions/reference/voice/voiceStatus.html">$voiceStatus</a><a href="functions/reference/voice/voiceStop.html">$voiceStop</a><a href="functions/reference/voice/voiceVolume.html">$voiceVolume</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Música</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/music/index.html">Visão geral</a>
+    <a href="functions/reference/music/musicClear.html">$musicClear</a><a href="functions/reference/music/musicFilters.html">$musicFilters</a><a href="functions/reference/music/musicLoop.html">$musicLoop</a><a href="functions/reference/music/musicMove.html">$musicMove</a><a href="functions/reference/music/musicNowPlaying.html">$musicNowPlaying</a><a href="functions/reference/music/musicPause.html">$musicPause</a><a href="functions/reference/music/musicPlay.html">$musicPlay</a><a href="functions/reference/music/musicQueue.html">$musicQueue</a><a href="functions/reference/music/musicRemove.html">$musicRemove</a><a href="functions/reference/music/musicResume.html">$musicResume</a><a href="functions/reference/music/musicSearch.html">$musicSearch</a><a href="functions/reference/music/musicSeek.html">$musicSeek</a><a href="functions/reference/music/musicShuffle.html">$musicShuffle</a><a href="functions/reference/music/musicSkip.html">$musicSkip</a><a href="functions/reference/music/musicStop.html">$musicStop</a><a href="functions/reference/music/musicVolume.html">$musicVolume</a>
+  </div>
+</details></div></section><section><h2>Recursos</h2><div><a href="music.html">Música e voz</a><a href="canvas.html">Canvas para cartões</a><a href="images.html">Imagens e anexos por stream</a><a href="integrations.html">Integrações e suporte da plataforma</a><a href="observability.html">Logs, correlação e métricas</a></div></section><section><h2>Referência</h2><div><a href="cli.html" aria-current="page">Referência da CLI</a><a href="testing.html">Testes e validação</a><a href="troubleshooting.html">Problemas comuns</a><a href="parity.html">Cobertura e compatibilidade</a><a href="parity-matrix.html">Matriz automática de paridade</a><a href="editor.html">Editor e diagnóstico local</a></div></section><section><h2>Histórico</h2><div><a href="changelog.html">Changelog</a><a href="versioning.html">Versionamento</a></div></section><section><h2>Projeto</h2><div><a href="architecture.html">Arquitetura</a><a href="benchmarks.html">Benchmarks locais</a><a href="repository.html">Trabalhar no repositório</a><a href="plan.html">Plano de implementação do Yuzuha</a><a href="project.html">O projeto Yuzuha</a><a href="validation.html">Validação local</a></div></section></nav>
+        </details>
+      </aside>
+      <article class="docs-content">
+<h1 id="referencia-da-cli">Referência da CLI</h1>
+<p>A CLI acompanha a biblioteca. Depois de instalar o pacote em um bot, use <code>npx yuzuha</code> ou os scripts do scaffold. Na árvore da biblioteca, compile e execute <code>node dist/cli.js</code> na raiz do repositório.</p>
+<h2 id="comandos">Comandos</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Comando</th><th>Comportamento</th></tr></thead>
+<tbody><tr><td><code>yuzuha</code>, <code>yuzuha help</code> ou <code>yuzuha --help</code></td><td>Mostra ajuda</td></tr><tr><td><code>yuzuha --version</code></td><td>Mostra a versão do manifest</td></tr><tr><td><code>yuzuha init &lt;diretório&gt; [--js | --ts] [--functions] [--local] [--template nome]</code></td><td>Cria um projeto em pasta nova; TS por padrão</td></tr><tr><td><code>yuzuha templates [--json]</code></td><td>Lista nomes, descrições e comandos das bases</td></tr><tr><td><code>yuzuha check [config ou diretório] [--json]</code></td><td>Importa e valida sem login</td></tr><tr><td><code>yuzuha functions [--json] [--category nome] [--search termo]</code></td><td>Lista e busca assinaturas e descrições</td></tr><tr><td><code>yuzuha functions --catalog [--config arquivo] [--plugins-only]</code></td><td>Exporta metadados JSON</td></tr><tr><td><code>yuzuha lint &lt;arquivo ou diretório&gt; [--json] [--catalog arquivo]</code></td><td>Diagnóstico de texto sem imports</td></tr><tr><td><code>yuzuha test &lt;cenários.json&gt; [--json]</code></td><td>Compara comandos/scripts em mocks offline</td></tr><tr><td><code>yuzuha data &lt;stats/cleanup/backup/restore&gt; &lt;store&gt; [opções]</code></td><td>Manutenção e backup sem config</td></tr><tr><td><code>yuzuha doctor [config] [--json]</code></td><td>Diagnóstico offline, sem exibir token</td></tr><tr><td><code>yuzuha editor</code></td><td>Caminho da extensão VS Code incluída no pacote</td></tr><tr><td><code>yuzuha run [config] [--shards &lt;auto|N&gt;] [--shards-per-process &lt;N&gt;] [--health-port porta] [--health-host host]</code></td><td>Carrega ambiente, config e comandos e conecta (ou supervisiona processos de shards)</td></tr><tr><td><code>yuzuha dev [config] [--health-port porta] [--health-host host]</code></td><td>Executa com recarga dos arquivos de comando</td></tr></tbody>
+</table></div>
+<p>Opções desconhecidas ou repetidas, argumentos extras e <code>--js --ts</code> juntos são erros. <code>--functions</code> acrescenta um comando de exemplo em <code>yuzuha/functions</code>; os demais comandos do scaffold são nativos. <code>init</code> não instala dependências automaticamente.</p>
+<h2 id="descoberta-da-config">Descoberta da config</h2>
+<p>Sem caminho explícito, a ordem é <code>yuzuha.config.ts</code>, <code>yuzuha.config.js</code>, <code>yuzuha.config.mjs</code>, <code>src/index.ts</code>, <code>src/index.js</code> e <code>src/index.mjs</code>, no diretório atual. Outros nomes precisam ser informados:</p>
+<pre><code class="language-sh">yuzuha check ./config/bot.ts
+yuzuha run ./config/bot.ts</code></pre>
+<p>O export default pode ser um objeto de configuração ou uma instância criada por <code>bootstrap()</code>. Em <code>yuzuha.config</code>, o campo <code>commands</code> é resolvido a partir da pasta da config; em <code>src/index</code>, <code>./commands</code> aponta para a pasta <code>commands</code> na raiz do projeto. <code>setup(bot)</code> roda antes de carregar o diretório e pode registrar plugins, eventos e funções usados por function mode e comandos manuais. Os comandos da pasta entram no conjunto de <code>setup</code>; colisões recusam a carga.</p>
+<p><code>run</code> e <code>dev</code> leem o <code>.env</code> da pasta da config; em <code>src/index</code>, leem o <code>.env</code> da raiz do projeto. Variáveis já definidas no processo têm prioridade. <code>check</code> não carrega <code>.env</code> automaticamente.</p>
+<h2 id="execucao-com-multiplos-shards">Execução com múltiplos shards</h2>
+<pre><code class="language-sh">yuzuha run --shards 4
+yuzuha run ./config/bot.ts --shards 8 --shards-per-process 2
+yuzuha run --shards auto</code></pre>
+<p><code>--shards</code> aceita <code>auto</code> ou um inteiro entre <code>1</code> e <code>4096</code>; <code>--shards-per-process</code> aceita um inteiro entre <code>1</code> e <code>4096</code> e exige <code>--shards</code>. <code>dev</code> permanece restrito a processo único.</p>
+<p>Com <code>--shards</code> no processo principal, a CLI carrega o <code>.env</code> da pasta da config — ou da raiz do projeto em <code>src/index</code> —, valida <code>FLUXER_BOT_TOKEN</code>, importa dinamicamente o peer opcional <code>@fluxerjs/sharding</code> (falha com <code>SHARDING_UNAVAILABLE</code> se ausente) e inicia o <code>ShardingManager</code> apontando para o próprio binário da CLI (<code>yuzuha run &lt;config&gt;</code>), inclusive quando a config descoberta é <code>src/index</code> com <code>bootstrap()</code>. Em <code>--shards auto</code>, a contagem de servidores vem de <code>GET /users/@me/guilds</code> via REST antes do spawn. <code>SIGINT</code> e <code>SIGTERM</code> são repassados para <code>manager.destroy()</code>, que aguarda o encerramento limpo de todos os processos filhos.</p>
+<p>Nos processos filhos gerados pelo <code>ShardingManager</code>, <code>yuzuha run</code> detecta as variáveis <code>FLUXER_SHARD_*</code> e o canal IPC, anexa <code>attachShardClientUtil(bot.client)</code> antes de <code>bot.login()</code>, inicia o <code>Scheduler</code> e a limpeza de variáveis apenas no shard líder por padrão (veja <a href="integrations.html">Integrações</a>) e chama <code>notifyReady()</code> quando a conexão conclui.</p>
+<h2 id="validacao-e-json">Validação e JSON</h2>
+<pre><code class="language-sh">yuzuha check ./yuzuha.config.ts --json
+yuzuha check ./commands --json</code></pre>
+<p>Sucesso produz um objeto na saída padrão:</p>
+<pre><code class="language-json">{
+  &quot;valid&quot;: true,
+  &quot;version&quot;: &quot;0.2.0&quot;,
+  &quot;commands&quot;: [
+    {
+      &quot;name&quot;: &quot;ping&quot;,
+      &quot;description&quot;: &quot;Responde com a latência.&quot;,
+      &quot;usage&quot;: &quot;!ping&quot;,
+      &quot;args&quot;: [],
+      &quot;flags&quot;: [],
+      &quot;examples&quot;: [],
+      &quot;subcommands&quot;: []
+    }
+  ]
+}</code></pre>
+<p><code>aliases</code> e <code>description</code> aparecem quando definidos pelo comando. O exemplo acima ilustra o formato, não o número de comandos da config incluída no repo. <code>args</code> e <code>flags</code> expõem nome, tipo, obrigatoriedade, aliases, descrição, escolhas, valor padrão e limites definidos. Validadores e outros callbacks são omitidos. <code>subcommands</code> usa o mesmo formato recursivamente; <code>usage</code> contém o caminho completo. O prefixo vem da configuração estática; para uma função de prefixo, o catálogo usa <code>!</code> sem executar a função.</p>
+<p>Em caso de falha, o código de saída é <code>1</code> e o erro vai para stderr:</p>
+<pre><code class="language-json">{
+  &quot;valid&quot;: false,
+  &quot;code&quot;: &quot;UNKNOWN_FUNCTION&quot;,
+  &quot;message&quot;: &quot;...&quot;
+}</code></pre>
+<p>O campo <code>message</code> traz o diagnóstico e pode incluir linha, coluna e trecho do script. Não analise sua redação; use <code>valid</code> e <code>code</code>. Logs emitidos pela config, por plugins ou por comandos durante o import são responsabilidade desses módulos e podem se misturar à saída.</p>
+<p>Ao validar só uma pasta, o bot usa apenas funções internas. Se seus scripts dependem de funções de plugin, valide a config que registra esse plugin.</p>
+<p><code>check</code> verifica nomes/aliases, definições, permissões e scripts. Não executa os comandos, não faz typecheck TS e não comprova token ou permissões remotas. Config e módulos importados são código confiável e podem executar efeitos.</p>
+<h2 id="diagnostico-offline-doctor">Diagnóstico offline (<code>doctor</code>)</h2>
+<pre><code class="language-sh">yuzuha doctor
+yuzuha doctor ./yuzuha.config.ts --json</code></pre>
+<p><code>doctor</code> executa verificações locais (<code>offline: true</code>) sem conectar ao gateway nem expor segredos:</p>
+<ul>
+<li><code>node</code> e <code>sdk</code>: conferem Node <code>&gt;= 22.13.0</code> e <code>@fluxerjs/core</code> fixado em <code>3.4.0</code>.</li><li><code>token</code>: verifica presença em <code>FLUXER_BOT_TOKEN</code> ou <code>.env</code> ao lado da config, sem exibir o valor nem poluir <code>process.env</code>.</li><li><code>config</code>: importa e valida a config e os comandos (incluindo o código de <code>YuzuhaError</code> em caso de falha, como <code>DISCOVERY_OPTIONS</code> ou <code>CACHE_SWEEPER_OPTIONS</code>).</li><li><code>client</code>: inspeciona <code>discovery</code> (alertando com <code>warn</code> em HTTP não-loopback sem TLS e ocultando credenciais/query da URL), <code>clientOptions</code> (<code>shardCount</code>, <code>shardIds</code>, <code>cache</code>, <code>ignoredEvents</code>) e <code>cacheSweepers</code> ativos (alertando se <code>cache.messages: false</code> coexistir com <code>cacheSweepers.messages</code>).</li><li><code>permissions</code> e <code>storage</code>: validam nomes de permissões declaradas nos comandos e permissões de leitura/escrita no caminho do store.</li>
+</ul>
+<h2 id="consultar-funcoes">Consultar funções</h2>
+<pre><code class="language-sh">yuzuha functions --category moderation
+yuzuha functions --category storage --json
+yuzuha functions --search mensagem
+yuzuha functions --search reply --category messages
+yuzuha functions --search &#39;$nickname&#39; --json</code></pre>
+<p>Categorias internas: <code>context</code>, <code>flow</code>, <code>guards</code>, <code>values</code>, <code>messages</code>, <code>embeds</code>, <code>moderation</code> e <code>storage</code>. O filtro é exato; uma categoria inexistente produz erro e lista as disponíveis.</p>
+<p><code>--search &lt;termo&gt;</code> procura trechos nos nomes, aliases e descrições, ignorando maiúsculas e minúsculas. Espaços nas extremidades e um <code>$</code> inicial são removidos; a comparação preserva acentos e não faz busca aproximada. Use aspas simples ao passar <code>$</code> pelo shell. A ordem do catálogo é mantida. O filtro combina com <code>--category</code>, <code>--json</code>, <code>--catalog</code> e as opções de plugins, respeitando suas restrições.</p>
+<p>Sem resultados, o modo textual mostra <code>Nenhuma função encontrada.</code>; <code>--json</code> retorna <code>[]</code> e <code>--catalog</code> retorna <code>{ &quot;version&quot;: 1, &quot;functions&quot;: [] }</code>, sempre com código de saída <code>0</code>. <code>--search</code> ausente, vazio ou repetido produz erro <code>USAGE</code>. Categoria desconhecida continua produzindo <code>CATEGORY</code>, mesmo quando a busca não encontra funções.</p>
+<p>A listagem usa o registro interno, sem carregar config ou plugins. Em JSON, cada função inclui <code>name</code>, <code>aliases</code> quando presentes, <code>category</code>, <code>description</code>, <code>usage</code>, <code>minArgs</code> e <code>maxArgs</code>. A função executável não é serializada.</p>
+<h2 id="modo-de-desenvolvimento">Modo de desenvolvimento</h2>
+<p>O watcher observa arquivos <code>.js</code>, <code>.mjs</code>, <code>.cjs</code>, <code>.ts</code> e <code>.mts</code> de comandos recursivamente, ignorando declarações <code>.d.ts</code>. Eventos próximos são agrupados antes de recarregar. Recargas são serializadas.</p>
+<p>Uma carga inválida é recusada e a versão anterior continua ativa. Uma carga válida substitui somente os comandos daquela pasta; comandos manuais e de <code>setup</code> permanecem registrados.</p>
+<p>Config, ambiente e plugins não são recarregados. Alterações em dependências importadas também podem exigir reinício, pois não há invalidação geral do cache ESM. Evite efeitos de inicialização em módulos reimportados.</p>
+<p><code>SIGINT</code> e <code>SIGTERM</code> fecham o watcher, aguardam comandos em execução (com limite padrão de <code>10_000</code> ms na CLI, ou <code>timeoutMs</code> configurado em <code>runBot</code>), encerram o client, fecham o servidor HTTP de healthcheck (quando ativo) e fecham o store da config. <code>unhandledRejection</code> e <code>uncaughtException</code> reportam a falha via <code>onError</code>/<code>logger</code>, definem <code>process.exitCode = 1</code>, iniciam o mesmo encerramento limitado e removem os listeners instalados. O encerramento usa o contrato de propriedade descrito em <a href="storage.html">Armazenamento</a>.</p>
+<p>Quando <code>--health-port &lt;porta&gt;</code> (<code>1..65535</code>) é informado em <code>yuzuha run</code> ou <code>yuzuha dev</code> (com <code>--health-host &lt;host&gt;</code> opcional, padrão <code>127.0.0.1</code>), a CLI inicia <code>startHealthServer</code> antes do login expondo <code>/health</code> e <code>/healthz</code> (<code>200</code> quando <code>ok</code>, <code>503</code> durante <code>starting</code> ou <code>closed</code>). Se <code>bot.options.metrics</code> implementar <code>render()</code> (como <code>createPrometheusMetrics()</code>), a rota <code>GET /metrics</code> também é publicada automaticamente na mesma porta. Veja <a href="observability.html">OBSERVABILITY.md</a>.</p>
+<h2 id="gerar-javascript-ou-typescript">Gerar JavaScript ou TypeScript</h2>
+<pre><code class="language-sh">yuzuha init ./meu-bot-js --js
+yuzuha init ./meu-bot-ts --ts</code></pre>
+<p>A pasta deve ser nova. O scaffold inclui três comandos, <code>src/index</code>, <code>.env.example</code>, <code>.gitignore</code>, scripts de execução e <code>test/hello.test.js</code> ou <code>.ts</code> com <code>npm test</code>. TS inclui <code>tsconfig.json</code>, dependências de tipos e <code>tsx</code> para os testes; o JS roda como ESM diretamente no Node.</p>
+<p>Por padrão, a dependência usa <code>^0.2.0</code> do npm. A opção <code>--local</code> troca essa dependência por <code>file:</code> apontando para a instalação que gerou o scaffold. Use <code>--local</code> para desenvolver a biblioteca; compartilhe projetos com a dependência npm. Instale as dependências antes de executar <code>npm test</code>. Veja o <a href="quickstart.html">guia de início rápido</a>.</p>
+<h2 id="bases-de-bots">Bases de bots</h2>
+<p>Na árvore compilada, liste as opções e gere uma pasta nova:</p>
+<pre><code class="language-sh">node dist/cli.js templates
+node dist/cli.js templates --json
+node dist/cli.js init ../bot-comunidade --template community --ts --local</code></pre>
+<p>Bases: <code>simple</code>, <code>multifunctional</code>, <code>moderation</code>, <code>community</code>, <code>economy</code>, <code>entertainment</code> e <code>utility</code>. Cada uma aceita <code>--js</code>, <code>--ts</code>, <code>--functions</code> e <code>--local</code>. A multifuncional reúne todos os conjuntos: 24 arquivos de comandos, com subcomandos de regras, sugestões, enquetes e notas. As bases incluem embeds, README com exemplos e testes offline próprios.</p>
+<p><code>templates</code> não importa configuração nem conecta. Em JSON, retorna uma lista com <code>name</code>, <code>description</code> e <code>commands</code> (caminhos dos comandos raiz). Sem <code>--template</code>, <code>init</code> mantém o scaffold original com <code>ping</code>, <code>hello</code> e <code>ban</code>. As opções novas dependem desta árvore compilada até a próxima publicação. Consulte comandos, limites e permissões em <a href="bot-bases.html">Bases de bots</a>.</p>
+<h2 id="lint-sem-imports">Lint sem imports</h2>
+<pre><code class="language-sh">yuzuha lint ./commands --json
+yuzuha lint ./scripts/boas-vindas.yz --catalog ./tooling/plugins.json</code></pre>
+<p><code>lint</code> analisa somente texto: arquivos <code>.yz</code>/<code>.yuzuha</code> e strings estáticas de JS/TS, MJS/CJS, MTS/CTS e JSX/TSX. Nunca importa os alvos, configs ou catálogos. Compartilha diagnósticos com o editor: sintaxe, função desconhecida, aridade e limite de fonte. Não é um typechecker JS/TS. Templates dinâmicos seguem a limitação lexical descrita em <a href="editor.html">Editor e diagnóstico local</a>.</p>
+<p><code>--catalog caminho</code> pode aparecer até 16 vezes para acrescentar metadados de plugins. Duplicações de nomes/aliases, inclusive com builtins, são recusadas. Diretórios são percorridos sem seguir symlinks; <code>node_modules</code>, <code>.git</code>, <code>dist</code>, <code>coverage</code>, <code>artifacts</code> e declarações <code>.d.ts</code>/<code>.d.mts</code>/<code>.d.cts</code> são ignorados. Limites: 1000 arquivos, 2 MB por arquivo, 20 MB totais, 32 níveis de diretório e 10000 diagnósticos. Cada diretório aceita até 10000 entradas.</p>
+<p>Em JSON, retorna <code>{ valid, offline: true, files, diagnostics }</code>; cada diagnóstico inclui <code>file</code>, <code>code</code>, <code>message</code>, offsets e <code>range</code> com linha/coluna 1-based. Diagnósticos resultam em código de saída <code>1</code> e relatório em stdout; erros de entrada/catálogo usam stderr. Nenhuma função do catálogo é executada.</p>
+<h2 id="exportar-catalogos">Exportar catálogos</h2>
+<pre><code class="language-sh">yuzuha functions --catalog &gt; funcoes-completas.json
+yuzuha functions --catalog --config ./yuzuha.config.ts --plugins-only &gt; tooling/plugins.json</code></pre>
+<p><code>--catalog</code> produz <code>{ version: 1, functions: [...] }</code>. Sem config, contém apenas builtins. <code>--config</code> precisa ser explícito e importa config/setup de confiança, sem ler <code>.env</code>, carregar o diretório de comandos ou fazer login; a config não é procurada automaticamente nessa operação. Funções não são executadas para gerar metadados, mas o código de inicialização da config/plugin roda normalmente. <code>--category</code> filtra antes da exportação.</p>
+<p><code>--plugins-only</code> exige <code>--catalog</code> e <code>--config</code> e remove funções internas pelo nome canônico, preservando funções personalizadas de qualquer categoria. Use essa opção ao fornecer o catálogo como complemento para o editor ou <code>lint</code>, que já conhecem as funções internas. <code>execute</code> nunca é exportado. Os campos precisam respeitar o contrato de catálogo do editor.</p>
+<h2 id="cenarios-de-comandos-offline">Cenários de comandos offline</h2>
+<pre><code class="language-sh">yuzuha test ./test/cenarios.json --json</code></pre>
+<p>O arquivo é JSON com <code>version: 1</code> e <code>scenarios</code>. Exemplo completo:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;scenarios&quot;: [{
+    &quot;name&quot;: &quot;resposta e autorização&quot;,
+    &quot;commands&quot;: [
+      { &quot;name&quot;: &quot;ping&quot;, &quot;code&quot;: &quot;$reply[Pong]&quot; },
+      { &quot;name&quot;: &quot;ban&quot;, &quot;code&quot;: &quot;$ban[2;motivo]&quot; }
+    ],
+    &quot;members&quot;: [
+      { &quot;guildID&quot;: &quot;100&quot;, &quot;id&quot;: &quot;1&quot;, &quot;owner&quot;: false, &quot;permissions&quot;: [], &quot;rank&quot;: 10 }
+    ],
+    &quot;messages&quot;: [
+      { &quot;content&quot;: &quot;!ping&quot;, &quot;expect&quot;: { &quot;outcome&quot;: &quot;success&quot;, &quot;responses&quot;: [&quot;Pong&quot;] } },
+      { &quot;content&quot;: &quot;!ban&quot;, &quot;expect&quot;: { &quot;outcome&quot;: &quot;guarded&quot;, &quot;actions&quot;: [], &quot;errorCodes&quot;: [] } }
+    ]
+  }]
+}</code></pre>
+<p>Cada cenário cria <code>MockTransport</code>, <code>MemoryStore</code> e recursos simulados novos; mensagens do mesmo cenário compartilham estado. HTTP e scheduler ficam desativados; recursos não configurados falham localmente. Não há imports, <code>eval</code>, login, armazenamento persistente ou ações reais a partir desse JSON. Scripts usam somente o interpretador limitado do Yuzuha.</p>
+<p>Campos opcionais do cenário: <code>prefix</code> (padrão <code>!</code>) e <code>members</code>. Cada comando aceita <code>name</code>, <code>code</code>, <code>aliases</code>, <code>permissions</code>, <code>botPermissions</code> e <code>guildOnly</code>. Membros declaram <code>guildID</code>, <code>id</code>, <code>permissions</code> por nome e <code>rank</code>; <code>owner</code> é <code>false</code> quando omitido e <code>topRoleID</code> é opcional. As entradas substituem membros do mock: por padrão, servidor <code>100</code> tem autor <code>1</code> dono, bot <code>999</code> administrador com rank 90 e alvo <code>2</code> com rank 1. Configure o autor explicitamente ao testar negação de permissão.</p>
+<p>Mensagens aceitam <code>content</code>, <code>authorID</code>, <code>channelID</code>, <code>guildID</code> e <code>mentions</code>. Os padrões são autor <code>1</code>, canal <code>200</code> e servidor <code>100</code>; <code>guildID: null</code> simula DM. <code>expect.outcome</code> é obrigatório: <code>success</code>, <code>guarded</code>, <code>error</code> ou <code>ignored</code>. <code>responses</code>, <code>errorCodes</code> e <code>actions</code> são opcionais; quando presentes, precisam corresponder exatamente aos arrays observados nessa mensagem. <code>responses</code> contém conteúdo textual de envios/replies em ordem; não confere embeds/anexos. <code>actions</code> contém pares <code>{ action, targetID }</code> de moderação. <code>errorCodes</code> registra os códigos recebidos por <code>onError</code>: guards não entram nesse hook e erros de função podem aparecer encapsulados como <code>FUNCTION_ERROR</code>.</p>
+<p>Limites por arquivo: 5 MB, 100 cenários com nomes distintos, 50 comandos e 100 mensagens por cenário, 1000 mensagens totais e 100 membros por cenário. Cada script/mensagem tem no máximo 100000 caracteres; o runtime usa prazo cooperativo de 1 s, 10000 chamadas e saída de 100000 caracteres por execução. Campos desconhecidos, <code>run</code> e código JS embutido são recusados.</p>
+<p>O relatório JSON inclui <code>valid</code>, <code>offline</code> e resultados por cenário/mensagem, com valores observados e nomes dos campos divergentes em <code>mismatches</code>. Uma expectativa divergente resulta em saída <code>1</code> e não interrompe as outras mensagens. Falhas de schema/compilação usam o diagnóstico da CLI em stderr.</p>
+<h2 id="manutencao-de-estado-pela-cli">Manutenção de estado pela CLI</h2>
+<pre><code class="language-sh">yuzuha data stats ./state.sqlite --json
+yuzuha data cleanup ./state.sqlite --limit 100 --json
+yuzuha data backup ./state.sqlite --file ./backup.json
+yuzuha data restore ./state.sqlite --file ./backup.json --policy merge --json
+yuzuha data restore ./state.sqlite --file ./backup.json --policy merge --apply</code></pre>
+<p>O caminho do store deve existir e terminar em <code>.json</code>, <code>.sqlite</code> ou <code>.db</code>. Esses comandos não importam config. As saídas são JSON, inclusive sem <code>--json</code>. <code>stats</code> lê estatísticas; <code>cleanup</code> confirma um lote limitado de remoções e aceita <code>--cursor</code> com a chave devolvida no lote anterior. <code>backup</code> escreve o envelope em stdout ou cria o arquivo de <code>--file</code> com modo <code>0600</code>, recusando sobrescrevê-lo.</p>
+<p><code>restore</code> exige <code>--file</code> e simula por padrão; somente <code>--apply</code> confirma a restauração. <code>--policy</code> aceita <code>replace</code> (padrão) ou <code>merge</code>. Backups de entrada são limitados a 50 MB. SQLite usa conexão somente leitura para estatísticas, backup e simulação; essas operações não inicializam tabelas nem gravam estado. Pare e aguarde os processos escritores antes de restaurar. Validação, conflitos, claims ativas e regras de merge estão em <a href="storage.html">Armazenamento</a>.</p>
+      </article>
+      <aside class="docs-toc" aria-label="Nesta página"><h2>Nesta página</h2><nav><a class="toc-level-2" href="#comandos">Comandos</a><a class="toc-level-2" href="#descoberta-da-config">Descoberta da config</a><a class="toc-level-2" href="#execucao-com-multiplos-shards">Execução com múltiplos shards</a><a class="toc-level-2" href="#validacao-e-json">Validação e JSON</a><a class="toc-level-2" href="#diagnostico-offline-doctor">Diagnóstico offline (doctor)</a><a class="toc-level-2" href="#consultar-funcoes">Consultar funções</a><a class="toc-level-2" href="#modo-de-desenvolvimento">Modo de desenvolvimento</a><a class="toc-level-2" href="#gerar-javascript-ou-typescript">Gerar JavaScript ou TypeScript</a><a class="toc-level-2" href="#bases-de-bots">Bases de bots</a><a class="toc-level-2" href="#lint-sem-imports">Lint sem imports</a><a class="toc-level-2" href="#exportar-catalogos">Exportar catálogos</a><a class="toc-level-2" href="#cenarios-de-comandos-offline">Cenários de comandos offline</a><a class="toc-level-2" href="#manutencao-de-estado-pela-cli">Manutenção de estado pela CLI</a></nav></aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 horyworks — v0.9.0 (<a href="https://github.com/horizzon3507/yuzuha/commit/e1b39c880ffd70dde9f247cbd4ea4a21dde34e58">e1b39c8</a>)</p>
+      <div class="footer-controls">
+        <a class="language-switch" href="en/cli.html" hreflang="en" data-language-choice="en" aria-label="Read this page in English">EN</a>
+        <details class="theme-menu" data-theme-menu>
+  <summary aria-label="Selecionar tema" title="Selecionar tema">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </summary>
+  <div class="theme-options" role="menu" aria-label="Selecionar tema">
+    <button type="button" role="menuitemradio" data-theme-choice="system">Sistema</button>
+    <button type="button" role="menuitemradio" data-theme-choice="dark">Escuro</button>
+    <button type="button" role="menuitemradio" data-theme-choice="light">Claro</button>
+  </div>
+</details>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/horizzon3507/yuzuha">GitHub</a>
+        <a href="https://www.npmjs.com/package/yuzuha">npm</a>
+        <a href="https://github.com/horizzon3507/yuzuha/blob/main/LICENSE">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

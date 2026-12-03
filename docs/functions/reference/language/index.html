@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-BR" data-page-lang="pt" data-language-counterpart="../../../en/functions/reference/language/index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funções: Linguagem — Documentação Yuzuha</title>
+  <meta name="description" content="Documentação estática do Yuzuha 0.9.0.">
+  <meta name="theme-color" content="#14120b">
+  <link rel="icon" href="../../../../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('yuzuha-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+      else root.removeAttribute('data-theme');
+      const storedLanguage = localStorage.getItem('yuzuha-language');
+      const systemLanguage = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const wantedLanguage = storedLanguage === 'pt' || storedLanguage === 'en' ? storedLanguage : systemLanguage;
+      if (wantedLanguage !== root.dataset.pageLang && root.dataset.languageCounterpart) {
+        location.replace(new URL(root.dataset.languageCounterpart, location.href).href);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../../../styles.css">
+  <script src="../../../../script.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../../../index.html" aria-label="Yuzuha, início">
+        <img class="brand-mark" src="../../../../assets/logo.svg" alt="" width="28" height="28">
+        <span>yuzuha</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../../../../docs/quickstart.html">Começar</a>
+        <a href="../../../../docs/functions/functions.html">Funções</a>
+        <a href="../../../../docs/integrations.html">Recursos</a>
+        <a href="../../../../docs/changelog.html">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action" type="button" data-copy="npm install yuzuha@0.9.0" data-copied-label="Copiado" data-adopt>Adotar</button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="docs-main shell">
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label="Navegação da documentação">
+        <details open>
+          <summary>Documentação</summary>
+          <nav><section><h2>Começar</h2><div><a href="../../../index.html">Visão geral</a><a href="../../../quickstart.html">Guia inicial: primeiro bot em JavaScript ou TypeScript</a><a href="../../../cookbook.html">Receitas</a><a href="../../../tutorials/first-command.html">Primeiro comando: crie e teste `!hello`</a><a href="../../../tutorials/function-mode.html">Function mode: crie seu primeiro script</a><a href="../../../tutorials/data.html">Dados por servidor: contador com incrementos atômicos</a><a href="../../../tutorials/testing.html">Teste um comando sem token</a></div></section><section><h2>API nativa</h2><div><a href="../../../native.html">Guia principal: bots em JavaScript e TypeScript</a><a href="../../../framework.html">Framework JS/TS</a><a href="../../../api.html">API pública</a><a href="../../../events.html">Eventos no function mode</a><a href="../../../storage.html">Estado, falhas e execução</a><a href="../../../scheduler.html">Agendamentos</a><a href="../../../http.html">HTTP</a><a href="../../../embeds.html">Embeds e mensagens</a><a href="../../../bot-bases.html">Bases de bots</a></div></section><section><h2>Function mode</h2><div><a href="../../index.html">Function mode (opcional)</a><a href="../../language.html">Function mode: linguagem de scripts</a><a href="../../functions.html">Referência das funções</a><a href="../../language-extensions.html">Loops e operações de dados</a><a href="../../function-gaps.html">Cobertura segura e exclusões</a><a href="../../sdk-values.html">Valores do SDK no function mode</a></div></section><section><h2>Funções</h2><div class="sidebar-function-groups"><details class="sidebar-function-category">
+  <summary>Contexto</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../context/index.html">Visão geral</a>
+    <a href="../context/arg.html">$arg</a><a href="../context/authorID.html">$authorID</a><a href="../context/authorName.html">$authorName</a><a href="../context/botID.html">$botID</a><a href="../context/caseID.html">$caseID</a><a href="../context/channelID.html">$channelID</a><a href="../context/guildID.html">$guildID</a><a href="../context/help.html">$help</a><a href="../context/mentioned.html">$mentioned</a><a href="../context/message.html">$message</a><a href="../context/messageID.html">$messageID</a><a href="../context/messageSlice.html">$messageSlice</a><a href="../context/ping.html">$ping</a><a href="../context/username.html">$username</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Fluxo</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../flow/index.html">Visão geral</a>
+    <a href="../flow/get.html">$get</a><a href="../flow/if.html">$if</a><a href="../flow/let.html">$let</a><a href="../flow/stop.html">$stop</a><a href="../flow/throw.html">$throw</a><a href="../flow/try.html">$try</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Guardas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../guards/index.html">Visão geral</a>
+    <a href="../guards/cooldown.html">$cooldown</a><a href="../guards/onlyBotPerms.html">$onlyBotPerms</a><a href="../guards/onlyIf.html">$onlyIf</a><a href="../guards/onlyPerms.html">$onlyPerms</a><a href="../guards/requireBotReady.html">$requireBotReady</a><a href="../guards/requireGuild.html">$requireGuild</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Valores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../values/index.html">Visão geral</a>
+    <a href="../values/and.html">$and</a><a href="../values/eq.html">$eq</a><a href="../values/join.html">$join</a><a href="../values/length.html">$length</a><a href="../values/lowercase.html">$lowercase</a><a href="../values/math.html">$math</a><a href="../values/ne.html">$ne</a><a href="../values/not.html">$not</a><a href="../values/or.html">$or</a><a href="../values/prop.html">$prop</a><a href="../values/random.html">$random</a><a href="../values/replace.html">$replace</a><a href="../values/timestamp.html">$timestamp</a><a href="../values/trim.html">$trim</a><a href="../values/uppercase.html">$uppercase</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Mensagens</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../messages/index.html">Visão geral</a>
+    <a href="../messages/acknowledgePins.html">$acknowledgePins</a><a href="../messages/attachment.html">$attachment</a><a href="../messages/bulkDelete.html">$bulkDelete</a><a href="../messages/bulkDeleteMyMessages.html">$bulkDeleteMyMessages</a><a href="../messages/bulkFetchMessages.html">$bulkFetchMessages</a><a href="../messages/cachedMessage.html">$cachedMessage</a><a href="../messages/clearReactions.html">$clearReactions</a><a href="../messages/clearReadState.html">$clearReadState</a><a href="../messages/createDM.html">$createDM</a><a href="../messages/crosspost.html">$crosspost</a><a href="../messages/crosspostSource.html">$crosspostSource</a><a href="../messages/deleteAttachment.html">$deleteAttachment</a><a href="../messages/deleteMessage.html">$deleteMessage</a><a href="../messages/dm.html">$dm</a><a href="../messages/editMessage.html">$editMessage</a><a href="../messages/fetchMessage.html">$fetchMessage</a><a href="../messages/fileBase64.html">$fileBase64</a><a href="../messages/forward.html">$forward</a><a href="../messages/messageOptions.html">$messageOptions</a><a href="../messages/messages.html">$messages</a><a href="../messages/pin.html">$pin</a><a href="../messages/pinnedMessages.html">$pinnedMessages</a><a href="../messages/pinnedMessagesPage.html">$pinnedMessagesPage</a><a href="../messages/preloadMessages.html">$preloadMessages</a><a href="../messages/purgeMessages.html">$purgeMessages</a><a href="../messages/react.html">$react</a><a href="../messages/reactionInfo.html">$reactionInfo</a><a href="../messages/reactionUsers.html">$reactionUsers</a><a href="../messages/reactionUsersPage.html">$reactionUsersPage</a><a href="../messages/refreshAttachmentUrls.html">$refreshAttachmentUrls</a><a href="../messages/removeReaction.html">$removeReaction</a><a href="../messages/reply.html">$reply</a><a href="../messages/searchMessages.html">$searchMessages</a><a href="../messages/searchMessagesAdvanced.html">$searchMessagesAdvanced</a><a href="../messages/sendAttachments.html">$sendAttachments</a><a href="../messages/sendFileBase64.html">$sendFileBase64</a><a href="../messages/sendFiles.html">$sendFiles</a><a href="../messages/sendMessage.html">$sendMessage</a><a href="../messages/unpin.html">$unpin</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Embeds</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../embeds/index.html">Visão geral</a>
+    <a href="../embeds/addEmbed.html">$addEmbed</a><a href="../embeds/addField.html">$addField</a><a href="../embeds/author.html">$author</a><a href="../embeds/color.html">$color</a><a href="../embeds/description.html">$description</a><a href="../embeds/editField.html">$editField</a><a href="../embeds/embed.html">$embed</a><a href="../embeds/embedFromObject.html">$embedFromObject</a><a href="../embeds/embeds.html">$embeds</a><a href="../embeds/embedTimestamp.html">$embedTimestamp</a><a href="../embeds/field.html">$field</a><a href="../embeds/fields.html">$fields</a><a href="../embeds/footer.html">$footer</a><a href="../embeds/footerIcon.html">$footerIcon</a><a href="../embeds/image.html">$image</a><a href="../embeds/imageAlt.html">$imageAlt</a><a href="../embeds/removeField.html">$removeField</a><a href="../embeds/thumbnail.html">$thumbnail</a><a href="../embeds/thumbnailAlt.html">$thumbnailAlt</a><a href="../embeds/title.html">$title</a><a href="../embeds/url.html">$url</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Moderação</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../moderation/index.html">Visão geral</a>
+    <a href="../moderation/ban.html">$ban</a><a href="../moderation/deafenMember.html">$deafenMember</a><a href="../moderation/kick.html">$kick</a><a href="../moderation/modBan.html">$modBan</a><a href="../moderation/modDeafenMember.html">$modDeafenMember</a><a href="../moderation/modKick.html">$modKick</a><a href="../moderation/modMoveMember.html">$modMoveMember</a><a href="../moderation/modMuteMember.html">$modMuteMember</a><a href="../moderation/modTimeout.html">$modTimeout</a><a href="../moderation/modUnban.html">$modUnban</a><a href="../moderation/moveMember.html">$moveMember</a><a href="../moderation/muteMember.html">$muteMember</a><a href="../moderation/timeout.html">$timeout</a><a href="../moderation/unban.html">$unban</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Armazenamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../storage/index.html">Visão geral</a>
+    <a href="../storage/case.html">$case</a><a href="../storage/dataTransaction.html">$dataTransaction</a><a href="../storage/deleteGuildVar.html">$deleteGuildVar</a><a href="../storage/deleteUserVar.html">$deleteUserVar</a><a href="../storage/deleteVar.html">$deleteVar</a><a href="../storage/expireGuildVar.html">$expireGuildVar</a><a href="../storage/expireUserVar.html">$expireUserVar</a><a href="../storage/expireVar.html">$expireVar</a><a href="../storage/getGuildVar.html">$getGuildVar</a><a href="../storage/getUserVar.html">$getUserVar</a><a href="../storage/getVar.html">$getVar</a><a href="../storage/queryVars.html">$queryVars</a><a href="../storage/setGuildVar.html">$setGuildVar</a><a href="../storage/setUserVar.html">$setUserVar</a><a href="../storage/setVar.html">$setVar</a><a href="../storage/ttlGuildVar.html">$ttlGuildVar</a><a href="../storage/ttlUserVar.html">$ttlUserVar</a><a href="../storage/ttlVar.html">$ttlVar</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Usuários</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../users/index.html">Visão geral</a>
+    <a href="../users/applyForDiscovery.html">$applyForDiscovery</a><a href="../users/auditLogs.html">$auditLogs</a><a href="../users/avatar.html">$avatar</a><a href="../users/banInfo.html">$banInfo</a><a href="../users/bans.html">$bans</a><a href="../users/channelCounts.html">$channelCounts</a><a href="../users/deleteMyMessages.html">$deleteMyMessages</a><a href="../users/discoveryStatus.html">$discoveryStatus</a><a href="../users/displayName.html">$displayName</a><a href="../users/editDiscoveryApplication.html">$editDiscoveryApplication</a><a href="../users/editGuild.html">$editGuild</a><a href="../users/editMember.html">$editMember</a><a href="../users/guild.html">$guild</a><a href="../users/guildBanner.html">$guildBanner</a><a href="../users/guildCounts.html">$guildCounts</a><a href="../users/guildFeatures.html">$guildFeatures</a><a href="../users/guildIcon.html">$guildIcon</a><a href="../users/guildMe.html">$guildMe</a><a href="../users/leaveGuild.html">$leaveGuild</a><a href="../users/member.html">$member</a><a href="../users/memberCount.html">$memberCount</a><a href="../users/members.html">$members</a><a href="../users/nickname.html">$nickname</a><a href="../users/searchMembers.html">$searchMembers</a><a href="../users/selfGuilds.html">$selfGuilds</a><a href="../users/selfLeaveGuild.html">$selfLeaveGuild</a><a href="../users/selfUser.html">$selfUser</a><a href="../users/setActivity.html">$setActivity</a><a href="../users/setPresence.html">$setPresence</a><a href="../users/setStatus.html">$setStatus</a><a href="../users/transferOwnership.html">$transferOwnership</a><a href="../users/user.html">$user</a><a href="../users/userBanner.html">$userBanner</a><a href="../users/userCreated.html">$userCreated</a><a href="../users/userProfile.html">$userProfile</a><a href="../users/withdrawDiscoveryApplication.html">$withdrawDiscoveryApplication</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cargos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../roles/index.html">Visão geral</a>
+    <a href="../roles/addRole.html">$addRole</a><a href="../roles/createRole.html">$createRole</a><a href="../roles/deleteRole.html">$deleteRole</a><a href="../roles/editRole.html">$editRole</a><a href="../roles/hasRole.html">$hasRole</a><a href="../roles/moveRole.html">$moveRole</a><a href="../roles/removeRole.html">$removeRole</a><a href="../roles/resetRoleHoistPositions.html">$resetRoleHoistPositions</a><a href="../roles/role.html">$role</a><a href="../roles/roleHasPermission.html">$roleHasPermission</a><a href="../roles/roles.html">$roles</a><a href="../roles/setMemberRoles.html">$setMemberRoles</a><a href="../roles/setRoleHoistPositions.html">$setRoleHoistPositions</a><a href="../roles/setRolePositions.html">$setRolePositions</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canais</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../channels/index.html">Visão geral</a>
+    <a href="../channels/addRecipient.html">$addRecipient</a><a href="../channels/announcementFollowerStats.html">$announcementFollowerStats</a><a href="../channels/canSend.html">$canSend</a><a href="../channels/channel.html">$channel</a><a href="../channels/channelPerms.html">$channelPerms</a><a href="../channels/channelPermsOf.html">$channelPermsOf</a><a href="../channels/channelPostData.html">$channelPostData</a><a href="../channels/channelRtcRegions.html">$channelRtcRegions</a><a href="../channels/channels.html">$channels</a><a href="../channels/channelSlowmode.html">$channelSlowmode</a><a href="../channels/createChannel.html">$createChannel</a><a href="../channels/createLinkChannel.html">$createLinkChannel</a><a href="../channels/deleteChannel.html">$deleteChannel</a><a href="../channels/deleteChannelOverwrite.html">$deleteChannelOverwrite</a><a href="../channels/editChannel.html">$editChannel</a><a href="../channels/editLinkChannel.html">$editLinkChannel</a><a href="../channels/fetchSlowmode.html">$fetchSlowmode</a><a href="../channels/followAnnouncement.html">$followAnnouncement</a><a href="../channels/moveChannel.html">$moveChannel</a><a href="../channels/removeRecipient.html">$removeRecipient</a><a href="../channels/rtcRegions.html">$rtcRegions</a><a href="../channels/sendTyping.html">$sendTyping</a><a href="../channels/setCategory.html">$setCategory</a><a href="../channels/setChannelPositions.html">$setChannelPositions</a><a href="../channels/setContentWarning.html">$setContentWarning</a><a href="../channels/setDefaultForumLayout.html">$setDefaultForumLayout</a><a href="../channels/slowmode.html">$slowmode</a><a href="../channels/typing.html">$typing</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Coletores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../collectors/index.html">Visão geral</a>
+    <a href="../collectors/awaitMessage.html">$awaitMessage</a><a href="../collectors/awaitReaction.html">$awaitReaction</a><a href="../collectors/collectMessages.html">$collectMessages</a><a href="../collectors/collectReactions.html">$collectReactions</a><a href="../collectors/confirm.html">$confirm</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Webhooks</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../webhooks/index.html">Visão geral</a>
+    <a href="../webhooks/createWebhook.html">$createWebhook</a><a href="../webhooks/deleteWebhook.html">$deleteWebhook</a><a href="../webhooks/deleteWebhookMessage.html">$deleteWebhookMessage</a><a href="../webhooks/editWebhook.html">$editWebhook</a><a href="../webhooks/editWebhookMessage.html">$editWebhookMessage</a><a href="../webhooks/fetchWebhookMessage.html">$fetchWebhookMessage</a><a href="../webhooks/sendWebhook.html">$sendWebhook</a><a href="../webhooks/webhookInfo.html">$webhookInfo</a><a href="../webhooks/webhooks.html">$webhooks</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Expressões</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../expressions/index.html">Visão geral</a>
+    <a href="../expressions/cloneEmoji.html">$cloneEmoji</a><a href="../expressions/cloneSticker.html">$cloneSticker</a><a href="../expressions/createEmoji.html">$createEmoji</a><a href="../expressions/createEmojisBulk.html">$createEmojisBulk</a><a href="../expressions/createSticker.html">$createSticker</a><a href="../expressions/createStickersBulk.html">$createStickersBulk</a><a href="../expressions/deleteEmoji.html">$deleteEmoji</a><a href="../expressions/deleteSticker.html">$deleteSticker</a><a href="../expressions/editEmoji.html">$editEmoji</a><a href="../expressions/editSticker.html">$editSticker</a><a href="../expressions/emoji.html">$emoji</a><a href="../expressions/emojis.html">$emojis</a><a href="../expressions/sticker.html">$sticker</a><a href="../expressions/stickers.html">$stickers</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Threads</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../threads/index.html">Visão geral</a>
+    <a href="../threads/activeThreads.html">$activeThreads</a><a href="../threads/addThreadMember.html">$addThreadMember</a><a href="../threads/archivedThreads.html">$archivedThreads</a><a href="../threads/archiveThread.html">$archiveThread</a><a href="../threads/createThread.html">$createThread</a><a href="../threads/editThread.html">$editThread</a><a href="../threads/editThreadDefaults.html">$editThreadDefaults</a><a href="../threads/editThreadSelf.html">$editThreadSelf</a><a href="../threads/forumPost.html">$forumPost</a><a href="../threads/joinThread.html">$joinThread</a><a href="../threads/leaveThread.html">$leaveThread</a><a href="../threads/lockThread.html">$lockThread</a><a href="../threads/removeThreadMember.html">$removeThreadMember</a><a href="../threads/searchThreads.html">$searchThreads</a><a href="../threads/threadInfo.html">$threadInfo</a><a href="../threads/threadMember.html">$threadMember</a><a href="../threads/threadMembers.html">$threadMembers</a><a href="../threads/unarchiveThread.html">$unarchiveThread</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Convites</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../invites/index.html">Visão geral</a>
+    <a href="../invites/createInvite.html">$createInvite</a><a href="../invites/deleteInvite.html">$deleteInvite</a><a href="../invites/invite.html">$invite</a><a href="../invites/inviteInfo.html">$inviteInfo</a><a href="../invites/invites.html">$invites</a><a href="../invites/setVanity.html">$setVanity</a><a href="../invites/vanity.html">$vanity</a>
+  </div>
+</details><details class="sidebar-function-category" open>
+  <summary>Linguagem</summary>
+  <div>
+    <a class="sidebar-category-overview" href="index.html" aria-current="page">Visão geral</a>
+    <a href="abs.html">$abs</a><a href="array.html">$array</a><a href="arrayChunk.html">$arrayChunk</a><a href="arrayConcat.html">$arrayConcat</a><a href="arrayDifference.html">$arrayDifference</a><a href="arrayEvery.html">$arrayEvery</a><a href="arrayFilter.html">$arrayFilter</a><a href="arrayFind.html">$arrayFind</a><a href="arrayFlat.html">$arrayFlat</a><a href="arrayGet.html">$arrayGet</a><a href="arrayIncludes.html">$arrayIncludes</a><a href="arrayIndexOf.html">$arrayIndexOf</a><a href="arrayIntersection.html">$arrayIntersection</a><a href="arrayJoin.html">$arrayJoin</a><a href="arrayLength.html">$arrayLength</a><a href="arrayMap.html">$arrayMap</a><a href="arrayPush.html">$arrayPush</a><a href="arrayReduce.html">$arrayReduce</a><a href="arrayReverse.html">$arrayReverse</a><a href="arraySlice.html">$arraySlice</a><a href="arraySome.html">$arraySome</a><a href="arraySort.html">$arraySort</a><a href="arraySortBy.html">$arraySortBy</a><a href="arraySortWith.html">$arraySortWith</a><a href="arrayUnion.html">$arrayUnion</a><a href="arrayUnique.html">$arrayUnique</a><a href="break.html">$break</a><a href="caseCount.html">$caseCount</a><a href="caseList.html">$caseList</a><a href="ceil.html">$ceil</a><a href="clamp.html">$clamp</a><a href="continue.html">$continue</a><a href="date.html">$date</a><a href="decimal.html">$decimal</a><a href="decimalCompare.html">$decimalCompare</a><a href="decimalRound.html">$decimalRound</a><a href="endsWith.html">$endsWith</a><a href="escapeMarkdown.html">$escapeMarkdown</a><a href="fixed.html">$fixed</a><a href="floor.html">$floor</a><a href="forEach.html">$forEach</a><a href="formatBytes.html">$formatBytes</a><a href="formatNumber.html">$formatNumber</a><a href="fromBase.html">$fromBase</a><a href="hasProp.html">$hasProp</a><a href="includes.html">$includes</a><a href="incrementGuildVar.html">$incrementGuildVar</a><a href="incrementUserVar.html">$incrementUserVar</a><a href="incrementVar.html">$incrementVar</a><a href="jsonDecode.html">$jsonDecode</a><a href="jsonDelete.html">$jsonDelete</a><a href="jsonEncode.html">$jsonEncode</a><a href="jsonEntries.html">$jsonEntries</a><a href="jsonGet.html">$jsonGet</a><a href="jsonKeys.html">$jsonKeys</a><a href="jsonMerge.html">$jsonMerge</a><a href="jsonSet.html">$jsonSet</a><a href="jsonValues.html">$jsonValues</a><a href="loopAccumulator.html">$loopAccumulator</a><a href="loopIndex.html">$loopIndex</a><a href="loopValue.html">$loopValue</a><a href="mention.html">$mention</a><a href="object.html">$object</a><a href="padEnd.html">$padEnd</a><a href="padStart.html">$padStart</a><a href="paginate.html">$paginate</a><a href="parseDate.html">$parseDate</a><a href="percent.html">$percent</a><a href="pullGuildVar.html">$pullGuildVar</a><a href="pullUserVar.html">$pullUserVar</a><a href="pullVar.html">$pullVar</a><a href="pushGuildVar.html">$pushGuildVar</a><a href="pushUserVar.html">$pushUserVar</a><a href="pushVar.html">$pushVar</a><a href="range.html">$range</a><a href="regexMatch.html">$regexMatch</a><a href="regexReplace.html">$regexReplace</a><a href="regexTest.html">$regexTest</a><a href="relativeTime.html">$relativeTime</a><a href="repeat.html">$repeat</a><a href="repeatText.html">$repeatText</a><a href="round.html">$round</a><a href="setGuildVarPath.html">$setGuildVarPath</a><a href="setUserVarPath.html">$setUserVarPath</a><a href="setVarPath.html">$setVarPath</a><a href="sliceText.html">$sliceText</a><a href="sortLeft.html">$sortLeft</a><a href="sortRight.html">$sortRight</a><a href="split.html">$split</a><a href="startsWith.html">$startsWith</a><a href="toBase.html">$toBase</a><a href="truncate.html">$truncate</a><a href="while.html">$while</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Agendamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../schedule/index.html">Visão geral</a>
+    <a href="../schedule/editSchedule.html">$editSchedule</a><a href="../schedule/failedSchedules.html">$failedSchedules</a><a href="../schedule/pauseSchedule.html">$pauseSchedule</a><a href="../schedule/resumeSchedule.html">$resumeSchedule</a><a href="../schedule/retrySchedule.html">$retrySchedule</a><a href="../schedule/schedule.html">$schedule</a><a href="../schedule/scheduleCron.html">$scheduleCron</a><a href="../schedule/scheduleEvery.html">$scheduleEvery</a><a href="../schedule/scheduleHistory.html">$scheduleHistory</a><a href="../schedule/schedules.html">$schedules</a><a href="../schedule/unschedule.html">$unschedule</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Rede</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../network/index.html">Visão geral</a>
+    <a href="../network/http.html">$http</a><a href="../network/httpChunk.html">$httpChunk</a><a href="../network/httpChunkIndex.html">$httpChunkIndex</a><a href="../network/httpJson.html">$httpJson</a><a href="../network/httpMultipart.html">$httpMultipart</a><a href="../network/httpStream.html">$httpStream</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canvas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../canvas/index.html">Visão geral</a>
+    <a href="../canvas/canvasAvatar.html">$canvasAvatar</a><a href="../canvas/canvasBadges.html">$canvasBadges</a><a href="../canvas/canvasCircle.html">$canvasCircle</a><a href="../canvas/canvasCreate.html">$canvasCreate</a><a href="../canvas/canvasDispose.html">$canvasDispose</a><a href="../canvas/canvasFont.html">$canvasFont</a><a href="../canvas/canvasImage.html">$canvasImage</a><a href="../canvas/canvasLine.html">$canvasLine</a><a href="../canvas/canvasProgress.html">$canvasProgress</a><a href="../canvas/canvasRect.html">$canvasRect</a><a href="../canvas/canvasSend.html">$canvasSend</a><a href="../canvas/canvasText.html">$canvasText</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Eventos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../events/index.html">Visão geral</a>
+    <a href="../events/eventChannelID.html">$eventChannelID</a><a href="../events/eventContent.html">$eventContent</a><a href="../events/eventData.html">$eventData</a><a href="../events/eventEmoji.html">$eventEmoji</a><a href="../events/eventErrorCode.html">$eventErrorCode</a><a href="../events/eventErrorMessage.html">$eventErrorMessage</a><a href="../events/eventGuildID.html">$eventGuildID</a><a href="../events/eventMessageID.html">$eventMessageID</a><a href="../events/eventName.html">$eventName</a><a href="../events/eventOldContent.html">$eventOldContent</a><a href="../events/eventUserID.html">$eventUserID</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>SDK</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../sdk/index.html">Visão geral</a>
+    <a href="../sdk/cdnURL.html">$cdnURL</a><a href="../sdk/flags.html">$flags</a><a href="../sdk/instanceValue.html">$instanceValue</a><a href="../sdk/inviteURL.html">$inviteURL</a><a href="../sdk/sdkCacheLimit.html">$sdkCacheLimit</a><a href="../sdk/sdkCollection.html">$sdkCollection</a><a href="../sdk/sdkConstant.html">$sdkConstant</a><a href="../sdk/sdkError.html">$sdkError</a><a href="../sdk/sdkFormat.html">$sdkFormat</a><a href="../sdk/sdkParse.html">$sdkParse</a><a href="../sdk/snowflake.html">$snowflake</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Instância</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../instance/index.html">Visão geral</a>
+    <a href="../instance/applicationInfo.html">$applicationInfo</a><a href="../instance/botReadiness.html">$botReadiness</a><a href="../instance/discoveryCategories.html">$discoveryCategories</a><a href="../instance/emojiMetadata.html">$emojiMetadata</a><a href="../instance/emojiSource.html">$emojiSource</a><a href="../instance/experiments.html">$experiments</a><a href="../instance/gatewayInfo.html">$gatewayInfo</a><a href="../instance/instanceBadges.html">$instanceBadges</a><a href="../instance/instanceInfo.html">$instanceInfo</a><a href="../instance/oauthApplications.html">$oauthApplications</a><a href="../instance/resolveEmoji.html">$resolveEmoji</a><a href="../instance/searchDiscoveryGuilds.html">$searchDiscoveryGuilds</a><a href="../instance/stickerMetadata.html">$stickerMetadata</a><a href="../instance/stickerSource.html">$stickerSource</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cache</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../cache/index.html">Visão geral</a>
+    <a href="../cache/cacheStats.html">$cacheStats</a><a href="../cache/cascadeCache.html">$cascadeCache</a><a href="../cache/evictCachedChannel.html">$evictCachedChannel</a><a href="../cache/sweepCache.html">$sweepCache</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Gateway</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../gateway/index.html">Visão geral</a>
+    <a href="../gateway/clusterInfo.html">$clusterInfo</a><a href="../gateway/fetchGatewayMembers.html">$fetchGatewayMembers</a><a href="../gateway/gatewayConstants.html">$gatewayConstants</a><a href="../gateway/gatewaySessionFresh.html">$gatewaySessionFresh</a><a href="../gateway/gatewayShouldReconnect.html">$gatewayShouldReconnect</a><a href="../gateway/gatewayStatus.html">$gatewayStatus</a><a href="../gateway/guildMatchesShard.html">$guildMatchesShard</a><a href="../gateway/normalizeGatewayPayload.html">$normalizeGatewayPayload</a><a href="../gateway/recommendedShardCount.html">$recommendedShardCount</a><a href="../gateway/requestChannelCounts.html">$requestChannelCounts</a><a href="../gateway/requestForumUnreads.html">$requestForumUnreads</a><a href="../gateway/requestGatewayMembers.html">$requestGatewayMembers</a><a href="../gateway/requestGuildCounts.html">$requestGuildCounts</a><a href="../gateway/restDefaults.html">$restDefaults</a><a href="../gateway/restRateLimits.html">$restRateLimits</a><a href="../gateway/shardIdForGuild.html">$shardIdForGuild</a><a href="../gateway/shardInfo.html">$shardInfo</a><a href="../gateway/subscribeThreads.html">$subscribeThreads</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Voz</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../voice/index.html">Visão geral</a>
+    <a href="../voice/botVoiceChannel.html">$botVoiceChannel</a><a href="../voice/botVoiceState.html">$botVoiceState</a><a href="../voice/voiceChannelOf.html">$voiceChannelOf</a><a href="../voice/voiceJoin.html">$voiceJoin</a><a href="../voice/voiceLeave.html">$voiceLeave</a><a href="../voice/voiceMembers.html">$voiceMembers</a><a href="../voice/voiceState.html">$voiceState</a><a href="../voice/voiceStates.html">$voiceStates</a><a href="../voice/voiceStatus.html">$voiceStatus</a><a href="../voice/voiceStop.html">$voiceStop</a><a href="../voice/voiceVolume.html">$voiceVolume</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Música</summary>
+  <div>
+    <a class="sidebar-category-overview" href="../music/index.html">Visão geral</a>
+    <a href="../music/musicClear.html">$musicClear</a><a href="../music/musicFilters.html">$musicFilters</a><a href="../music/musicLoop.html">$musicLoop</a><a href="../music/musicMove.html">$musicMove</a><a href="../music/musicNowPlaying.html">$musicNowPlaying</a><a href="../music/musicPause.html">$musicPause</a><a href="../music/musicPlay.html">$musicPlay</a><a href="../music/musicQueue.html">$musicQueue</a><a href="../music/musicRemove.html">$musicRemove</a><a href="../music/musicResume.html">$musicResume</a><a href="../music/musicSearch.html">$musicSearch</a><a href="../music/musicSeek.html">$musicSeek</a><a href="../music/musicShuffle.html">$musicShuffle</a><a href="../music/musicSkip.html">$musicSkip</a><a href="../music/musicStop.html">$musicStop</a><a href="../music/musicVolume.html">$musicVolume</a>
+  </div>
+</details></div></section><section><h2>Recursos</h2><div><a href="../../../music.html">Música e voz</a><a href="../../../canvas.html">Canvas para cartões</a><a href="../../../images.html">Imagens e anexos por stream</a><a href="../../../integrations.html">Integrações e suporte da plataforma</a><a href="../../../observability.html">Logs, correlação e métricas</a></div></section><section><h2>Referência</h2><div><a href="../../../cli.html">Referência da CLI</a><a href="../../../testing.html">Testes e validação</a><a href="../../../troubleshooting.html">Problemas comuns</a><a href="../../../parity.html">Cobertura e compatibilidade</a><a href="../../../parity-matrix.html">Matriz automática de paridade</a><a href="../../../editor.html">Editor e diagnóstico local</a></div></section><section><h2>Histórico</h2><div><a href="../../../changelog.html">Changelog</a><a href="../../../versioning.html">Versionamento</a></div></section><section><h2>Projeto</h2><div><a href="../../../architecture.html">Arquitetura</a><a href="../../../benchmarks.html">Benchmarks locais</a><a href="../../../repository.html">Trabalhar no repositório</a><a href="../../../plan.html">Plano de implementação do Yuzuha</a><a href="../../../project.html">O projeto Yuzuha</a><a href="../../../validation.html">Validação local</a></div></section></nav>
+        </details>
+      </aside>
+      <article class="docs-content">
+<p class="section-kicker">Referência de funções</p>
+<h1>Linguagem</h1>
+<p>93 funções da categoria <strong>Linguagem</strong>. Cada função tem uma página individual com assinatura, aridade e aliases.</p>
+<div class="function-list"><a class="function-row" href="abs.html">
+  <span class="function-name"><code>$abs</code></span>
+  <span class="function-usage"><code>$abs[valor]</code></span>
+  <span class="function-description">Valor absoluto.</span>
+</a>
+<a class="function-row" href="array.html">
+  <span class="function-name"><code>$array</code></span>
+  <span class="function-usage"><code>$array[valor;...]</code></span>
+  <span class="function-description">Monta um array com os valores informados.</span>
+</a>
+<a class="function-row" href="arrayChunk.html">
+  <span class="function-name"><code>$arrayChunk</code></span>
+  <span class="function-usage"><code>$arrayChunk[array;tamanho]</code></span>
+  <span class="function-description">Divide array em grupos do tamanho indicado.</span>
+</a>
+<a class="function-row" href="arrayConcat.html">
+  <span class="function-name"><code>$arrayConcat</code></span>
+  <span class="function-usage"><code>$arrayConcat[array;...]</code></span>
+  <span class="function-description">Concatena arrays sem alterar os originais.</span>
+</a>
+<a class="function-row" href="arrayDifference.html">
+  <span class="function-name"><code>$arrayDifference</code></span>
+  <span class="function-usage"><code>$arrayDifference[array;outroArray]</code></span>
+  <span class="function-description">Itens únicos do primeiro array ausentes do segundo. Máximo de 1000 itens somados.</span>
+</a>
+<a class="function-row" href="arrayEvery.html">
+  <span class="function-name"><code>$arrayEvery</code></span>
+  <span class="function-usage"><code>$arrayEvery[array;expressão]</code></span>
+  <span class="function-description">Retorna false no primeiro item com expressão falsa; true se todos, inclusive array vazio. Usa $loopValue/$loopIndex; máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="arrayFilter.html">
+  <span class="function-name"><code>$arrayFilter</code></span>
+  <span class="function-usage"><code>$arrayFilter[array;expressão]</code></span>
+  <span class="function-description">Retorna os itens cuja expressão é verdadeira. Usa $loopValue/$loopIndex; máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="arrayFind.html">
+  <span class="function-name"><code>$arrayFind</code></span>
+  <span class="function-usage"><code>$arrayFind[array;expressão]</code></span>
+  <span class="function-description">Retorna o primeiro item com expressão verdadeira, ou null se ausente. Usa $loopValue/$loopIndex; máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="arrayFlat.html">
+  <span class="function-name"><code>$arrayFlat</code></span>
+  <span class="function-usage"><code>$arrayFlat[array;profundidade?]</code></span>
+  <span class="function-description">Achata arrays; profundidade inteira entre 0 e 64.</span>
+</a>
+<a class="function-row" href="arrayGet.html">
+  <span class="function-name"><code>$arrayGet</code></span>
+  <span class="function-usage"><code>$arrayGet[array;índice;padrão?]</code></span>
+  <span class="function-description">Obtém item por índice; retorna padrão se ausente.</span>
+</a>
+<a class="function-row" href="arrayIncludes.html">
+  <span class="function-name"><code>$arrayIncludes</code></span>
+  <span class="function-usage"><code>$arrayIncludes[array;valor]</code></span>
+  <span class="function-description">Verifica se o array contém o valor.</span>
+</a>
+<a class="function-row" href="arrayIndexOf.html">
+  <span class="function-name"><code>$arrayIndexOf</code></span>
+  <span class="function-usage"><code>$arrayIndexOf[array;valor]</code></span>
+  <span class="function-description">Posição da primeira ocorrência, ou -1.</span>
+</a>
+<a class="function-row" href="arrayIntersection.html">
+  <span class="function-name"><code>$arrayIntersection</code></span>
+  <span class="function-usage"><code>$arrayIntersection[array;outroArray]</code></span>
+  <span class="function-description">Itens únicos do primeiro array presentes no segundo. Máximo de 1000 itens somados.</span>
+</a>
+<a class="function-row" href="arrayJoin.html">
+  <span class="function-name"><code>$arrayJoin</code></span>
+  <span class="function-usage"><code>$arrayJoin[array;separador]</code></span>
+  <span class="function-description">Junta itens convertidos para texto.</span>
+</a>
+<a class="function-row" href="arrayLength.html">
+  <span class="function-name"><code>$arrayLength</code></span>
+  <span class="function-usage"><code>$arrayLength[array]</code></span>
+  <span class="function-description">Quantidade de itens do array.</span>
+</a>
+<a class="function-row" href="arrayMap.html">
+  <span class="function-name"><code>$arrayMap</code></span>
+  <span class="function-usage"><code>$arrayMap[array;expressão]</code></span>
+  <span class="function-description">Retorna um array com o resultado da expressão para cada item. Usa $loopValue/$loopIndex; máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="arrayPush.html">
+  <span class="function-name"><code>$arrayPush</code></span>
+  <span class="function-usage"><code>$arrayPush[array;valor;...]</code></span>
+  <span class="function-description">Retorna novo array com os valores adicionados.</span>
+</a>
+<a class="function-row" href="arrayReduce.html">
+  <span class="function-name"><code>$arrayReduce</code></span>
+  <span class="function-usage"><code>$arrayReduce[array;inicial;expressão]</code></span>
+  <span class="function-description">Reduz até 1000 itens usando $loopAccumulator, $loopValue e $loopIndex.</span>
+</a>
+<a class="function-row" href="arrayReverse.html">
+  <span class="function-name"><code>$arrayReverse</code></span>
+  <span class="function-usage"><code>$arrayReverse[array]</code></span>
+  <span class="function-description">Retorna cópia invertida do array.</span>
+</a>
+<a class="function-row" href="arraySlice.html">
+  <span class="function-name"><code>$arraySlice</code></span>
+  <span class="function-usage"><code>$arraySlice[array;início;fim?]</code></span>
+  <span class="function-description">Fatia do array; fim exclusivo.</span>
+</a>
+<a class="function-row" href="arraySome.html">
+  <span class="function-name"><code>$arraySome</code></span>
+  <span class="function-usage"><code>$arraySome[array;expressão]</code></span>
+  <span class="function-description">Retorna true no primeiro item com expressão verdadeira; false se nenhum. Usa $loopValue/$loopIndex; máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="arraySort.html">
+  <span class="function-name"><code>$arraySort</code></span>
+  <span class="function-usage"><code>$arraySort[array;direção?]</code></span>
+  <span class="function-description">Ordena cópia do array; direção asc ou desc.</span>
+</a>
+<a class="function-row" href="arraySortBy.html">
+  <span class="function-name"><code>$arraySortBy</code></span>
+  <span class="function-usage"><code>$arraySortBy[array;chave;direção?]</code></span>
+  <span class="function-description">Ordena até 1000 itens por chaves de mesmo tipo, texto ou número; calculadas uma vez por item. Asc/desc preservam empates.</span>
+</a>
+<a class="function-row" href="arraySortWith.html">
+  <span class="function-name"><code>$arraySortWith</code></span>
+  <span class="function-usage"><code>$arraySortWith[array;comparador]</code></span>
+  <span class="function-description">Ordenação estável com expressão numérica negativa/zero/positiva; máximo 1000 itens e 10000 comparações.</span>
+</a>
+<a class="function-row" href="arrayUnion.html">
+  <span class="function-name"><code>$arrayUnion</code></span>
+  <span class="function-usage"><code>$arrayUnion[array;outroArray]</code></span>
+  <span class="function-description">União sem duplicados; preserva a ordem da primeira ocorrência. Máximo de 1000 itens somados.</span>
+</a>
+<a class="function-row" href="arrayUnique.html">
+  <span class="function-name"><code>$arrayUnique</code></span>
+  <span class="function-usage"><code>$arrayUnique[array]</code></span>
+  <span class="function-description">Remove duplicados, mantendo a primeira ocorrência.</span>
+</a>
+<a class="function-row" href="break.html">
+  <span class="function-name"><code>$break</code></span>
+  <span class="function-usage"><code>$break</code></span>
+  <span class="function-description">Encerra o loop mais próximo; exige corpo de repeat, forEach ou while.</span>
+</a>
+<a class="function-row" href="caseCount.html">
+  <span class="function-name"><code>$caseCount</code></span>
+  <span class="function-usage"><code>$caseCount</code></span>
+  <span class="function-description">Quantidade de casos do servidor atual.</span>
+</a>
+<a class="function-row" href="caseList.html">
+  <span class="function-name"><code>$caseList</code></span>
+  <span class="function-usage"><code>$caseList[página?;tamanho?]</code></span>
+  <span class="function-description">Lista casos do servidor; página 1-based, tamanho padrão 10, máximo 100.</span>
+</a>
+<a class="function-row" href="ceil.html">
+  <span class="function-name"><code>$ceil</code></span>
+  <span class="function-usage"><code>$ceil[valor]</code></span>
+  <span class="function-description">Arredonda para cima.</span>
+</a>
+<a class="function-row" href="clamp.html">
+  <span class="function-name"><code>$clamp</code></span>
+  <span class="function-usage"><code>$clamp[valor;mínimo;máximo]</code></span>
+  <span class="function-description">Limita valor ao intervalo.</span>
+</a>
+<a class="function-row" href="continue.html">
+  <span class="function-name"><code>$continue</code></span>
+  <span class="function-usage"><code>$continue</code></span>
+  <span class="function-description">Avança para a próxima iteração do loop mais próximo.</span>
+</a>
+<a class="function-row" href="date.html">
+  <span class="function-name"><code>$date</code></span>
+  <span class="function-usage"><code>$date[timestamp?;formato?;local?]</code></span>
+  <span class="function-description">Formata data; timestamp em ms, formato date/time/datetime/iso/relative.</span>
+</a>
+<a class="function-row" href="decimal.html">
+  <span class="function-name"><code>$decimal</code></span>
+  <span class="function-usage"><code>$decimal[a;operador;b;casas?]</code></span>
+  <span class="function-description">Aritmética decimal exata em texto, até 1000 dígitos; divisão usa 18 casas por padrão e empates arredondam para longe de zero.</span>
+</a>
+<a class="function-row" href="decimalCompare.html">
+  <span class="function-name"><code>$decimalCompare</code></span>
+  <span class="function-usage"><code>$decimalCompare[a;b]</code></span>
+  <span class="function-description">Compara decimais sem conversão para Number; retorna -1, 0 ou 1.</span>
+</a>
+<a class="function-row" href="decimalRound.html">
+  <span class="function-name"><code>$decimalRound</code></span>
+  <span class="function-usage"><code>$decimalRound[valor;casas]</code></span>
+  <span class="function-description">Arredonda decimal em texto; empates para longe de zero e zeros finais são removidos.</span>
+</a>
+<a class="function-row" href="endsWith.html">
+  <span class="function-name"><code>$endsWith</code></span>
+  <span class="function-usage"><code>$endsWith[texto;sufixo]</code></span>
+  <span class="function-description">Verifica sufixo do texto.</span>
+</a>
+<a class="function-row" href="escapeMarkdown.html">
+  <span class="function-name"><code>$escapeMarkdown</code></span>
+  <span class="function-usage"><code>$escapeMarkdown[texto]</code></span>
+  <span class="function-description">Escapa caracteres especiais de Markdown.</span>
+</a>
+<a class="function-row" href="fixed.html">
+  <span class="function-name"><code>$fixed</code></span>
+  <span class="function-usage"><code>$fixed[valor;casas?]</code></span>
+  <span class="function-description">Texto com casas decimais fixas.</span>
+</a>
+<a class="function-row" href="floor.html">
+  <span class="function-name"><code>$floor</code></span>
+  <span class="function-usage"><code>$floor[valor]</code></span>
+  <span class="function-description">Arredonda para baixo.</span>
+</a>
+<a class="function-row" href="forEach.html">
+  <span class="function-name"><code>$forEach</code></span>
+  <span class="function-usage"><code>$forEach[array;corpo;...]</code></span>
+  <span class="function-description">Concatena o corpo para cada item, com $loopValue e $loopIndex.</span>
+</a>
+<a class="function-row" href="formatBytes.html">
+  <span class="function-name"><code>$formatBytes</code></span>
+  <span class="function-usage"><code>$formatBytes[bytes;casas?;base?]</code></span>
+  <span class="function-description">Formata bytes não negativos; casas 0–6, base 1024 (KiB) ou 1000 (kB).</span>
+</a>
+<a class="function-row" href="formatNumber.html">
+  <span class="function-name"><code>$formatNumber</code></span>
+  <span class="function-usage"><code>$formatNumber[valor;local?]</code></span>
+  <span class="function-description">Formata número para o local informado.</span>
+</a>
+<a class="function-row" href="fromBase.html">
+  <span class="function-name"><code>$fromBase</code></span>
+  <span class="function-usage"><code>$fromBase[texto;base]</code></span>
+  <span class="function-description">Converte texto de base 2–36 para texto decimal exato; até 1024 dígitos, sem prefixos.</span>
+</a>
+<a class="function-row" href="hasProp.html">
+  <span class="function-name"><code>$hasProp</code></span>
+  <span class="function-usage"><code>$hasProp[valor;chave]</code></span>
+  <span class="function-description">Verifica propriedade própria de objeto.</span>
+</a>
+<a class="function-row" href="includes.html">
+  <span class="function-name"><code>$includes</code></span>
+  <span class="function-usage"><code>$includes[texto;busca]</code></span>
+  <span class="function-description">Verifica se o texto contém a busca.</span>
+</a>
+<a class="function-row" href="incrementGuildVar.html">
+  <span class="function-name"><code>$incrementGuildVar</code></span>
+  <span class="function-usage"><code>$incrementGuildVar[nome;delta?]</code></span>
+  <span class="function-description">Incrementa número persistente de forma atômica; retorna o novo valor.</span>
+</a>
+<a class="function-row" href="incrementUserVar.html">
+  <span class="function-name"><code>$incrementUserVar</code></span>
+  <span class="function-usage"><code>$incrementUserVar[nome;delta?]</code></span>
+  <span class="function-description">Incrementa número persistente de forma atômica; retorna o novo valor.</span>
+</a>
+<a class="function-row" href="incrementVar.html">
+  <span class="function-name"><code>$incrementVar</code></span>
+  <span class="function-usage"><code>$incrementVar[nome;delta?]</code></span>
+  <span class="function-description">Incrementa número persistente de forma atômica; retorna o novo valor.</span>
+</a>
+<a class="function-row" href="jsonDecode.html">
+  <span class="function-name"><code>$jsonDecode</code></span>
+  <span class="function-usage"><code>$jsonDecode[texto]</code></span>
+  <span class="function-description">Decodifica texto JSON. Erro se inválido.</span>
+</a>
+<a class="function-row" href="jsonDelete.html">
+  <span class="function-name"><code>$jsonDelete</code></span>
+  <span class="function-usage"><code>$jsonDelete[valor;caminho]</code></span>
+  <span class="function-description">Retorna cópia sem o caminho; remove índice de array. Caminho ausente não altera.</span>
+</a>
+<a class="function-row" href="jsonEncode.html">
+  <span class="function-name"><code>$jsonEncode</code></span>
+  <span class="function-usage"><code>$jsonEncode[valor]</code></span>
+  <span class="function-description">Codifica valor como texto JSON.</span>
+</a>
+<a class="function-row" href="jsonEntries.html">
+  <span class="function-name"><code>$jsonEntries</code></span>
+  <span class="function-usage"><code>$jsonEntries[valor]</code></span>
+  <span class="function-description">Lista valores ou pares de chaves e valores próprios de objeto ou array.</span>
+</a>
+<a class="function-row" href="jsonGet.html">
+  <span class="function-name"><code>$jsonGet</code></span>
+  <span class="function-usage"><code>$jsonGet[valor;caminho;padrão?]</code></span>
+  <span class="function-description">Lê caminho com pontos e índices, ex. &quot;a.0.b&quot;. Retorna padrão se ausente.</span>
+</a>
+<a class="function-row" href="jsonKeys.html">
+  <span class="function-name"><code>$jsonKeys</code></span>
+  <span class="function-usage"><code>$jsonKeys[valor]</code></span>
+  <span class="function-description">Lista chaves próprias de objeto ou índices de array.</span>
+</a>
+<a class="function-row" href="jsonMerge.html">
+  <span class="function-name"><code>$jsonMerge</code></span>
+  <span class="function-usage"><code>$jsonMerge[valor;...]</code></span>
+  <span class="function-description">Mescla objetos em profundidade, sem mutar; o último valor vence e arrays são substituídos.</span>
+</a>
+<a class="function-row" href="jsonSet.html">
+  <span class="function-name"><code>$jsonSet</code></span>
+  <span class="function-usage"><code>$jsonSet[valor;caminho;novo]</code></span>
+  <span class="function-description">Retorna cópia com caminho alterado, sem mutar o original.</span>
+</a>
+<a class="function-row" href="jsonValues.html">
+  <span class="function-name"><code>$jsonValues</code></span>
+  <span class="function-usage"><code>$jsonValues[valor]</code></span>
+  <span class="function-description">Lista valores ou pares de chaves e valores próprios de objeto ou array.</span>
+</a>
+<a class="function-row" href="loopAccumulator.html">
+  <span class="function-name"><code>$loopAccumulator</code></span>
+  <span class="function-usage"><code>$loopAccumulator</code></span>
+  <span class="function-description">Acumulador atual de $arrayReduce; vazio fora da redução.</span>
+</a>
+<a class="function-row" href="loopIndex.html">
+  <span class="function-name"><code>$loopIndex</code></span>
+  <span class="function-usage"><code>$loopIndex</code></span>
+  <span class="function-description">Índice da iteração atual; vazio fora de loops.</span>
+</a>
+<a class="function-row" href="loopValue.html">
+  <span class="function-name"><code>$loopValue</code></span>
+  <span class="function-usage"><code>$loopValue</code></span>
+  <span class="function-description">Valor da iteração atual; vazio fora de loops.</span>
+</a>
+<a class="function-row" href="mention.html">
+  <span class="function-name"><code>$mention</code></span>
+  <span class="function-usage"><code>$mention[id;tipo?]</code></span>
+  <span class="function-description">Menciona user, role ou channel; ID deve ser numérico.</span>
+</a>
+<a class="function-row" href="object.html">
+  <span class="function-name"><code>$object</code></span>
+  <span class="function-usage"><code>$object[chave;valor;...]</code></span>
+  <span class="function-description">Monta objeto com pares chave;valor. Número ímpar de argumentos é erro.</span>
+</a>
+<a class="function-row" href="padEnd.html">
+  <span class="function-name"><code>$padEnd</code></span>
+  <span class="function-usage"><code>$padEnd[texto;tamanho;preenchimento?]</code></span>
+  <span class="function-description">Preenche à direita até o tamanho.</span>
+</a>
+<a class="function-row" href="padStart.html">
+  <span class="function-name"><code>$padStart</code></span>
+  <span class="function-usage"><code>$padStart[texto;tamanho;preenchimento?]</code></span>
+  <span class="function-description">Preenche à esquerda até o tamanho.</span>
+</a>
+<a class="function-row" href="paginate.html">
+  <span class="function-name"><code>$paginate</code></span>
+  <span class="function-usage"><code>$paginate[array;página;tamanho]</code></span>
+  <span class="function-description">Página 1-based do array.</span>
+</a>
+<a class="function-row" href="parseDate.html">
+  <span class="function-name"><code>$parseDate</code></span>
+  <span class="function-usage"><code>$parseDate[texto]</code></span>
+  <span class="function-description">Converte texto de data em milissegundos; erro se inválido.</span>
+</a>
+<a class="function-row" href="percent.html">
+  <span class="function-name"><code>$percent</code></span>
+  <span class="function-usage"><code>$percent[parte;total;casas?]</code></span>
+  <span class="function-description">Formata parte/total × 100 com %; total positivo, casas 0–6 (padrão 2).</span>
+</a>
+<a class="function-row" href="pullGuildVar.html">
+  <span class="function-name"><code>$pullGuildVar</code></span>
+  <span class="function-usage"><code>$pullGuildVar[nome;valor]</code></span>
+  <span class="function-description">Remove todas as ocorrências do valor em array persistente.</span>
+</a>
+<a class="function-row" href="pullUserVar.html">
+  <span class="function-name"><code>$pullUserVar</code></span>
+  <span class="function-usage"><code>$pullUserVar[nome;valor]</code></span>
+  <span class="function-description">Remove todas as ocorrências do valor em array persistente.</span>
+</a>
+<a class="function-row" href="pullVar.html">
+  <span class="function-name"><code>$pullVar</code></span>
+  <span class="function-usage"><code>$pullVar[nome;valor]</code></span>
+  <span class="function-description">Remove todas as ocorrências do valor em array persistente.</span>
+</a>
+<a class="function-row" href="pushGuildVar.html">
+  <span class="function-name"><code>$pushGuildVar</code></span>
+  <span class="function-usage"><code>$pushGuildVar[nome;valor]</code></span>
+  <span class="function-description">Adiciona item a array persistente; cria se ausente.</span>
+</a>
+<a class="function-row" href="pushUserVar.html">
+  <span class="function-name"><code>$pushUserVar</code></span>
+  <span class="function-usage"><code>$pushUserVar[nome;valor]</code></span>
+  <span class="function-description">Adiciona item a array persistente; cria se ausente.</span>
+</a>
+<a class="function-row" href="pushVar.html">
+  <span class="function-name"><code>$pushVar</code></span>
+  <span class="function-usage"><code>$pushVar[nome;valor]</code></span>
+  <span class="function-description">Adiciona item a array persistente; cria se ausente.</span>
+</a>
+<a class="function-row" href="range.html">
+  <span class="function-name"><code>$range</code></span>
+  <span class="function-usage"><code>$range[início;fim;passo?]</code></span>
+  <span class="function-description">Sequência de números; no máximo 1000 itens.</span>
+</a>
+<a class="function-row" href="regexMatch.html">
+  <span class="function-name"><code>$regexMatch</code></span>
+  <span class="function-usage"><code>$regexMatch[texto;padrão;flags?;timeoutMs?]</code></span>
+  <span class="function-description">Regex em worker isolado; flags gimsu, prazo padrão 500 ms, até 1000 correspondências e saída limitada.</span>
+</a>
+<a class="function-row" href="regexReplace.html">
+  <span class="function-name"><code>$regexReplace</code></span>
+  <span class="function-usage"><code>$regexReplace[texto;padrão;substituição;flags?;timeoutMs?]</code></span>
+  <span class="function-description">Regex em worker isolado; flags gimsu, prazo padrão 500 ms, até 1000 correspondências e saída limitada.</span>
+</a>
+<a class="function-row" href="regexTest.html">
+  <span class="function-name"><code>$regexTest</code></span>
+  <span class="function-usage"><code>$regexTest[texto;padrão;flags?;timeoutMs?]</code></span>
+  <span class="function-description">Regex em worker isolado; flags gimsu, prazo padrão 500 ms, até 1000 correspondências e saída limitada.</span>
+</a>
+<a class="function-row" href="relativeTime.html">
+  <span class="function-name"><code>$relativeTime</code></span>
+  <span class="function-usage"><code>$relativeTime[timestamp;local?]</code></span>
+  <span class="function-description">Descreve distância até agora, ex. &quot;há 2 dias&quot;.</span>
+</a>
+<a class="function-row" href="repeat.html">
+  <span class="function-name"><code>$repeat</code></span>
+  <span class="function-usage"><code>$repeat[vezes;corpo;...]</code></span>
+  <span class="function-description">Repete o corpo reavaliando a cada iteração; retorna a concatenação.</span>
+</a>
+<a class="function-row" href="repeatText.html">
+  <span class="function-name"><code>$repeatText</code></span>
+  <span class="function-usage"><code>$repeatText[texto;vezes]</code></span>
+  <span class="function-description">Repete texto; no máximo 100000 caracteres.</span>
+</a>
+<a class="function-row" href="round.html">
+  <span class="function-name"><code>$round</code></span>
+  <span class="function-usage"><code>$round[valor;casas?]</code></span>
+  <span class="function-description">Arredonda com casas decimais.</span>
+</a>
+<a class="function-row" href="setGuildVarPath.html">
+  <span class="function-name"><code>$setGuildVarPath</code></span>
+  <span class="function-usage"><code>$setGuildVarPath[nome;caminho;novo]</code></span>
+  <span class="function-description">Atualiza caminho em objeto persistente de forma atômica; cria a estrutura ausente e retorna o valor completo.</span>
+</a>
+<a class="function-row" href="setUserVarPath.html">
+  <span class="function-name"><code>$setUserVarPath</code></span>
+  <span class="function-usage"><code>$setUserVarPath[nome;caminho;novo]</code></span>
+  <span class="function-description">Atualiza caminho em objeto persistente de forma atômica; cria a estrutura ausente e retorna o valor completo.</span>
+</a>
+<a class="function-row" href="setVarPath.html">
+  <span class="function-name"><code>$setVarPath</code></span>
+  <span class="function-usage"><code>$setVarPath[nome;caminho;novo]</code></span>
+  <span class="function-description">Atualiza caminho em objeto persistente de forma atômica; cria a estrutura ausente e retorna o valor completo.</span>
+</a>
+<a class="function-row" href="sliceText.html">
+  <span class="function-name"><code>$sliceText</code></span>
+  <span class="function-usage"><code>$sliceText[texto;início;fim?]</code></span>
+  <span class="function-description">Fatia caracteres; fim exclusivo.</span>
+</a>
+<a class="function-row" href="sortLeft.html">
+  <span class="function-name"><code>$sortLeft</code></span>
+  <span class="function-usage"><code>$sortLeft</code></span>
+  <span class="function-description">Item da esquerda no comparador de arraySortWith; vazio fora dele.</span>
+</a>
+<a class="function-row" href="sortRight.html">
+  <span class="function-name"><code>$sortRight</code></span>
+  <span class="function-usage"><code>$sortRight</code></span>
+  <span class="function-description">Item da direita no comparador de arraySortWith; vazio fora dele.</span>
+</a>
+<a class="function-row" href="split.html">
+  <span class="function-name"><code>$split</code></span>
+  <span class="function-usage"><code>$split[texto;separador]</code></span>
+  <span class="function-description">Divide texto; separador vazio retorna caracteres.</span>
+</a>
+<a class="function-row" href="startsWith.html">
+  <span class="function-name"><code>$startsWith</code></span>
+  <span class="function-usage"><code>$startsWith[texto;prefixo]</code></span>
+  <span class="function-description">Verifica prefixo do texto.</span>
+</a>
+<a class="function-row" href="toBase.html">
+  <span class="function-name"><code>$toBase</code></span>
+  <span class="function-usage"><code>$toBase[inteiroDecimal;base]</code></span>
+  <span class="function-description">Converte inteiro seguro ou texto decimal exato para base 2–36; até 1024 dígitos de entrada.</span>
+</a>
+<a class="function-row" href="truncate.html">
+  <span class="function-name"><code>$truncate</code></span>
+  <span class="function-usage"><code>$truncate[texto;limite;sufixo?]</code></span>
+  <span class="function-description">Corta texto no limite e adiciona sufixo.</span>
+</a>
+<a class="function-row" href="while.html">
+  <span class="function-name"><code>$while</code></span>
+  <span class="function-usage"><code>$while[condição;corpo;...]</code></span>
+  <span class="function-description">Reavalia condição e corpo; máximo 1000 iterações, com cancelamento e orçamento compartilhados.</span>
+</a></div>
+      </article>
+      
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 horyworks — v0.9.0 (<a href="https://github.com/horizzon3507/yuzuha/commit/e1b39c880ffd70dde9f247cbd4ea4a21dde34e58">e1b39c8</a>)</p>
+      <div class="footer-controls">
+        <a class="language-switch" href="../../../en/functions/reference/language/index.html" hreflang="en" data-language-choice="en" aria-label="Read this page in English">EN</a>
+        <details class="theme-menu" data-theme-menu>
+  <summary aria-label="Selecionar tema" title="Selecionar tema">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </summary>
+  <div class="theme-options" role="menu" aria-label="Selecionar tema">
+    <button type="button" role="menuitemradio" data-theme-choice="system">Sistema</button>
+    <button type="button" role="menuitemradio" data-theme-choice="dark">Escuro</button>
+    <button type="button" role="menuitemradio" data-theme-choice="light">Claro</button>
+  </div>
+</details>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/horizzon3507/yuzuha">GitHub</a>
+        <a href="https://www.npmjs.com/package/yuzuha">npm</a>
+        <a href="https://github.com/horizzon3507/yuzuha/blob/main/LICENSE">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-BR" data-page-lang="pt" data-language-counterpart="en/native.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia principal: bots em JavaScript e TypeScript — Documentação Yuzuha</title>
+  <meta name="description" content="Documentação estática do Yuzuha 0.9.0.">
+  <meta name="theme-color" content="#14120b">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('yuzuha-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+      else root.removeAttribute('data-theme');
+      const storedLanguage = localStorage.getItem('yuzuha-language');
+      const systemLanguage = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const wantedLanguage = storedLanguage === 'pt' || storedLanguage === 'en' ? storedLanguage : systemLanguage;
+      if (wantedLanguage !== root.dataset.pageLang && root.dataset.languageCounterpart) {
+        location.replace(new URL(root.dataset.languageCounterpart, location.href).href);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Yuzuha, início">
+        <img class="brand-mark" src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>yuzuha</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../docs/quickstart.html">Começar</a>
+        <a href="../docs/functions/functions.html">Funções</a>
+        <a href="../docs/integrations.html">Recursos</a>
+        <a href="../docs/changelog.html">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action" type="button" data-copy="npm install yuzuha@0.9.0" data-copied-label="Copiado" data-adopt>Adotar</button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="docs-main shell">
+    <div class="docs-layout has-toc">
+      <aside class="docs-sidebar" aria-label="Navegação da documentação">
+        <details open>
+          <summary>Documentação</summary>
+          <nav><section><h2>Começar</h2><div><a href="index.html">Visão geral</a><a href="quickstart.html">Guia inicial: primeiro bot em JavaScript ou TypeScript</a><a href="cookbook.html">Receitas</a><a href="tutorials/first-command.html">Primeiro comando: crie e teste `!hello`</a><a href="tutorials/function-mode.html">Function mode: crie seu primeiro script</a><a href="tutorials/data.html">Dados por servidor: contador com incrementos atômicos</a><a href="tutorials/testing.html">Teste um comando sem token</a></div></section><section><h2>API nativa</h2><div><a href="native.html" aria-current="page">Guia principal: bots em JavaScript e TypeScript</a><a href="framework.html">Framework JS/TS</a><a href="api.html">API pública</a><a href="events.html">Eventos no function mode</a><a href="storage.html">Estado, falhas e execução</a><a href="scheduler.html">Agendamentos</a><a href="http.html">HTTP</a><a href="embeds.html">Embeds e mensagens</a><a href="bot-bases.html">Bases de bots</a></div></section><section><h2>Function mode</h2><div><a href="functions/index.html">Function mode (opcional)</a><a href="functions/language.html">Function mode: linguagem de scripts</a><a href="functions/functions.html">Referência das funções</a><a href="functions/language-extensions.html">Loops e operações de dados</a><a href="functions/function-gaps.html">Cobertura segura e exclusões</a><a href="functions/sdk-values.html">Valores do SDK no function mode</a></div></section><section><h2>Funções</h2><div class="sidebar-function-groups"><details class="sidebar-function-category">
+  <summary>Contexto</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/context/index.html">Visão geral</a>
+    <a href="functions/reference/context/arg.html">$arg</a><a href="functions/reference/context/authorID.html">$authorID</a><a href="functions/reference/context/authorName.html">$authorName</a><a href="functions/reference/context/botID.html">$botID</a><a href="functions/reference/context/caseID.html">$caseID</a><a href="functions/reference/context/channelID.html">$channelID</a><a href="functions/reference/context/guildID.html">$guildID</a><a href="functions/reference/context/help.html">$help</a><a href="functions/reference/context/mentioned.html">$mentioned</a><a href="functions/reference/context/message.html">$message</a><a href="functions/reference/context/messageID.html">$messageID</a><a href="functions/reference/context/messageSlice.html">$messageSlice</a><a href="functions/reference/context/ping.html">$ping</a><a href="functions/reference/context/username.html">$username</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Fluxo</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/flow/index.html">Visão geral</a>
+    <a href="functions/reference/flow/get.html">$get</a><a href="functions/reference/flow/if.html">$if</a><a href="functions/reference/flow/let.html">$let</a><a href="functions/reference/flow/stop.html">$stop</a><a href="functions/reference/flow/throw.html">$throw</a><a href="functions/reference/flow/try.html">$try</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Guardas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/guards/index.html">Visão geral</a>
+    <a href="functions/reference/guards/cooldown.html">$cooldown</a><a href="functions/reference/guards/onlyBotPerms.html">$onlyBotPerms</a><a href="functions/reference/guards/onlyIf.html">$onlyIf</a><a href="functions/reference/guards/onlyPerms.html">$onlyPerms</a><a href="functions/reference/guards/requireBotReady.html">$requireBotReady</a><a href="functions/reference/guards/requireGuild.html">$requireGuild</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Valores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/values/index.html">Visão geral</a>
+    <a href="functions/reference/values/and.html">$and</a><a href="functions/reference/values/eq.html">$eq</a><a href="functions/reference/values/join.html">$join</a><a href="functions/reference/values/length.html">$length</a><a href="functions/reference/values/lowercase.html">$lowercase</a><a href="functions/reference/values/math.html">$math</a><a href="functions/reference/values/ne.html">$ne</a><a href="functions/reference/values/not.html">$not</a><a href="functions/reference/values/or.html">$or</a><a href="functions/reference/values/prop.html">$prop</a><a href="functions/reference/values/random.html">$random</a><a href="functions/reference/values/replace.html">$replace</a><a href="functions/reference/values/timestamp.html">$timestamp</a><a href="functions/reference/values/trim.html">$trim</a><a href="functions/reference/values/uppercase.html">$uppercase</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Mensagens</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/messages/index.html">Visão geral</a>
+    <a href="functions/reference/messages/acknowledgePins.html">$acknowledgePins</a><a href="functions/reference/messages/attachment.html">$attachment</a><a href="functions/reference/messages/bulkDelete.html">$bulkDelete</a><a href="functions/reference/messages/bulkDeleteMyMessages.html">$bulkDeleteMyMessages</a><a href="functions/reference/messages/bulkFetchMessages.html">$bulkFetchMessages</a><a href="functions/reference/messages/cachedMessage.html">$cachedMessage</a><a href="functions/reference/messages/clearReactions.html">$clearReactions</a><a href="functions/reference/messages/clearReadState.html">$clearReadState</a><a href="functions/reference/messages/createDM.html">$createDM</a><a href="functions/reference/messages/crosspost.html">$crosspost</a><a href="functions/reference/messages/crosspostSource.html">$crosspostSource</a><a href="functions/reference/messages/deleteAttachment.html">$deleteAttachment</a><a href="functions/reference/messages/deleteMessage.html">$deleteMessage</a><a href="functions/reference/messages/dm.html">$dm</a><a href="functions/reference/messages/editMessage.html">$editMessage</a><a href="functions/reference/messages/fetchMessage.html">$fetchMessage</a><a href="functions/reference/messages/fileBase64.html">$fileBase64</a><a href="functions/reference/messages/forward.html">$forward</a><a href="functions/reference/messages/messageOptions.html">$messageOptions</a><a href="functions/reference/messages/messages.html">$messages</a><a href="functions/reference/messages/pin.html">$pin</a><a href="functions/reference/messages/pinnedMessages.html">$pinnedMessages</a><a href="functions/reference/messages/pinnedMessagesPage.html">$pinnedMessagesPage</a><a href="functions/reference/messages/preloadMessages.html">$preloadMessages</a><a href="functions/reference/messages/purgeMessages.html">$purgeMessages</a><a href="functions/reference/messages/react.html">$react</a><a href="functions/reference/messages/reactionInfo.html">$reactionInfo</a><a href="functions/reference/messages/reactionUsers.html">$reactionUsers</a><a href="functions/reference/messages/reactionUsersPage.html">$reactionUsersPage</a><a href="functions/reference/messages/refreshAttachmentUrls.html">$refreshAttachmentUrls</a><a href="functions/reference/messages/removeReaction.html">$removeReaction</a><a href="functions/reference/messages/reply.html">$reply</a><a href="functions/reference/messages/searchMessages.html">$searchMessages</a><a href="functions/reference/messages/searchMessagesAdvanced.html">$searchMessagesAdvanced</a><a href="functions/reference/messages/sendAttachments.html">$sendAttachments</a><a href="functions/reference/messages/sendFileBase64.html">$sendFileBase64</a><a href="functions/reference/messages/sendFiles.html">$sendFiles</a><a href="functions/reference/messages/sendMessage.html">$sendMessage</a><a href="functions/reference/messages/unpin.html">$unpin</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Embeds</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/embeds/index.html">Visão geral</a>
+    <a href="functions/reference/embeds/addEmbed.html">$addEmbed</a><a href="functions/reference/embeds/addField.html">$addField</a><a href="functions/reference/embeds/author.html">$author</a><a href="functions/reference/embeds/color.html">$color</a><a href="functions/reference/embeds/description.html">$description</a><a href="functions/reference/embeds/editField.html">$editField</a><a href="functions/reference/embeds/embed.html">$embed</a><a href="functions/reference/embeds/embedFromObject.html">$embedFromObject</a><a href="functions/reference/embeds/embeds.html">$embeds</a><a href="functions/reference/embeds/embedTimestamp.html">$embedTimestamp</a><a href="functions/reference/embeds/field.html">$field</a><a href="functions/reference/embeds/fields.html">$fields</a><a href="functions/reference/embeds/footer.html">$footer</a><a href="functions/reference/embeds/footerIcon.html">$footerIcon</a><a href="functions/reference/embeds/image.html">$image</a><a href="functions/reference/embeds/imageAlt.html">$imageAlt</a><a href="functions/reference/embeds/removeField.html">$removeField</a><a href="functions/reference/embeds/thumbnail.html">$thumbnail</a><a href="functions/reference/embeds/thumbnailAlt.html">$thumbnailAlt</a><a href="functions/reference/embeds/title.html">$title</a><a href="functions/reference/embeds/url.html">$url</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Moderação</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/moderation/index.html">Visão geral</a>
+    <a href="functions/reference/moderation/ban.html">$ban</a><a href="functions/reference/moderation/deafenMember.html">$deafenMember</a><a href="functions/reference/moderation/kick.html">$kick</a><a href="functions/reference/moderation/modBan.html">$modBan</a><a href="functions/reference/moderation/modDeafenMember.html">$modDeafenMember</a><a href="functions/reference/moderation/modKick.html">$modKick</a><a href="functions/reference/moderation/modMoveMember.html">$modMoveMember</a><a href="functions/reference/moderation/modMuteMember.html">$modMuteMember</a><a href="functions/reference/moderation/modTimeout.html">$modTimeout</a><a href="functions/reference/moderation/modUnban.html">$modUnban</a><a href="functions/reference/moderation/moveMember.html">$moveMember</a><a href="functions/reference/moderation/muteMember.html">$muteMember</a><a href="functions/reference/moderation/timeout.html">$timeout</a><a href="functions/reference/moderation/unban.html">$unban</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Armazenamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/storage/index.html">Visão geral</a>
+    <a href="functions/reference/storage/case.html">$case</a><a href="functions/reference/storage/dataTransaction.html">$dataTransaction</a><a href="functions/reference/storage/deleteGuildVar.html">$deleteGuildVar</a><a href="functions/reference/storage/deleteUserVar.html">$deleteUserVar</a><a href="functions/reference/storage/deleteVar.html">$deleteVar</a><a href="functions/reference/storage/expireGuildVar.html">$expireGuildVar</a><a href="functions/reference/storage/expireUserVar.html">$expireUserVar</a><a href="functions/reference/storage/expireVar.html">$expireVar</a><a href="functions/reference/storage/getGuildVar.html">$getGuildVar</a><a href="functions/reference/storage/getUserVar.html">$getUserVar</a><a href="functions/reference/storage/getVar.html">$getVar</a><a href="functions/reference/storage/queryVars.html">$queryVars</a><a href="functions/reference/storage/setGuildVar.html">$setGuildVar</a><a href="functions/reference/storage/setUserVar.html">$setUserVar</a><a href="functions/reference/storage/setVar.html">$setVar</a><a href="functions/reference/storage/ttlGuildVar.html">$ttlGuildVar</a><a href="functions/reference/storage/ttlUserVar.html">$ttlUserVar</a><a href="functions/reference/storage/ttlVar.html">$ttlVar</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Usuários</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/users/index.html">Visão geral</a>
+    <a href="functions/reference/users/applyForDiscovery.html">$applyForDiscovery</a><a href="functions/reference/users/auditLogs.html">$auditLogs</a><a href="functions/reference/users/avatar.html">$avatar</a><a href="functions/reference/users/banInfo.html">$banInfo</a><a href="functions/reference/users/bans.html">$bans</a><a href="functions/reference/users/channelCounts.html">$channelCounts</a><a href="functions/reference/users/deleteMyMessages.html">$deleteMyMessages</a><a href="functions/reference/users/discoveryStatus.html">$discoveryStatus</a><a href="functions/reference/users/displayName.html">$displayName</a><a href="functions/reference/users/editDiscoveryApplication.html">$editDiscoveryApplication</a><a href="functions/reference/users/editGuild.html">$editGuild</a><a href="functions/reference/users/editMember.html">$editMember</a><a href="functions/reference/users/guild.html">$guild</a><a href="functions/reference/users/guildBanner.html">$guildBanner</a><a href="functions/reference/users/guildCounts.html">$guildCounts</a><a href="functions/reference/users/guildFeatures.html">$guildFeatures</a><a href="functions/reference/users/guildIcon.html">$guildIcon</a><a href="functions/reference/users/guildMe.html">$guildMe</a><a href="functions/reference/users/leaveGuild.html">$leaveGuild</a><a href="functions/reference/users/member.html">$member</a><a href="functions/reference/users/memberCount.html">$memberCount</a><a href="functions/reference/users/members.html">$members</a><a href="functions/reference/users/nickname.html">$nickname</a><a href="functions/reference/users/searchMembers.html">$searchMembers</a><a href="functions/reference/users/selfGuilds.html">$selfGuilds</a><a href="functions/reference/users/selfLeaveGuild.html">$selfLeaveGuild</a><a href="functions/reference/users/selfUser.html">$selfUser</a><a href="functions/reference/users/setActivity.html">$setActivity</a><a href="functions/reference/users/setPresence.html">$setPresence</a><a href="functions/reference/users/setStatus.html">$setStatus</a><a href="functions/reference/users/transferOwnership.html">$transferOwnership</a><a href="functions/reference/users/user.html">$user</a><a href="functions/reference/users/userBanner.html">$userBanner</a><a href="functions/reference/users/userCreated.html">$userCreated</a><a href="functions/reference/users/userProfile.html">$userProfile</a><a href="functions/reference/users/withdrawDiscoveryApplication.html">$withdrawDiscoveryApplication</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cargos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/roles/index.html">Visão geral</a>
+    <a href="functions/reference/roles/addRole.html">$addRole</a><a href="functions/reference/roles/createRole.html">$createRole</a><a href="functions/reference/roles/deleteRole.html">$deleteRole</a><a href="functions/reference/roles/editRole.html">$editRole</a><a href="functions/reference/roles/hasRole.html">$hasRole</a><a href="functions/reference/roles/moveRole.html">$moveRole</a><a href="functions/reference/roles/removeRole.html">$removeRole</a><a href="functions/reference/roles/resetRoleHoistPositions.html">$resetRoleHoistPositions</a><a href="functions/reference/roles/role.html">$role</a><a href="functions/reference/roles/roleHasPermission.html">$roleHasPermission</a><a href="functions/reference/roles/roles.html">$roles</a><a href="functions/reference/roles/setMemberRoles.html">$setMemberRoles</a><a href="functions/reference/roles/setRoleHoistPositions.html">$setRoleHoistPositions</a><a href="functions/reference/roles/setRolePositions.html">$setRolePositions</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canais</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/channels/index.html">Visão geral</a>
+    <a href="functions/reference/channels/addRecipient.html">$addRecipient</a><a href="functions/reference/channels/announcementFollowerStats.html">$announcementFollowerStats</a><a href="functions/reference/channels/canSend.html">$canSend</a><a href="functions/reference/channels/channel.html">$channel</a><a href="functions/reference/channels/channelPerms.html">$channelPerms</a><a href="functions/reference/channels/channelPermsOf.html">$channelPermsOf</a><a href="functions/reference/channels/channelPostData.html">$channelPostData</a><a href="functions/reference/channels/channelRtcRegions.html">$channelRtcRegions</a><a href="functions/reference/channels/channels.html">$channels</a><a href="functions/reference/channels/channelSlowmode.html">$channelSlowmode</a><a href="functions/reference/channels/createChannel.html">$createChannel</a><a href="functions/reference/channels/createLinkChannel.html">$createLinkChannel</a><a href="functions/reference/channels/deleteChannel.html">$deleteChannel</a><a href="functions/reference/channels/deleteChannelOverwrite.html">$deleteChannelOverwrite</a><a href="functions/reference/channels/editChannel.html">$editChannel</a><a href="functions/reference/channels/editLinkChannel.html">$editLinkChannel</a><a href="functions/reference/channels/fetchSlowmode.html">$fetchSlowmode</a><a href="functions/reference/channels/followAnnouncement.html">$followAnnouncement</a><a href="functions/reference/channels/moveChannel.html">$moveChannel</a><a href="functions/reference/channels/removeRecipient.html">$removeRecipient</a><a href="functions/reference/channels/rtcRegions.html">$rtcRegions</a><a href="functions/reference/channels/sendTyping.html">$sendTyping</a><a href="functions/reference/channels/setCategory.html">$setCategory</a><a href="functions/reference/channels/setChannelPositions.html">$setChannelPositions</a><a href="functions/reference/channels/setContentWarning.html">$setContentWarning</a><a href="functions/reference/channels/setDefaultForumLayout.html">$setDefaultForumLayout</a><a href="functions/reference/channels/slowmode.html">$slowmode</a><a href="functions/reference/channels/typing.html">$typing</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Coletores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/collectors/index.html">Visão geral</a>
+    <a href="functions/reference/collectors/awaitMessage.html">$awaitMessage</a><a href="functions/reference/collectors/awaitReaction.html">$awaitReaction</a><a href="functions/reference/collectors/collectMessages.html">$collectMessages</a><a href="functions/reference/collectors/collectReactions.html">$collectReactions</a><a href="functions/reference/collectors/confirm.html">$confirm</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Webhooks</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/webhooks/index.html">Visão geral</a>
+    <a href="functions/reference/webhooks/createWebhook.html">$createWebhook</a><a href="functions/reference/webhooks/deleteWebhook.html">$deleteWebhook</a><a href="functions/reference/webhooks/deleteWebhookMessage.html">$deleteWebhookMessage</a><a href="functions/reference/webhooks/editWebhook.html">$editWebhook</a><a href="functions/reference/webhooks/editWebhookMessage.html">$editWebhookMessage</a><a href="functions/reference/webhooks/fetchWebhookMessage.html">$fetchWebhookMessage</a><a href="functions/reference/webhooks/sendWebhook.html">$sendWebhook</a><a href="functions/reference/webhooks/webhookInfo.html">$webhookInfo</a><a href="functions/reference/webhooks/webhooks.html">$webhooks</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Expressões</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/expressions/index.html">Visão geral</a>
+    <a href="functions/reference/expressions/cloneEmoji.html">$cloneEmoji</a><a href="functions/reference/expressions/cloneSticker.html">$cloneSticker</a><a href="functions/reference/expressions/createEmoji.html">$createEmoji</a><a href="functions/reference/expressions/createEmojisBulk.html">$createEmojisBulk</a><a href="functions/reference/expressions/createSticker.html">$createSticker</a><a href="functions/reference/expressions/createStickersBulk.html">$createStickersBulk</a><a href="functions/reference/expressions/deleteEmoji.html">$deleteEmoji</a><a href="functions/reference/expressions/deleteSticker.html">$deleteSticker</a><a href="functions/reference/expressions/editEmoji.html">$editEmoji</a><a href="functions/reference/expressions/editSticker.html">$editSticker</a><a href="functions/reference/expressions/emoji.html">$emoji</a><a href="functions/reference/expressions/emojis.html">$emojis</a><a href="functions/reference/expressions/sticker.html">$sticker</a><a href="functions/reference/expressions/stickers.html">$stickers</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Threads</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/threads/index.html">Visão geral</a>
+    <a href="functions/reference/threads/activeThreads.html">$activeThreads</a><a href="functions/reference/threads/addThreadMember.html">$addThreadMember</a><a href="functions/reference/threads/archivedThreads.html">$archivedThreads</a><a href="functions/reference/threads/archiveThread.html">$archiveThread</a><a href="functions/reference/threads/createThread.html">$createThread</a><a href="functions/reference/threads/editThread.html">$editThread</a><a href="functions/reference/threads/editThreadDefaults.html">$editThreadDefaults</a><a href="functions/reference/threads/editThreadSelf.html">$editThreadSelf</a><a href="functions/reference/threads/forumPost.html">$forumPost</a><a href="functions/reference/threads/joinThread.html">$joinThread</a><a href="functions/reference/threads/leaveThread.html">$leaveThread</a><a href="functions/reference/threads/lockThread.html">$lockThread</a><a href="functions/reference/threads/removeThreadMember.html">$removeThreadMember</a><a href="functions/reference/threads/searchThreads.html">$searchThreads</a><a href="functions/reference/threads/threadInfo.html">$threadInfo</a><a href="functions/reference/threads/threadMember.html">$threadMember</a><a href="functions/reference/threads/threadMembers.html">$threadMembers</a><a href="functions/reference/threads/unarchiveThread.html">$unarchiveThread</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Convites</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/invites/index.html">Visão geral</a>
+    <a href="functions/reference/invites/createInvite.html">$createInvite</a><a href="functions/reference/invites/deleteInvite.html">$deleteInvite</a><a href="functions/reference/invites/invite.html">$invite</a><a href="functions/reference/invites/inviteInfo.html">$inviteInfo</a><a href="functions/reference/invites/invites.html">$invites</a><a href="functions/reference/invites/setVanity.html">$setVanity</a><a href="functions/reference/invites/vanity.html">$vanity</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Linguagem</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/language/index.html">Visão geral</a>
+    <a href="functions/reference/language/abs.html">$abs</a><a href="functions/reference/language/array.html">$array</a><a href="functions/reference/language/arrayChunk.html">$arrayChunk</a><a href="functions/reference/language/arrayConcat.html">$arrayConcat</a><a href="functions/reference/language/arrayDifference.html">$arrayDifference</a><a href="functions/reference/language/arrayEvery.html">$arrayEvery</a><a href="functions/reference/language/arrayFilter.html">$arrayFilter</a><a href="functions/reference/language/arrayFind.html">$arrayFind</a><a href="functions/reference/language/arrayFlat.html">$arrayFlat</a><a href="functions/reference/language/arrayGet.html">$arrayGet</a><a href="functions/reference/language/arrayIncludes.html">$arrayIncludes</a><a href="functions/reference/language/arrayIndexOf.html">$arrayIndexOf</a><a href="functions/reference/language/arrayIntersection.html">$arrayIntersection</a><a href="functions/reference/language/arrayJoin.html">$arrayJoin</a><a href="functions/reference/language/arrayLength.html">$arrayLength</a><a href="functions/reference/language/arrayMap.html">$arrayMap</a><a href="functions/reference/language/arrayPush.html">$arrayPush</a><a href="functions/reference/language/arrayReduce.html">$arrayReduce</a><a href="functions/reference/language/arrayReverse.html">$arrayReverse</a><a href="functions/reference/language/arraySlice.html">$arraySlice</a><a href="functions/reference/language/arraySome.html">$arraySome</a><a href="functions/reference/language/arraySort.html">$arraySort</a><a href="functions/reference/language/arraySortBy.html">$arraySortBy</a><a href="functions/reference/language/arraySortWith.html">$arraySortWith</a><a href="functions/reference/language/arrayUnion.html">$arrayUnion</a><a href="functions/reference/language/arrayUnique.html">$arrayUnique</a><a href="functions/reference/language/break.html">$break</a><a href="functions/reference/language/caseCount.html">$caseCount</a><a href="functions/reference/language/caseList.html">$caseList</a><a href="functions/reference/language/ceil.html">$ceil</a><a href="functions/reference/language/clamp.html">$clamp</a><a href="functions/reference/language/continue.html">$continue</a><a href="functions/reference/language/date.html">$date</a><a href="functions/reference/language/decimal.html">$decimal</a><a href="functions/reference/language/decimalCompare.html">$decimalCompare</a><a href="functions/reference/language/decimalRound.html">$decimalRound</a><a href="functions/reference/language/endsWith.html">$endsWith</a><a href="functions/reference/language/escapeMarkdown.html">$escapeMarkdown</a><a href="functions/reference/language/fixed.html">$fixed</a><a href="functions/reference/language/floor.html">$floor</a><a href="functions/reference/language/forEach.html">$forEach</a><a href="functions/reference/language/formatBytes.html">$formatBytes</a><a href="functions/reference/language/formatNumber.html">$formatNumber</a><a href="functions/reference/language/fromBase.html">$fromBase</a><a href="functions/reference/language/hasProp.html">$hasProp</a><a href="functions/reference/language/includes.html">$includes</a><a href="functions/reference/language/incrementGuildVar.html">$incrementGuildVar</a><a href="functions/reference/language/incrementUserVar.html">$incrementUserVar</a><a href="functions/reference/language/incrementVar.html">$incrementVar</a><a href="functions/reference/language/jsonDecode.html">$jsonDecode</a><a href="functions/reference/language/jsonDelete.html">$jsonDelete</a><a href="functions/reference/language/jsonEncode.html">$jsonEncode</a><a href="functions/reference/language/jsonEntries.html">$jsonEntries</a><a href="functions/reference/language/jsonGet.html">$jsonGet</a><a href="functions/reference/language/jsonKeys.html">$jsonKeys</a><a href="functions/reference/language/jsonMerge.html">$jsonMerge</a><a href="functions/reference/language/jsonSet.html">$jsonSet</a><a href="functions/reference/language/jsonValues.html">$jsonValues</a><a href="functions/reference/language/loopAccumulator.html">$loopAccumulator</a><a href="functions/reference/language/loopIndex.html">$loopIndex</a><a href="functions/reference/language/loopValue.html">$loopValue</a><a href="functions/reference/language/mention.html">$mention</a><a href="functions/reference/language/object.html">$object</a><a href="functions/reference/language/padEnd.html">$padEnd</a><a href="functions/reference/language/padStart.html">$padStart</a><a href="functions/reference/language/paginate.html">$paginate</a><a href="functions/reference/language/parseDate.html">$parseDate</a><a href="functions/reference/language/percent.html">$percent</a><a href="functions/reference/language/pullGuildVar.html">$pullGuildVar</a><a href="functions/reference/language/pullUserVar.html">$pullUserVar</a><a href="functions/reference/language/pullVar.html">$pullVar</a><a href="functions/reference/language/pushGuildVar.html">$pushGuildVar</a><a href="functions/reference/language/pushUserVar.html">$pushUserVar</a><a href="functions/reference/language/pushVar.html">$pushVar</a><a href="functions/reference/language/range.html">$range</a><a href="functions/reference/language/regexMatch.html">$regexMatch</a><a href="functions/reference/language/regexReplace.html">$regexReplace</a><a href="functions/reference/language/regexTest.html">$regexTest</a><a href="functions/reference/language/relativeTime.html">$relativeTime</a><a href="functions/reference/language/repeat.html">$repeat</a><a href="functions/reference/language/repeatText.html">$repeatText</a><a href="functions/reference/language/round.html">$round</a><a href="functions/reference/language/setGuildVarPath.html">$setGuildVarPath</a><a href="functions/reference/language/setUserVarPath.html">$setUserVarPath</a><a href="functions/reference/language/setVarPath.html">$setVarPath</a><a href="functions/reference/language/sliceText.html">$sliceText</a><a href="functions/reference/language/sortLeft.html">$sortLeft</a><a href="functions/reference/language/sortRight.html">$sortRight</a><a href="functions/reference/language/split.html">$split</a><a href="functions/reference/language/startsWith.html">$startsWith</a><a href="functions/reference/language/toBase.html">$toBase</a><a href="functions/reference/language/truncate.html">$truncate</a><a href="functions/reference/language/while.html">$while</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Agendamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/schedule/index.html">Visão geral</a>
+    <a href="functions/reference/schedule/editSchedule.html">$editSchedule</a><a href="functions/reference/schedule/failedSchedules.html">$failedSchedules</a><a href="functions/reference/schedule/pauseSchedule.html">$pauseSchedule</a><a href="functions/reference/schedule/resumeSchedule.html">$resumeSchedule</a><a href="functions/reference/schedule/retrySchedule.html">$retrySchedule</a><a href="functions/reference/schedule/schedule.html">$schedule</a><a href="functions/reference/schedule/scheduleCron.html">$scheduleCron</a><a href="functions/reference/schedule/scheduleEvery.html">$scheduleEvery</a><a href="functions/reference/schedule/scheduleHistory.html">$scheduleHistory</a><a href="functions/reference/schedule/schedules.html">$schedules</a><a href="functions/reference/schedule/unschedule.html">$unschedule</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Rede</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/network/index.html">Visão geral</a>
+    <a href="functions/reference/network/http.html">$http</a><a href="functions/reference/network/httpChunk.html">$httpChunk</a><a href="functions/reference/network/httpChunkIndex.html">$httpChunkIndex</a><a href="functions/reference/network/httpJson.html">$httpJson</a><a href="functions/reference/network/httpMultipart.html">$httpMultipart</a><a href="functions/reference/network/httpStream.html">$httpStream</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canvas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/canvas/index.html">Visão geral</a>
+    <a href="functions/reference/canvas/canvasAvatar.html">$canvasAvatar</a><a href="functions/reference/canvas/canvasBadges.html">$canvasBadges</a><a href="functions/reference/canvas/canvasCircle.html">$canvasCircle</a><a href="functions/reference/canvas/canvasCreate.html">$canvasCreate</a><a href="functions/reference/canvas/canvasDispose.html">$canvasDispose</a><a href="functions/reference/canvas/canvasFont.html">$canvasFont</a><a href="functions/reference/canvas/canvasImage.html">$canvasImage</a><a href="functions/reference/canvas/canvasLine.html">$canvasLine</a><a href="functions/reference/canvas/canvasProgress.html">$canvasProgress</a><a href="functions/reference/canvas/canvasRect.html">$canvasRect</a><a href="functions/reference/canvas/canvasSend.html">$canvasSend</a><a href="functions/reference/canvas/canvasText.html">$canvasText</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Eventos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/events/index.html">Visão geral</a>
+    <a href="functions/reference/events/eventChannelID.html">$eventChannelID</a><a href="functions/reference/events/eventContent.html">$eventContent</a><a href="functions/reference/events/eventData.html">$eventData</a><a href="functions/reference/events/eventEmoji.html">$eventEmoji</a><a href="functions/reference/events/eventErrorCode.html">$eventErrorCode</a><a href="functions/reference/events/eventErrorMessage.html">$eventErrorMessage</a><a href="functions/reference/events/eventGuildID.html">$eventGuildID</a><a href="functions/reference/events/eventMessageID.html">$eventMessageID</a><a href="functions/reference/events/eventName.html">$eventName</a><a href="functions/reference/events/eventOldContent.html">$eventOldContent</a><a href="functions/reference/events/eventUserID.html">$eventUserID</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>SDK</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/sdk/index.html">Visão geral</a>
+    <a href="functions/reference/sdk/cdnURL.html">$cdnURL</a><a href="functions/reference/sdk/flags.html">$flags</a><a href="functions/reference/sdk/instanceValue.html">$instanceValue</a><a href="functions/reference/sdk/inviteURL.html">$inviteURL</a><a href="functions/reference/sdk/sdkCacheLimit.html">$sdkCacheLimit</a><a href="functions/reference/sdk/sdkCollection.html">$sdkCollection</a><a href="functions/reference/sdk/sdkConstant.html">$sdkConstant</a><a href="functions/reference/sdk/sdkError.html">$sdkError</a><a href="functions/reference/sdk/sdkFormat.html">$sdkFormat</a><a href="functions/reference/sdk/sdkParse.html">$sdkParse</a><a href="functions/reference/sdk/snowflake.html">$snowflake</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Instância</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/instance/index.html">Visão geral</a>
+    <a href="functions/reference/instance/applicationInfo.html">$applicationInfo</a><a href="functions/reference/instance/botReadiness.html">$botReadiness</a><a href="functions/reference/instance/discoveryCategories.html">$discoveryCategories</a><a href="functions/reference/instance/emojiMetadata.html">$emojiMetadata</a><a href="functions/reference/instance/emojiSource.html">$emojiSource</a><a href="functions/reference/instance/experiments.html">$experiments</a><a href="functions/reference/instance/gatewayInfo.html">$gatewayInfo</a><a href="functions/reference/instance/instanceBadges.html">$instanceBadges</a><a href="functions/reference/instance/instanceInfo.html">$instanceInfo</a><a href="functions/reference/instance/oauthApplications.html">$oauthApplications</a><a href="functions/reference/instance/resolveEmoji.html">$resolveEmoji</a><a href="functions/reference/instance/searchDiscoveryGuilds.html">$searchDiscoveryGuilds</a><a href="functions/reference/instance/stickerMetadata.html">$stickerMetadata</a><a href="functions/reference/instance/stickerSource.html">$stickerSource</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cache</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/cache/index.html">Visão geral</a>
+    <a href="functions/reference/cache/cacheStats.html">$cacheStats</a><a href="functions/reference/cache/cascadeCache.html">$cascadeCache</a><a href="functions/reference/cache/evictCachedChannel.html">$evictCachedChannel</a><a href="functions/reference/cache/sweepCache.html">$sweepCache</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Gateway</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/gateway/index.html">Visão geral</a>
+    <a href="functions/reference/gateway/clusterInfo.html">$clusterInfo</a><a href="functions/reference/gateway/fetchGatewayMembers.html">$fetchGatewayMembers</a><a href="functions/reference/gateway/gatewayConstants.html">$gatewayConstants</a><a href="functions/reference/gateway/gatewaySessionFresh.html">$gatewaySessionFresh</a><a href="functions/reference/gateway/gatewayShouldReconnect.html">$gatewayShouldReconnect</a><a href="functions/reference/gateway/gatewayStatus.html">$gatewayStatus</a><a href="functions/reference/gateway/guildMatchesShard.html">$guildMatchesShard</a><a href="functions/reference/gateway/normalizeGatewayPayload.html">$normalizeGatewayPayload</a><a href="functions/reference/gateway/recommendedShardCount.html">$recommendedShardCount</a><a href="functions/reference/gateway/requestChannelCounts.html">$requestChannelCounts</a><a href="functions/reference/gateway/requestForumUnreads.html">$requestForumUnreads</a><a href="functions/reference/gateway/requestGatewayMembers.html">$requestGatewayMembers</a><a href="functions/reference/gateway/requestGuildCounts.html">$requestGuildCounts</a><a href="functions/reference/gateway/restDefaults.html">$restDefaults</a><a href="functions/reference/gateway/restRateLimits.html">$restRateLimits</a><a href="functions/reference/gateway/shardIdForGuild.html">$shardIdForGuild</a><a href="functions/reference/gateway/shardInfo.html">$shardInfo</a><a href="functions/reference/gateway/subscribeThreads.html">$subscribeThreads</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Voz</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/voice/index.html">Visão geral</a>
+    <a href="functions/reference/voice/botVoiceChannel.html">$botVoiceChannel</a><a href="functions/reference/voice/botVoiceState.html">$botVoiceState</a><a href="functions/reference/voice/voiceChannelOf.html">$voiceChannelOf</a><a href="functions/reference/voice/voiceJoin.html">$voiceJoin</a><a href="functions/reference/voice/voiceLeave.html">$voiceLeave</a><a href="functions/reference/voice/voiceMembers.html">$voiceMembers</a><a href="functions/reference/voice/voiceState.html">$voiceState</a><a href="functions/reference/voice/voiceStates.html">$voiceStates</a><a href="functions/reference/voice/voiceStatus.html">$voiceStatus</a><a href="functions/reference/voice/voiceStop.html">$voiceStop</a><a href="functions/reference/voice/voiceVolume.html">$voiceVolume</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Música</summary>
+  <div>
+    <a class="sidebar-category-overview" href="functions/reference/music/index.html">Visão geral</a>
+    <a href="functions/reference/music/musicClear.html">$musicClear</a><a href="functions/reference/music/musicFilters.html">$musicFilters</a><a href="functions/reference/music/musicLoop.html">$musicLoop</a><a href="functions/reference/music/musicMove.html">$musicMove</a><a href="functions/reference/music/musicNowPlaying.html">$musicNowPlaying</a><a href="functions/reference/music/musicPause.html">$musicPause</a><a href="functions/reference/music/musicPlay.html">$musicPlay</a><a href="functions/reference/music/musicQueue.html">$musicQueue</a><a href="functions/reference/music/musicRemove.html">$musicRemove</a><a href="functions/reference/music/musicResume.html">$musicResume</a><a href="functions/reference/music/musicSearch.html">$musicSearch</a><a href="functions/reference/music/musicSeek.html">$musicSeek</a><a href="functions/reference/music/musicShuffle.html">$musicShuffle</a><a href="functions/reference/music/musicSkip.html">$musicSkip</a><a href="functions/reference/music/musicStop.html">$musicStop</a><a href="functions/reference/music/musicVolume.html">$musicVolume</a>
+  </div>
+</details></div></section><section><h2>Recursos</h2><div><a href="music.html">Música e voz</a><a href="canvas.html">Canvas para cartões</a><a href="images.html">Imagens e anexos por stream</a><a href="integrations.html">Integrações e suporte da plataforma</a><a href="observability.html">Logs, correlação e métricas</a></div></section><section><h2>Referência</h2><div><a href="cli.html">Referência da CLI</a><a href="testing.html">Testes e validação</a><a href="troubleshooting.html">Problemas comuns</a><a href="parity.html">Cobertura e compatibilidade</a><a href="parity-matrix.html">Matriz automática de paridade</a><a href="editor.html">Editor e diagnóstico local</a></div></section><section><h2>Histórico</h2><div><a href="changelog.html">Changelog</a><a href="versioning.html">Versionamento</a></div></section><section><h2>Projeto</h2><div><a href="architecture.html">Arquitetura</a><a href="benchmarks.html">Benchmarks locais</a><a href="repository.html">Trabalhar no repositório</a><a href="plan.html">Plano de implementação do Yuzuha</a><a href="project.html">O projeto Yuzuha</a><a href="validation.html">Validação local</a></div></section></nav>
+        </details>
+      </aside>
+      <article class="docs-content">
+<h1 id="guia-principal-bots-em-javascript-e-typescript">Guia principal: bots em JavaScript e TypeScript</h1>
+<p>Este é o caminho principal do Yuzuha: comandos e eventos em JS/TS, sem funções <code>$...</code>. O function mode é opcional, importado de <code>yuzuha/functions</code>, e compartilha transporte, persistência, guards e moderação com os comandos nativos. O client Fluxer.js continua acessível para recursos específicos do SDK.</p>
+<p>Os exemplos usam imports públicos de <strong>Yuzuha 0.2.0</strong>. JavaScript usa os mesmos imports e objetos; TypeScript acrescenta inferência e validação estática.</p>
+<h2 id="um-comando-com-argumentos-inferidos">Um comando com argumentos inferidos</h2>
+<pre><code class="language-ts">import { Yuzuha, arg, defineCommand } from &#39;yuzuha&#39;;
+
+const bot = new Yuzuha({ prefix: &#39;!&#39; });
+
+bot.command(defineCommand({
+  name: &#39;somar&#39;,
+  description: &#39;Soma dois números inteiros.&#39;,
+  args: {
+    a: arg.integer().required(),
+    b: arg.integer().default(1),
+  },
+  async run(ctx) {
+    const a = ctx.args.get(&#39;a&#39;); // number
+    const b = ctx.args.get(&#39;b&#39;); // number: o padrão resolve a ausência
+    await ctx.reply(String(a + b));
+  },
+}));
+
+await bot.login();</code></pre>
+<p><code>!somar 10 5</code> responde <code>15</code>; <code>!somar 10</code> responde <code>11</code>. Em TypeScript, a chave passada a <code>get</code> também é conferida; você não precisa de <code>Number(...)</code> nem de cast. Um argumento opcional sem valor padrão inclui <code>undefined</code> em seu tipo.</p>
+<p>Use schemas de objeto em <code>defineCommand</code> ou diretamente em <code>bot.command</code>: ambos normalizam os argumentos para as definições usadas pelo framework, preservando a inferência. O formato anterior <code>args: [{ name, type, ... }]</code> permanece válido e <code>ctx.args</code> mantém a interface de <code>Map</code>.</p>
+<h2 id="argumentos-e-validacao">Argumentos e validação</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Builder</th><th>Valor entregue ao handler</th></tr></thead>
+<tbody><tr><td><code>arg.string()</code> / <code>arg.text()</code></td><td><code>string</code></td></tr><tr><td><code>arg.number()</code></td><td><code>number</code> finito</td></tr><tr><td><code>arg.integer()</code></td><td><code>number</code> inteiro seguro</td></tr><tr><td><code>arg.boolean()</code></td><td><code>boolean</code></td></tr><tr><td><code>arg.user()</code></td><td>ID de usuário em <code>string</code>, normalizado de ID/menção</td></tr><tr><td><code>arg.channel()</code></td><td>ID de canal em <code>string</code>, normalizado de <code>&lt;#id&gt;</code> ou ID</td></tr><tr><td><code>arg.role()</code></td><td>ID de cargo em <code>string</code>, normalizado de <code>&lt;@&amp;id&gt;</code> ou ID</td></tr><tr><td><code>arg.member()</code></td><td><code>MemberInfo</code> resolvido no servidor atual (<code>NOT_IN_GUILD</code> em DM)</td></tr><tr><td><code>arg.url(options?)</code></td><td>Instância <code>URL</code> validada (<code>http:</code>/<code>https:</code> por padrão, sem credenciais/<code>javascript:</code>/<code>data:</code>)</td></tr><tr><td><code>arg.enum(valores)</code></td><td>União literal <code>Values[number]</code> validada de forma case-sensitive</td></tr><tr><td><code>arg.duration()</code></td><td>Duração em milissegundos, como <code>number</code></td></tr><tr><td><code>arg.custom&lt;T&gt;(nome)</code></td><td>Tipo customizado registrado em <code>bot.argumentType(nome, ...)</code></td></tr></tbody>
+</table></div>
+<p>Os builders são imutáveis. <code>required()</code>, <code>optional()</code> e <code>default(valor)</code> definem como tratar a ausência. <code>min(n)</code> e <code>max(n)</code> limitam números; em texto limitam o comprimento. <code>choices([...])</code> restringe valores e infere uma união literal. <code>validate(predicado, mensagem)</code> acrescenta uma validação síncrona.</p>
+<pre><code class="language-ts">const modo = arg.text().choices([&#39;resumo&#39;, &#39;completo&#39;]).default(&#39;resumo&#39;);
+const quantidade = arg.integer().min(1).max(100).default(10);
+const motivo = arg.text().min(3).max(500).rest().required();</code></pre>
+<p>Argumentos seguem a ordem das propriedades do schema e são posicionais. <code>rest()</code> reúne os tokens restantes e deve estar no último argumento. Aspas permitem um argumento com espaços. <code>boolean()</code> aceita <code>true/false</code>, <code>yes/no</code>, <code>sim/não/nao</code> e <code>1/0</code>.</p>
+<p><code>user()</code>, <code>channel()</code> e <code>role()</code> extraem apenas o snowflake, sem chamadas de rede. Para resolver um membro já validado no servidor atual como <code>MemberInfo</code>, use <code>arg.member()</code>: ele exige servidor (<code>NOT_IN_GUILD</code> em DM), consulta <code>ctx.resources.users.member</code> (com fallback para <code>ctx.transport.member</code> quando <code>resources</code> não foi injetado) e converte ausência ou 404 em <code>GuardError</code> com <code>INVALID_ARGUMENT</code>. <code>arg.url({ protocols? })</code> exige <code>http:</code>/<code>https:</code> por padrão (ou a lista <code>protocols</code> normalizada) e recusa credenciais embutidas, <code>javascript:</code> e <code>data:</code>. <code>arg.enum([&#39;asc&#39;, &#39;desc&#39;])</code> infere a união literal com comparação case-sensitive e rejeita listas vazias com <code>ARGUMENT_SCHEMA</code>. Nos comandos legados ou em código que recebe apenas <code>CommandContext</code>, <code>ctx.args.require(nome)</code> exige a presença; <code>string/number/boolean(nome)</code> verificam o tipo e retornam <code>undefined</code> se ausente.</p>
+<h3 id="tipos-de-argumento-customizados">Tipos de argumento customizados</h3>
+<p>Para converter entradas específicas do domínio (itens de loja, códigos, entidades persistidas) com inferência estática completa em <code>args</code> e <code>flags</code>, registre um <code>CustomArgumentType&lt;T&gt;</code> em <code>bot.argumentType(nome, definição)</code> e referencie-o com <code>arg.custom&lt;T&gt;(nome)</code>:</p>
+<pre><code class="language-ts">import { GuardError, Yuzuha, arg, defineCommand } from &#39;yuzuha&#39;;
+
+interface ItemLoja { id: string; preco: number }
+
+const bot = new Yuzuha({ prefix: &#39;!&#39; });
+
+bot.argumentType&lt;ItemLoja&gt;(&#39;item&#39;, {
+  description: &#39;Item cadastrado na loja.&#39;,
+  async parse(raw, ctx) {
+    const catalogo = await ctx.data.guild.get(&#39;itens&#39;, {}) as Record&lt;string, ItemLoja&gt;;
+    const item = catalogo[raw.toLowerCase()];
+    if (!item) throw new GuardError(`Item inexistente: ${raw}.`, &#39;INVALID_ARGUMENT&#39;);
+    return item;
+  },
+});
+
+bot.command(defineCommand({
+  name: &#39;comprar&#39;,
+  args: { item: arg.custom&lt;ItemLoja&gt;(&#39;item&#39;).required() },
+  async run(ctx) {
+    const item = ctx.args.get(&#39;item&#39;); // ItemLoja
+    await ctx.reply(`Comprado: ${item.id} (${item.preco} moedas).`);
+  },
+}));</code></pre>
+<p><code>parse(raw, ctx)</code> pode ser síncrono ou assíncrono. Quando lança <code>GuardError</code>, o framework anexa <code>Uso: ...</code> e trata o resultado como <code>&#39;guarded&#39;</code>; outros erros propagam intactos para <code>onError</code>. Nomes vazios, duplicados ou que colidam com tipos nativos — ou o uso de um tipo ainda não registrado no bot — lançam <code>YuzuhaError</code> com código <code>&#39;ARGUMENT_TYPE&#39;</code>.</p>
+<h2 id="moderacao-com-um-servico-compartilhado">Moderação com um serviço compartilhado</h2>
+<pre><code class="language-ts">import { arg, defineCommand } from &#39;yuzuha&#39;;
+
+export default defineCommand({
+  name: &#39;ban&#39;,
+  guildOnly: true,
+  cooldown: &#39;5s&#39;,
+  args: {
+    membro: arg.user().required(),
+    motivo: arg.text().min(3).max(500).rest().required(),
+  },
+  async run(ctx) {
+    const caso = await ctx.mod.ban(ctx.args.get(&#39;membro&#39;), {
+      reason: ctx.args.get(&#39;motivo&#39;),
+      deleteMessageDays: 0,
+    });
+
+    await ctx.reply(`Membro banido. Caso #${caso.id}.`);
+  },
+});</code></pre>
+<p><code>ctx.mod.ban</code>, <code>kick</code>, <code>timeout</code> e <code>unban</code> usam as verificações de autor, bot e hierarquia dos serviços de moderação. O alvo aceita um ID ou objeto com <code>id</code>. O registro de caso é ativado por padrão e o retorno é um <code>CaseRecord</code>. Com <code>{ record: false, reason: &#39;...&#39; }</code>, o retorno é <code>undefined</code>.</p>
+<pre><code class="language-ts">await ctx.mod.timeout(alvoID, { duration: &#39;10m&#39;, reason: &#39;Spam repetido&#39; });
+await ctx.mod.kick(alvoID, { reason: &#39;Conta abusiva&#39;, record: false });
+await ctx.mod.unban(alvoID, { reason: &#39;Recurso aceito&#39; });</code></pre>
+<p>A ação remota e a persistência do caso não formam uma transação única. Se a ação ocorrer e o caso falhar, <code>PartialModerationError</code> informa o resultado parcial. Não repita a moderação automaticamente. Veja <a href="storage.html">estado e execução</a>. O método anterior <code>ctx.moderate(...)</code> continua disponível.</p>
+<h2 id="dados-por-escopo-e-atualizacoes-atomicas">Dados por escopo e atualizações atômicas</h2>
+<pre><code class="language-ts">import { assert, defineCommand } from &#39;yuzuha&#39;;
+
+export default defineCommand({
+  name: &#39;ponto&#39;,
+  cooldown: &#39;10s&#39;,
+  async run(ctx) {
+    const pontos = await ctx.data.user.update(&#39;pontos&#39;, atual =&gt; {
+      assert(typeof atual === &#39;number&#39;, &#39;O saldo salvo não é numérico.&#39;);
+      return atual + 1;
+    }, 0);
+
+    await ctx.reply(`Você tem ${pontos} pontos.`);
+  },
+});</code></pre>
+<p><code>ctx.data.user</code> usa o autor; <code>guild</code> usa o servidor atual e exige execução em servidor; <code>global</code> compartilha dados entre comandos daquele store. O escopo de usuário não inclui o ID do servidor. Todas oferecem <code>get(nome, fallback?)</code>, <code>set(nome, valor)</code>, <code>delete(nome)</code> e <code>update(nome, updater, fallback?)</code>.</p>
+<p><code>update</code> executa leitura e escrita na mesma atualização do store. Seu callback é síncrono: receba e retorne um valor JSON, sem requests ou <code>await</code> dentro dele. A atomicidade cobre o contrato e a transação do store; não é uma transação com a API do Fluxer nem uma promessa de coordenação de vários processos para JSON. O valor lido é <code>JsonValue</code>, portanto valide seu formato antes de operar. O retorno de <code>update</code> infere o tipo produzido pelo callback; neste exemplo, <code>number</code>.</p>
+<h2 id="mensagens-no-transporte-do-yuzuha">Mensagens no transporte do Yuzuha</h2>
+<pre><code class="language-ts">const enviadaID = await ctx.send(&#39;Processando…&#39;);
+await ctx.edit(enviadaID, &#39;Concluído.&#39;);
+await ctx.react(&#39;✅&#39;);
+await ctx.delete(enviadaID);</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Método</th><th>Destino padrão e retorno</th></tr></thead>
+<tbody><tr><td><code>reply(payload)</code></td><td>Resposta à mensagem original; retorna ID</td></tr><tr><td><code>send(payload, channelID?)</code></td><td>Canal atual; retorna ID</td></tr><tr><td><code>edit(messageID, payload, channelID?)</code></td><td>Canal atual; retorna <code>void</code></td></tr><tr><td><code>delete(messageID, channelID?)</code></td><td>Canal atual; retorna <code>void</code></td></tr><tr><td><code>react(emoji, messageID?, channelID?)</code></td><td>Mensagem original e canal atual; retorna <code>void</code></td></tr></tbody>
+</table></div>
+<p>O payload aceita texto ou o objeto do Yuzuha com <code>content</code> e <code>embeds</code>. Esses métodos passam pelo transporte, o que permite usar <code>MockTransport</code> nos testes. Para anexos e opções completas de envio, use o SDK.</p>
+<h2 id="usar-o-sdk-diretamente">Usar o SDK diretamente</h2>
+<p><code>ctx.client</code> é o client real. <code>ctx.nativeMessage</code> é a <code>Message</code> original quando o evento de entrada fornece uma; pode estar ausente em dispatch manual e testes. O objeto normalizado continua em <code>ctx.message</code>.</p>
+<pre><code class="language-ts">const guildID = ctx.requireGuild();
+const guild = await ctx.client.guilds.fetch(guildID);
+const membro = await guild.members.resolve(alvoID);
+await ctx.reply(`${membro.displayName}: ${membro.roles.roleIds.length} cargos.`);</code></pre>
+<p>Um <code>CommandContext</code> construído manualmente precisa receber <code>native: { client }</code> para expor o client. Sem isso, <code>ctx.client</code> lança <code>NATIVE_UNAVAILABLE</code>. <code>bot.handle</code> com transporte mock pode ser testado usando apenas os serviços do Yuzuha. Chamadas diretas ao client exigem mocks ou fixtures próprios.</p>
+<p><code>yuzuha/sdk</code> reexporta os exports públicos da raiz do SDK. Assim, você pode importar <code>Events</code>, <code>AttachmentBuilder</code>, <code>EmbedBuilder</code> e os tipos do Fluxer.js. A assinatura completa dessas classes vem do SDK fixado em 3.4.0.</p>
+<p>Os subpaths do SDK também são espelhados: <code>yuzuha/sdk/client</code>, <code>yuzuha/sdk/errors</code>, <code>yuzuha/sdk/message</code>, <code>yuzuha/sdk/cluster</code> e <code>yuzuha/sdk/internal</code> equivalem aos caminhos homônimos de <code>@fluxerjs/core</code>. Os pacotes satélites aparecem como <code>yuzuha/sdk/types</code> (com <code>yuzuha/sdk/types/routes</code>), <code>yuzuha/sdk/rest</code> (com <code>yuzuha/sdk/rest/request-manager</code>), <code>yuzuha/sdk/ws</code>, <code>yuzuha/sdk/builders</code>, <code>yuzuha/sdk/collection</code> e <code>yuzuha/sdk/util</code>. <code>yuzuha/sdk/voice</code>, <code>yuzuha/sdk/sharding</code> e <code>yuzuha/sdk/sharding-redis</code> reexportam os pacotes opcionais homônimos e só funcionam quando o peer correspondente está instalado.</p>
+<h2 id="recursos-nativos">Recursos nativos</h2>
+<p>As funções <code>$...</code> de usuários, cargos, canais, mensagens, coletores, webhooks, emojis, stickers, threads e convites usam um conjunto de contratos em <code>Resources</code>, também disponível em <code>ctx.resources</code>. Scripts e comandos nativos compartilham a mesma tradução para o SDK.</p>
+<pre><code class="language-ts">const membro = await ctx.resources.users.member(ctx.requireGuild(), alvoID);
+const canais = await ctx.resources.channels.list(ctx.requireGuild());
+const fixadas = await ctx.resources.messages.pinned(ctx.message.channelID, 10);
+await ctx.reply(`${membro.displayName}: ${canais.length} canais, ${fixadas.length} fixadas.`);</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Área</th><th>Operações principais</th></tr></thead>
+<tbody><tr><td><code>users</code></td><td><code>user</code>, <code>member</code>, <code>members</code>, <code>memberCount</code>, <code>guild</code>, <code>bans</code>, <code>auditLogs</code>, <code>setPresence</code> (<code>(status, activity?)</code> ou <code>PresenceInput</code>), <code>searchMembers</code>, <code>setNickname</code>, <code>editGuild</code>, <code>me</code>, <code>transferOwnership</code>, <code>discoveryStatus</code>, <code>applyForDiscovery</code>, <code>editDiscoveryApplication</code>, <code>withdrawDiscoveryApplication</code></td></tr><tr><td><code>roles</code></td><td><code>list</code>, <code>resolve</code>, <code>has</code>, <code>create</code>, <code>edit</code>, <code>delete</code>, <code>add</code>, <code>remove</code>, <code>move</code>, <code>setRoleHoistPositions</code>, <code>resetRoleHoistPositions</code></td></tr><tr><td><code>channels</code></td><td><code>list</code>, <code>get</code>, <code>create</code>, <code>edit</code>, <code>delete</code>, <code>setSlowmode</code>, <code>slowmode</code>, <code>sendTyping</code>, <code>rtcRegions</code>, <code>follow</code>, <code>followerStats</code>, <code>addRecipient</code>/<code>removeRecipient</code> em grupos de DM, <code>editThreadDefaults</code>, <code>setDefaultForumLayout</code>, <code>overwrite</code>, <code>permissionsFor</code>, <code>move</code>, <code>setCategory</code></td></tr><tr><td><code>messages</code></td><td>Histórico com cursores, <code>pinnedPage</code>, <code>reactionUsersPage</code>, <code>dm</code>, <code>forward</code>, <code>crosspost</code>, <code>crosspostSource</code>, <code>search</code>/<code>searchAll</code> com filtros avançados, <code>bulkFetch</code>, <code>bulkDelete</code>, <code>purge</code>, <code>bulkDeleteOwn</code>, <code>acknowledgePins</code>, <code>clearReadState</code>, <code>purgeDM</code>, <code>deleteAttachment</code>, <code>sendTo</code>, <code>sendFiles</code>, <code>sendBytes</code>, <code>sendAttachments</code></td></tr><tr><td><code>collectors</code></td><td><code>awaitMessage</code>, <code>awaitReaction</code> (posicional ou <code>AwaitReactionInput</code>), streams <code>collectMessages</code>/<code>collectReactions</code> (AsyncIterable) com <code>filter</code> síncrono</td></tr><tr><td><code>gateway</code></td><td><code>fetchMembers</code> (aguardável por chunks), <code>requestMembers</code>, <code>requestGuildCounts</code>, <code>requestChannelCounts</code>, <code>requestForumUnreads</code>, <code>subscribeThreads</code>, <code>send</code></td></tr><tr><td><code>instance</code></td><td><code>describe</code>, <code>gatewayInfo</code>, <code>application</code>, <code>oauthApplications</code>, <code>emojiMetadata</code>, <code>stickerMetadata</code>, <code>resolveEmoji</code>, <code>emojiSource</code>, <code>stickerSource</code>, <code>discoveryCategories</code>, <code>searchDiscoveryGuilds</code>, <code>experiments</code>, <code>refreshAttachmentUrls</code>, <code>badges</code>, <code>channelPostData</code></td></tr><tr><td><code>self</code></td><td><code>fetch</code>, <code>guilds</code>, <code>leaveGuild</code> e <code>deleteMyMessages</code> com verificação sudo</td></tr><tr><td><code>cache</code></td><td><code>stats</code>, <code>sweepMessages</code>, <code>sweepMembers</code>, <code>sweepUsers</code>, <code>sweepChannels</code>, <code>sweepGuilds</code>, <code>cascadeChannel</code>, <code>cascadeGuild</code></td></tr><tr><td><code>webhooks</code></td><td><code>fetch</code>, <code>list</code>, <code>create</code>, <code>send</code>, <code>edit</code>, <code>delete</code>, <code>fetchMessage</code>, <code>editMessage</code>, <code>deleteMessage</code></td></tr><tr><td><code>expressions</code></td><td>CRUD de emojis/stickers, <code>createEmojisBulk</code>, <code>createStickersBulk</code>, <code>cloneEmoji</code>, <code>cloneSticker</code></td></tr><tr><td><code>threads</code></td><td><code>create</code>, <code>archive</code>, <code>unarchive</code>, <code>forumPost</code>, <code>addMember</code>, <code>removeMember</code>, <code>members</code>, <code>member</code>, <code>edit</code>, <code>join</code>, <code>leave</code>, <code>setLocked</code>, <code>editSelf</code>, <code>editDefaults</code>, <code>search</code></td></tr><tr><td><code>invites</code></td><td><code>get</code>, <code>create</code>, <code>delete</code>, <code>list</code>, <code>vanity</code>, <code>setVanity</code></td></tr></tbody>
+</table></div>
+<p>Também há <code>ctx.deleteCommandMessage()</code> (degrada <code>reply</code> para <code>send</code>) e <code>send</code>/<code>reply</code> aceitam <code>{ ttlMs }</code> para mensagens temporárias excluídas pelo timer do bot. <code>ctx.expire(messageID, ttlMs, channelID?)</code> agenda a exclusão de uma mensagem já existente — par agendado de <code>ctx.delete</code>, com a mesma validação de <code>ttlMs</code> (1s–24h, <code>INVALID_ARGUMENT</code> síncrono) e o mesmo <code>deleteLater</code> injetável do bot.</p>
+<p><code>ctx.purge(count, { of? })</code> apaga as últimas <code>count</code> mensagens do canal (1 a 1000; com <code>of</code>, só as desse autor) e inclui a mensagem do comando no lote, fora da contagem. Devolve <code>{ deleted, via }</code> — <code>deleted</code> exclui os ids de <code>include</code>, portanto a mensagem do comando apagada não conta; <code>via</code> é <code>&#39;bulk&#39;</code> ou <code>&#39;each&#39;</code> quando a rota em lote falha e a exclusão recai mensagem a mensagem. O caminho de recursos é <code>messages.purge(channelID, { limit, authorID?, include? })</code> — lista as últimas <code>limit</code> mensagens, filtra por autor, prefixa os <code>include</code> deduplicados ao lote e devolve <code>{ deleted, deletedIDs, via }</code>: <code>deletedIDs</code> traz tudo que foi removido (inclusive os <code>include</code> apagados) e <code>deleted</code> conta só o que veio da listagem. <code>messages.bulkDelete(channelID, ids, { fallback: &#39;each&#39; })</code> aceita um terceiro parâmetro opcional: com <code>each</code>, uma falha da própria rota em lote (ex.: 404/405) repete a exclusão por mensagem — falhas por ID propagam como antes e a fase por mensagem não é retentada. Em <code>ctx.resources</code>, <code>purge</code> e <code>bulkDelete</code> exigem <code>ManageMessages</code> de autor e bot em canais de servidor. <code>purge</code> é opcional em adaptadores <code>Resources</code> próprios; sem ele, <code>ctx.purge</code> lança <code>NATIVE_UNAVAILABLE</code>.</p>
+<p><code>ctx.mod.canBan</code>/<code>canKick</code>/<code>canModerate</code> devolvem <code>false</code> para falhas de guarda — permissão, hierarquia, alvo inválido e membro ausente (<code>MEMBER_NOT_FOUND</code>); erros reais continuam sendo lançados.</p>
+<p><code>purgeDM</code> em canais de anotações pessoais (tipo 999) só pode ser chamado por <code>bot.resources</code>, sem wrapper de autorização.</p>
+<p>Os retornos são objetos normalizados e serializáveis (<code>UserInfo</code>, <code>MemberInfo</code>, <code>MessageInfo</code> etc.), não instâncias do SDK. Isso mantém os mesmos dados nos scripts, nos testes e no contexto nativo. Para métodos não cobertos, use <code>ctx.client</code>; a lista de lacunas está em <a href="functions/function-gaps.html">FUNCTION-GAPS.md</a>.</p>
+<p><code>messages.pinnedPage(canal, { limit, before })</code> mantém a ordem de fixação e retorna <code>messages</code>, <code>pinnedAt</code>, <code>hasMore</code> e <code>nextBefore</code>. <code>messages.reactionUsersPage</code> recebe os mesmos argumentos de <code>reactionUsers</code> e retorna <code>users</code> como IDs, <code>hasMore</code> e <code>nextAfter</code>. Os métodos anteriores continuam retornando arrays. <code>users.auditLogs(guildID, input?)</code> continua aceitando <code>limit</code> numérico (1 a 100, padrão 50) e também recebe <code>{ limit?, userID?, actionType?, before?, after? }</code> (cursores <code>before</code> e <code>after</code> mutuamente exclusivos), retornando entradas com <code>changes</code> (<code>key</code>, <code>oldValue?</code>, <code>newValue?</code>) e <code>options</code> normalizado em camelCase (<code>channelID</code>, <code>messageID</code>, <code>deleteMemberDays</code>, <code>membersRemoved</code>, <code>roleName</code>, <code>applicationID</code> etc.) ou <code>null</code>; no contexto, exige <code>ViewAuditLog</code> de autor e bot. <code>threads.member(threadID, userID)</code> retorna um membro individual com flags e metadados de mute. Adaptadores próprios que implementam os contratos completos devem fornecer esses métodos; <code>mockResources</code> continua aceitando substituições parciais.</p>
+<p>Todas as mutações de <code>ctx.resources.expressions</code> exigem <code>ManageExpressions</code> do autor e do bot no servidor do contexto. <code>webhooks.send</code> e <code>webhooks.editMessage</code> aceitam <code>embeds</code> (até 10), <code>files</code> (<code>AttachmentSpec | BinaryAttachmentSpec</code>, até 10 arquivos e 10 MB), <code>allowedMentions</code> (padrão seguro sem menções) e <code>threadID</code>, permitindo enviar apenas embeds ou anexos sem <code>content</code>. <code>webhooks.edit(id, token, input, reason?)</code> continua aceitando <code>string</code> para renomear e também recebe <code>{ name?, avatar?, channelID? }</code> (<code>Uint8Array</code>, data URI de imagem, base64 ou <code>null</code>); quando <code>channelID</code> muda no contexto, <code>ManageWebhooks</code> é verificado também no canal de destino. <code>webhooks.fetchMessage(id, token, messageID, { threadID? })</code> devolve <code>MessageInfo</code> normalizado com a mesma guarda. O acesso direto por <code>bot.resources</code> ou <code>ctx.client</code> mantém a autoridade do código nativo confiável.</p>
+<p>Um bot real cria <code>FluxerResources</code> automaticamente. A opção <code>resources</code> permite substituir a implementação; sem ela, <code>ctx.resources</code> lança <code>NATIVE_UNAVAILABLE</code>. Os contratos completos são exportados pela raiz do pacote.</p>
+<pre><code class="language-ts">const usuarios = await ctx.resources.messages.reactionUsers(ctx.message.channelID, mensagemID, &#39;👍&#39;, 100);
+const membros = await ctx.resources.threads.members(threadID, 100, ultimoUsuarioID);
+await ctx.resources.channels.move(canalID, 0);
+await ctx.resources.channels.setCategory(canalID, null);</code></pre>
+<p><code>reactionUsers</code> retorna IDs na ordem da API; use o último como cursor <code>after</code>. <code>threads.members</code> retorna <code>ThreadMemberInfo[]</code>, com <code>threadID</code>, <code>userID</code>, <code>joinedTimestamp</code> e <code>flags</code>; seu cursor também é um ID de usuário. Os dois métodos aceitam de 1 a 100 itens por chamada. Posições começam em 0. Categorias precisam pertencer ao mesmo servidor do canal.</p>
+<p><code>expressions.createEmoji</code> e <code>createSticker</code> recebem imagem <strong>base64</strong>, conforme o SDK. <code>$createEmoji[nome;url]</code> faz o download e a conversão com <code>ctx.http</code>; <code>$createSticker</code> recebe base64 diretamente. Edição de sticker suporta nome, descrição e motivo; tags são aceitas na criação.</p>
+<p><code>collectors.collectMessages</code> e <code>collectors.collectReactions</code> retornam um <code>AsyncIterable</code> que emite cada item coletado até o limite (<code>timeMs</code>, <code>max</code> ou <code>signal</code>) ou o cancelamento do comando. <code>CollectedMessageInfo</code> inclui todos os campos de <code>IncomingMessage</code> (<code>id</code>, <code>channelID</code>, <code>guildID</code>, <code>authorID</code>, <code>authorName</code>, <code>authorBot</code>, <code>content</code>, <code>mentions</code> e <code>raw</code>). <code>awaitMessage</code>, <code>collectMessages</code>, <code>collectReactions</code> e <code>awaitReaction</code> (na assinatura posicional, com <code>AwaitReactionOptions</code> ou com <code>AwaitReactionInput</code>) aceitam um predicado síncrono <code>filter</code>, validado com <code>COLLECTOR_BOUNDS</code> e avaliado após os filtros embutidos (<code>userID</code>, <code>contains</code>, <code>emojis</code>); se <code>filter</code> lançar exceção ou retornar valor não booleano, o coletor rejeita imediatamente e remove listeners e timers sem vazamentos. Reações exigem <code>messageID</code>: o coletor do SDK é por mensagem. Iteradores são de uso único; cada chamada cria um novo stream.</p>
+<p><code>messages.bulkFetch</code> agrupa pedidos de janela por canal e hidrata as mensagens por padrão; <code>hydrate: false</code> devolve os payloads brutos da API. <code>searchAll</code> é a busca global do client com os mesmos filtros e paginação de <code>search</code>.</p>
+<p><code>gateway.fetchMembers({ guildID, query?, limit?, userIDs?, presences?, nonce?, timeoutMs?, signal? })</code> envia o pedido opcode 8 com <code>nonce</code> único por chamada e aguarda todos os chunks <code>guildMembersChunk</code> daquele <code>(guildID, nonce)</code>, devolvendo <code>{ guildID, members, notFound, chunkCount, nonce }</code> com timeout padrão de <code>15_000</code> ms (<code>GATEWAY_TIMEOUT</code>) e suporte a <code>AbortSignal</code> (<code>ABORTED</code>; <code>ctx.resources.gateway</code> combina <code>ctx.signal</code> automaticamente). Os demais métodos de <code>gateway</code> enviam pedidos brutos sem aguardar resposta — os resultados chegam pelos eventos do client — e <code>users.guildCounts</code> / <code>users.channelCounts</code> aguardam contagens ao vivo.</p>
+<p>Implementações próprias dos contratos <code>Resources</code> devem fornecer as áreas <code>gateway</code>, <code>instance</code>, <code>self</code> e <code>cache</code> além das anteriores; <code>CollectorsResources</code> ganhou <code>collectMessages</code>/<code>collectReactions</code> e <code>MessagesResources</code> ganhou <code>searchAll</code>/<code>bulkFetch</code>. Para testes que exercitam apenas parte dos recursos, use <code>mockResources</code>, que aceita implementações parciais por método.</p>
+<h2 id="consulta-e-gestao-de-membros-e-mensagens">Consulta e gestão de membros e mensagens</h2>
+<p><code>arg.user().anywhere()</code> marca um argumento <code>user</code> que pode vir em qualquer posição: a menção (<code>&lt;@id&gt;</code>/<code>&lt;@!id&gt;</code>) ou ID de 17–20 dígitos é removida dos tokens antes do parse posicional (<code>purge 2 @user</code> e <code>purge @user 2</code> ligam <code>count=2</code>/<code>target=id</code>), e o resto (<code>arg.string().rest()</code>) recebe os tokens restantes. Apenas um <code>anywhere()</code> por comando e só em <code>arg.user()</code>.</p>
+<p><code>ctx.members.search(nome, limite?, offset?)</code> retorna <code>members</code>, <code>total</code>, <code>hasMore</code> e <code>indexing</code>. <code>ctx.members.setNickname(usuarioOuObjeto, apelidoOuNull, motivo)</code> compartilha as verificações de <code>$nickname</code>: autor e bot precisam de permissão, o bot precisa superar o alvo na hierarquia e o dono é protegido. Para alterar o próprio apelido, o autor pode usar <code>ChangeNickname</code>; <code>ManageNicknames</code> também serve. O motivo deve ter de 1 a 512 caracteres; apelido vazio ou null remove.</p>
+<p><code>ctx.members.resolve(query)</code> resolve um membro a partir de texto livre: menção (<code>&lt;@id&gt;</code>), ID de snowflake, nome exato ou prefixo, insensível a acentuação e caixa (normalização NFD). O resultado é <code>{ status }</code> com <code>found</code> (<code>id</code>, <code>label</code> apelido &gt; nome de exibição &gt; nome de usuário, <code>mention</code>, <code>via</code>), <code>ambiguous</code> (<code>candidates</code> com até 5 itens em ordem determinística) ou <code>missing</code> (<code>query</code>). <code>ctx.members.resolveUser(query, { default? })</code> resolve por menção/ID para usuários que talvez não sejam membros (só <code>found</code>/<code>missing</code>); com consulta vazia ou ausente, <code>default: &#39;author&#39;</code> resolve o autor do contexto — inclusive em DMs, sem exigir servidor — e um ID ou menção em <code>default</code> serve de substituto. <code>ctx.members.resolveBan(query)</code> faz o mesmo sobre a lista de banidos (o encontrado traz <code>reason</code>); <code>users.resolveBan(guildID, query)</code> é a forma em recursos.</p>
+<p><code>cleanReason(texto, { maxLength? })</code> remove menções de usuário, cargo e canal, colapsa espaços e trunca em 512 caracteres (o limite de motivos) — use para compor o motivo a partir do resto do texto do comando.</p>
+<p><code>channels.overwrite(canal, alvo, input, { merge: true })</code> aplica os bits de <code>input.allow</code>/<code>input.deny</code> como PATCH sobre o overwrite existente: bits de allow são removidos de deny (e vice-versa), <code>input.neutral</code> devolve bits ao estado herdado e qualquer outro bit é preservado. Sem <code>merge</code> o comportamento é o PUT integral de sempre (<code>neutral</code> vira erro). <code>channels.lock(canal, { permission?, targetID?, reason? })</code> nega a permissão (padrão <code>SendMessages</code> em texto, <code>Connect</code> em voz; alvo padrão <code>@everyone</code>); <code>channels.unlock</code> devolve o bit ao herdado — sem conceder allow. Ambos retornam <code>{ channelID, targetID, permission, locked }</code> e são idempotentes, com a mesma autorização de <code>overwrite</code> (<code>ManageChannels</code>).</p>
+<p><code>users.bannerURL(userID, guildID?, { size? })</code> lê o banner pelo endpoint de perfil (banner de servidor primeiro quando <code>guildID</code> é dado, depois o global) — hashes animados (<code>a_*</code>) viram <code>.gif</code>. <code>UserProfileInfo</code> (global e de servidor) traz <code>bannerURL</code> pronto. Objetos de info (usuário, membro, servidor, emoji) já saem com a extensão correta para assets animados.</p>
+<p><code>cdn</code> (raiz e <code>ctx.cdn</code>, sem depender do cliente) monta URLs do CDN: <code>avatar</code>, <code>banner</code>, <code>guildIcon</code>, <code>guildBanner</code>, <code>guildSplash</code>, <code>memberAvatar</code>, <code>memberBanner</code>, <code>emoji</code>, <code>sticker</code> e <code>asset(url, { size?, format? })</code> (tamanhos de 16 a 4096 em potências de dois). A base de mídia é configurável por <code>YuzuhaOptions.cdn.mediaBase</code> (URL https).</p>
+<p><code>YuzuhaOptions.emoji</code> registra um mapa nome → emoji exposto como <code>bot.emoji</code> e <code>ctx.emoji</code> em comandos e eventos com contexto (<code>ctx.emoji[&#39;check&#39;]</code>). As entradas são copiadas na construção para um registro sem protótipo (<code>ctx.emoji[&#39;constructor&#39;]</code> não resolve membros herdados). O registro é vivo: mutações por <code>bot.emoji</code> aparecem nos próximos contextos sem recriar o bot; um conjunto novo exige novas opções na construção, pois o reload de comandos não reconstrói o bot.</p>
+<p><code>resources.users.setNickname</code> é o port de baixo nível, como acesso direto ao SDK; use <code>ctx.members</code> para autorização do autor. Os demais ports mantêm a autoridade remota do bot e não substituem guards declarativos do comando.</p>
+<pre><code class="language-ts">const page = await ctx.resources.messages.search({
+  content: &#39;reunião&#39;, guildID: ctx.guildID, limit: 25,
+});
+const history = await ctx.resources.messages.list(ctx.message.channelID, 20, { before: mensagemID });
+await ctx.resources.messages.dm(usuarioID, &#39;Olá!&#39;);
+await ctx.resources.messages.forward(destinoID, origemID, mensagemID);
+await ctx.resources.messages.sendAttachments(ctx.message.channelID, [
+  { name: &#39;a.txt&#39;, data: new TextEncoder().encode(&#39;conteúdo&#39;), description: &#39;Texto&#39; },
+  { name: &#39;b.png&#39;, url: &#39;https://example.com/b.png&#39; },
+]);</code></pre>
+<p>Busca de mensagens retorna <code>{ indexing, messages, total, cursor }</code>; encaminhe <code>cursor</code> para a próxima busca. Apenas um de <code>before</code>/<code>after</code>/<code>around</code> é permitido no histórico. <code>threads.search</code> retorna indexação e <code>retryAfter</code> quando o índice não está pronto. Anexos nativos aceitam até 10 arquivos e 10 MB de bytes no total; as URLs são transferidas pelo SDK, sujeitas à sua política e aos limites remotos.</p>
+<h3 id="transacoes-entre-chaves">Transações entre chaves</h3>
+<pre><code class="language-ts">const contagem = await ctx.data.transaction(tx =&gt; {
+  const guild = tx.guild.update(&#39;usos&#39;, value =&gt; Number(value) + 1, 0);
+  tx.user.update(&#39;usos&#39;, value =&gt; Number(value) + 1, 0);
+  tx.global.set(&#39;ultimoServidor&#39;, ctx.guildID);
+  return guild;
+});</code></pre>
+<p><code>tx.guild</code>, <code>tx.user</code> e <code>tx.global</code> oferecem <code>get</code>, <code>set</code>, <code>delete</code> e <code>update</code> síncronos. Uma exceção, resultado não clonável, callback assíncrono ou estado inválido aborta tudo. Entradas, leituras e retorno são isolados por cópia; guardar a referência <code>tx</code> não permite usá-la depois. Em DM, global/user funcionam; acessar guild aborta a transação. Não aguarde I/O dentro do callback.</p>
+<h2 id="perfis-voz-e-execucao">Perfis, voz e execução</h2>
+<pre><code class="language-ts">await ctx.mod.move(&#39;123&#39;, { channelID: &#39;456&#39;, reason: &#39;organizar a sala&#39; });
+await ctx.mod.mute(&#39;123&#39;, { enabled: true, reason: &#39;ruído&#39; });
+await ctx.mod.deafen(&#39;123&#39;, { enabled: false, reason: &#39;restaurar áudio&#39; });
+const perfil = await ctx.resources.users.profile(&#39;123&#39;, ctx.guildID);
+const contagens = await ctx.resources.users.guildCounts(ctx.guildID, { signal: ctx.signal });
+const ativas = await ctx.resources.threads.active(ctx.requireGuild());
+const arquivadas = await ctx.resources.threads.archived(&#39;456&#39;, { type: &#39;public&#39;, limit: 50 });</code></pre>
+<p>As três ações de voz exigem motivo, permissões do autor e do bot e hierarquia. <code>move</code> aceita <code>channelID: null</code> para desconectar e verifica permissões efetivas no destino; o adaptador recusa destino fora do servidor ou sem tipo de voz. As regras de permissão gerais são conservadoras e também exigem o grant no servidor. Use <code>record: false</code> para omitir caso, mantendo os guards e o registro de efeito. Uma falha ao salvar o caso após a ação gera <code>PartialModerationError</code>.</p>
+<p>Threads arquivadas aceitam <code>public</code>, <code>private</code> ou <code>joined</code>. Limite é 2–100; <code>before</code> é um timestamp nos dois primeiros tipos e ID no tipo <code>joined</code>. O retorno inclui <code>threads</code>, <code>members</code>, <code>hasMore</code> e <code>nextBefore</code>; contagens ao vivo aguardam eventos do gateway com timeout de 5s (configurável de 1 a 60000 ms).</p>
+<p><code>channels.create</code> aceita tipo <code>GuildLink</code> com <code>url</code> HTTP(S), e <code>channels.edit</code> aceita <code>url</code>, <code>contentWarningLevel</code> (0, 1 ou null) e <code>contentWarningText</code>. Os helpers de script verificam autor/bot e o servidor; ports nativos seguem a autoridade do client. <code>bot.voiceStates</code> e <code>ctx.voiceStates</code> (<code>VoiceStateTracker</code>) rastreiam em memória os estados de voz dos servidores (<code>get(guildID, userID)</code>, <code>guild(guildID)</code>, <code>channel(guildID, channelID)</code>, <code>userChannel(guildID, userID)</code>, <code>size</code>, <code>clear(guildID?)</code>), sincronizados automaticamente por <code>voiceStateUpdate</code>, <code>voiceStatesSync</code>, <code>channelDelete</code>, <code>guildDelete</code> e encerrados em <code>destroy()</code>. <code>ctx.voice</code> delega áudio ao pacote oficial opcional; <code>ctx.music</code> oferece filas e controles Lavalink; <code>FluxerLavalinkBridge</code> publica o áudio no Fluxer usando o plugin <code>yuzuha-audio</code> no servidor Lavalink. Veja instalação, métodos e limites em <a href="music.html">MUSIC.md</a>.</p>
+<p>TTL, <code>userFor</code> e transações declarativas estão descritos em <a href="storage.html">STORAGE.md</a>. Logs opcionais e correlação ficam em <a href="observability.html">OBSERVABILITY.md</a>.</p>
+<h2 id="agendamentos">Agendamentos</h2>
+<pre><code class="language-ts">const id = await ctx.scheduler.add({
+  guildID: ctx.requireGuild(),
+  channelID: ctx.message.channelID,
+  authorID: ctx.authorID,
+  command: &#39;status&#39;,
+  input: &#39;&#39;,
+  due: Date.now() + 60_000,
+  interval: 24 * 3_600_000, // opcional
+});
+
+await ctx.scheduler.cancel(id);
+const tarefas = await ctx.scheduler.list();</code></pre>
+<p>O scheduler é persistente no store, inicia junto com <code>login</code> e para em <code>destroy</code>. Cada tarefa é reivindicada atomicamente antes da execução; o padrão de retry é 30 segundos e até cinco tentativas. Tarefas repetíveis avançam o vencimento sem acumular execuções atrasadas. Use <code>scheduler: false</code> para desligar ou injete uma instância própria em <code>scheduler</code>.</p>
+<pre><code class="language-ts">const id = await ctx.scheduler.add({
+  guildID: ctx.guildID, channelID: ctx.message.channelID, authorID: ctx.authorID,
+  command: &#39;lembrete&#39;, input: &#39;reunião&#39;, due: Date.now() + 60_000,
+  maxAttempts: 3, retryDelayMs: 10_000, retryBackoff: 2,
+});
+await ctx.scheduler.pause(id);
+await ctx.scheduler.edit(id, { input: &#39;reunião da equipe&#39;, interval: null });
+await ctx.scheduler.resume(id, Date.now() + 120_000);</code></pre>
+<p><code>interval: null</code> remove repetição. Pausar mantém o vencimento; retomar pode definir outro e reinicia o contador de tentativas. Alterações em tarefas já reivindicadas falham com <code>SCHEDULE_RUNNING</code>. <code>maxAttempts</code> aceita 1–100, <code>retryDelayMs</code> aceita 1–604800000 ms e <code>retryBackoff</code> aceita 1–10. O atraso exponencial é limitado a sete dias. Campos são opcionais e compatíveis com schema 2.</p>
+<p>Guards e falhas após moderação aplicada, mesmo com <code>record: false</code>, são terminais. Falhas operacionais anteriores recebem retry. <code>ScheduleExecutionError(false)</code> permite sinalizar falhas terminais em callbacks próprios. Tarefas interrompidas por queda do processo podem ser recuperadas: use comandos idempotentes; a API remota e o store não formam uma transação distribuída.</p>
+<pre><code class="language-ts">const falhas = await ctx.scheduler.failed();
+const historico = await ctx.scheduler.history();
+if (falhas[0]?.retryable) await ctx.scheduler.retry(falhas[0].id, Date.now() + 60_000);</code></pre>
+<p>O ID de reexecução é o da entrada do histórico. O padrão retém 1000 execuções, com snapshot, resultado, instantes e código de erro. Guards e efeitos de moderação recusam reexecução manual. Heartbeat mantém a reserva de tarefas longas e falhas de manutenção chegam aos hooks; veja os limites em <a href="storage.html">STORAGE.md</a>.</p>
+<h2 id="http">HTTP</h2>
+<pre><code class="language-ts">const resposta = await ctx.http.request({
+  method: &#39;GET&#39;,
+  url: &#39;https://api.exemplo.com/itens&#39;,
+  headers: { Accept: &#39;application/json&#39; },
+});
+const dados = JSON.parse(resposta.body) as unknown;</code></pre>
+<p><code>ctx.http</code> é um <code>HttpService</code> com timeout de 5s, limite de 1 MB e bloqueio de hosts privados/loopback/metadados por padrão. A allowlist, o tempo, o limite e a implementação de <code>fetch</code> são configuráveis:</p>
+<pre><code class="language-ts">import { HttpService, Yuzuha } from &#39;yuzuha&#39;;
+
+const http = new HttpService({
+  timeoutMs: 10_000,
+  maxBytes: 2_000_000,
+  allowedHosts: [&#39;api.exemplo.com&#39;],
+});
+
+const bot = new Yuzuha({ prefix: &#39;!&#39;, http });</code></pre>
+<p>Redirecionamentos são seguidos manualmente e revalidados contra a mesma política. Credenciais <code>Authorization</code>, <code>Proxy-Authorization</code> e <code>Cookie</code> são removidas quando o destino muda de origem. Para imagens e outros binários, use <code>ctx.http.requestBytes({ method: &#39;GET&#39;, url })</code>: o retorno é <code>HttpResponse&lt;Uint8Array&gt;</code>, com os mesmos controles de rede, tamanho e tempo. <code>http: false</code> remove o serviço e faz <code>ctx.http</code> lançar <code>NATIVE_UNAVAILABLE</code>.</p>
+<h2 id="testes-offline-com-recursos-simulados">Testes offline com recursos simulados</h2>
+<pre><code class="language-ts">import { mockResources } from &#39;yuzuha/testing&#39;;
+
+const users = {
+  async user(id: string) {
+    return { id, username: &#39;ana&#39;, displayName: &#39;Ana&#39;, bot: false,
+      avatarURL: null, bannerURL: null, createdTimestamp: 0 };
+  },
+};
+
+const resources = mockResources({ users });</code></pre>
+<p><code>mockResources</code> preenche áreas e métodos não informados com uma implementação que lança <code>NATIVE_UNAVAILABLE</code> ao ser chamada. Sobrescreva só os métodos exercitados; campos privados e o <code>this</code> da implementação são preservados. O helper não substitui o SDK real: testes de integração ainda precisam de fixtures próprios.</p>
+<h2 id="checks-e-middleware-por-comando">Checks e middleware por comando</h2>
+<pre><code class="language-ts">import { defineCommand } from &#39;yuzuha&#39;;
+
+export default defineCommand({
+  name: &#39;status&#39;,
+  checks: [ctx =&gt; ctx.guildID !== &#39;&#39; || &#39;Use em um servidor.&#39;],
+  middleware: [async (ctx, next) =&gt; {
+    const inicio = performance.now();
+    await next();
+    console.log(ctx.command.name, performance.now() - inicio);
+  }],
+  async run(ctx) {
+    await ctx.reply(&#39;Operando.&#39;);
+  },
+});</code></pre>
+<p>Um check pode ser assíncrono. <code>false</code> recusa a execução; uma string recusa com aquela mensagem — ambos geram <code>GuardError</code> com motivo <code>CHECK_FAILED</code>. <code>true</code> ou <code>undefined</code> continuam. Os checks rodam após a preparação (permissões, argumentos e cooldown) e antes dos middlewares globais e locais. Cooldowns declarativos e <code>ctx.cooldown(...)</code> preenchem <code>GuardError.remainingMs</code> em milissegundos, permitindo tratamento específico em <code>hooks.onCooldown</code> e <code>hooks.onDenied</code>.</p>
+<h3 id="cooldown-com-escopos-multiplos-usos-e-bypass-cooldownoptions">Cooldown com escopos, múltiplos usos e bypass (<code>CooldownOptions</code>)</h3>
+<p>Além de <code>string | number</code> (que preserva a chave padrão por servidor, canal, autor e comando), <code>Command.cooldown</code> e <code>ctx.cooldown(opções, mensagem?)</code> aceitam <code>CooldownOptions</code>:</p>
+<pre><code class="language-ts">import { defineCommand } from &#39;yuzuha&#39;;
+
+export default defineCommand({
+  name: &#39;relatorio&#39;,
+  cooldown: {
+    duration: &#39;30s&#39;,
+    scope: &#39;guild&#39;,
+    uses: 3,
+    bypass: ctx =&gt; ctx.authorID === &#39;1&#39;,
+  },
+  async run(ctx) {
+    await ctx.reply(&#39;Relatório gerado.&#39;);
+  },
+});</code></pre>
+<ul>
+<p><code>ctx.assert(condição, mensagem)</code> lança <code>GuardError</code> para recusar dentro de um handler. Para estreitar tipos no TypeScript, importe <code>assert</code> de <code>yuzuha</code>, como no exemplo de dados acima; <code>ctx.assert</code> oferece a mesma recusa em runtime sem estreitamento estático.</p>
+<li><code>scope</code> (<code>CooldownScope</code>): omitido usa <code>[guildID, channelID, authorID, commandName]</code>; <code>&#39;user&#39;</code> isola por autor em todos os canais/servidores; <code>&#39;channel&#39;</code> compartilha a janela no canal; <code>&#39;guild&#39;</code> compartilha no servidor (com fallback para <code>channelID</code> em DM); <code>&#39;global&#39;</code> aplica uma única janela global ao comando.</li><li><code>uses</code>: inteiro positivo (padrão <code>1</code>) com o número de execuções permitidas na janela fixa <code>[start, start + durationMs)</code>.</li><li><code>bypass(ctx)</code>: função síncrona ou assíncrona; quando retorna <code>true</code>, ignora o cooldown sem consumir uso da janela. Em subcomandos, cada nível da <code>lineage</code> avalia seu próprio <code>scope</code>, <code>uses</code> e <code>bypass</code>. Opções inválidas lançam <code>YuzuhaError</code> com código <code>COMMAND_METADATA</code>.</li>
+</ul>
+<p>Middleware usa <code>await next()</code> para continuar e pode omiti-lo para interromper. É executado na ordem de registro, com o retorno passando pela ordem inversa. Chamadas repetidas de <code>next()</code> são erros. O middleware global de <code>bot.use</code> e de plugins continua disponível.</p>
+<h2 id="cancelamento-e-encerramento">Cancelamento e encerramento</h2>
+<p><code>ctx.signal</code> recebe o sinal de encerramento do bot. HTTP e collectors acessados pelo contexto combinam esse sinal com um sinal adicional da chamada, encerrando esperas e removendo listeners. HTTP retorna <code>EXECUTION_ABORTED</code>; timeout continua como <code>HTTP_TIMEOUT</code>. O runtime verifica cancelamento entre avaliações e <code>$try</code> não o captura. Use-o também em operações próprias que aceitem <code>AbortSignal</code> ou verifique-o em trabalho prolongado. O cancelamento é cooperativo: não desfaz uma ação de moderação já confirmada nem interrompe toda Promise automaticamente. O bot aguarda trabalho rastreado antes de encerrar.</p>
+<h2 id="eventos-tipados-e-erros-assincronos">Eventos tipados e erros assíncronos</h2>
+<p>Para handlers que precisam de serviços do contexto — estado, moderação, recursos autorizados, HTTP ou Canvas — sobre qualquer <code>ClientEventName</code> do SDK, use <code>bot.contextEvent</code> (ou <code>defineContextEvent</code> em plugins com <code>contextEvents</code>):</p>
+<pre><code class="language-ts">bot.contextEvent({
+  event: &#39;guildMemberAdd&#39;,
+  channelID: &#39;1234567890&#39;,
+  async run(ctx, membro) {
+    const card = ctx.canvas.create(900, 260, { background: &#39;#101722&#39; })
+      .text(`Bem-vindo, ${membro.displayName}!`, {
+        x: 36, y: 40, maxWidth: 820, fontSize: 38, minFontSize: 24, weight: 700,
+      });
+    await ctx.canvas.send(card, { name: &#39;boas-vindas.png&#39; });
+  },
+});</code></pre>
+<p><code>adaptClientEvent</code> normaliza defensivamente <code>guildID</code>, <code>channelID</code>, <code>userID</code>, <code>userName</code>, <code>userBot</code>, <code>messageID</code>, <code>content</code>, <code>oldContent</code>, <code>emoji</code> e <code>message</code> (quando aplicável) em <code>ctx.event</code>, além de expor a tupla original congelada em <code>ctx.eventArgs</code> e os parâmetros tipados <code>...args</code> de <code>ClientEvents[K]</code>. <code>ignoreBots</code> (<code>true</code> por padrão) ignora eventos cujo ator foi identificado como bot; <code>channelID</code> e <code>actorID</code> substituem o canal de saída padrão e o principal usado em <code>ctx.data.user</code> e na autorização de <code>ctx.resources</code>. O canal padrão de <code>ctx.send</code> e <code>ctx.canvas</code> vem de <code>channelID</code> ou do canal normalizado do evento; eventos sem canal exigem passá-lo explicitamente. Consulte <a href="canvas.html">CANVAS.md</a> para instalação, formatos e exemplos.</p>
+<p>Com o <code>bot</code> criado, registre listeners usando os nomes do SDK:</p>
+<pre><code class="language-ts">import { defineEvent } from &#39;yuzuha&#39;;
+import { Events } from &#39;yuzuha/sdk&#39;;
+
+bot.once(Events.Ready, () =&gt; {
+  console.log(&#39;Conectado.&#39;);
+});
+
+bot.event(defineEvent({
+  event: Events.GuildMemberAdd,
+  async run(membro) {
+    console.log(`${membro.displayName} entrou em ${membro.guild.name}.`);
+  },
+}));</code></pre>
+<p>Os parâmetros de cada evento são inferidos do SDK. <code>Events.Ready</code>, por exemplo, não recebe argumentos. Os handlers recebem os objetos nativos, não um <code>CommandContext</code>. Para enviar mensagens, use o client ou um serviço seu.</p>
+<p><code>bot.on(evento, handler)</code> e <code>bot.once(evento, handler)</code> aceitam funções síncronas ou assíncronas. <code>bot.off(evento, handler)</code> remove as inscrições daquele callback; preserve sua referência para removê-lo depois. Uma definição <code>defineEvent</code> pode usar <code>once: true</code> e ser passada a <code>bot.event</code> ou a um plugin.</p>
+<p>O framework encaminha exceções e rejeições para <code>onError</code>, rastreia handlers em execução e remove seus listeners no encerramento. Eventos não têm contexto de comando nesse callback de erro. Os handlers podem executar concorrentemente; <code>emit</code> do client não aguarda suas Promises. Use <code>bot.signal</code> em operações de listener que aceitem cancelamento.</p>
+<p>Erros do gateway emitidos em <code>Events.Error</code> e <code>Events.ShardError</code> também chegam a <code>onError(error)</code> sem contexto de comando, mesmo sem um listener do consumidor. Quando o SDK emite os dois eventos para a mesma falha de shard, o framework a reporta uma vez. Sem <code>onError</code>, o tratamento padrão escreve o erro em <code>console.error</code>; <code>destroy()</code> aguarda os relatórios pendentes antes de terminar.</p>
+<p>Listeners registrados diretamente em <code>bot.client.on</code> continuam sob o ciclo de vida e tratamento de erros do consumidor. Prefira <code>bot.on</code> quando quiser o tratamento oferecido pelo Yuzuha.</p>
+<h2 id="plugins-que-agrupam-capacidades">Plugins que agrupam capacidades</h2>
+<pre><code class="language-ts">import { defineCommand, defineEvent } from &#39;yuzuha&#39;;
+import { Events } from &#39;yuzuha/sdk&#39;;
+
+bot.plugin({
+  name: &#39;utilidades&#39;,
+  commands: [defineCommand({
+    name: &#39;ping&#39;,
+    async run(ctx) {
+      await ctx.reply(&#39;Pong!&#39;);
+    },
+  })],
+  events: [defineEvent({
+    event: Events.Ready,
+    once: true,
+    run() {
+      console.log(&#39;Utilidades carregadas.&#39;);
+    },
+  })],
+});</code></pre>
+<p>O mesmo plugin pode incluir <code>functions</code> e <code>middleware</code>. As funções ficam disponíveis para validar scripts de seus comandos. Nome duplicado de plugin, conflitos de comandos/funções e eventos inválidos são rejeitados antes de registrar as capacidades do plugin.</p>
+<p>O comando nativo e o comando com <code>code</code> usam a mesma registry: nomes e aliases não podem disputar o mesmo espaço. Comandos com <code>code</code> e eventos de script exigem um engine instalado: <code>engine: functions()</code> nas opções ou <code>bot.useEngine(...)</code>. Plugins não constituem um sandbox de JS/TS; seu código tem as permissões normais do processo Node.</p>
+<p>A <a href="framework.html">referência do framework</a> detalha carregamento de diretórios, recarga, middleware global e composição com funções de script.</p>
+<h2 id="subcomandos-flags-e-ajuda">Subcomandos, flags e ajuda</h2>
+<p>Uma árvore em <code>subcommands</code> organiza comandos sem exigir roteamento no handler. O grupo abaixo aceita <code>!config prefixo ?</code> e o alias <code>!cfg prefixo ?</code>:</p>
+<pre><code class="language-ts">import { arg, defineCommand } from &#39;yuzuha&#39;;
+
+export const config = defineCommand({
+  name: &#39;config&#39;,
+  aliases: [&#39;cfg&#39;],
+  guildOnly: true,
+  permissions: [&#39;ManageGuild&#39;],
+  subcommands: [defineCommand({
+    name: &#39;prefixo&#39;,
+    description: &#39;Salva o prefixo deste servidor.&#39;,
+    args: { valor: arg.text().min(1).max(10).required() },
+    flags: { confirmar: arg.boolean().alias(&#39;c&#39;).default(false) },
+    examples: [&#39;!config prefixo ? --confirmar&#39;],
+    async run(ctx) {
+      if (!ctx.flags.get(&#39;confirmar&#39;)) {
+        await ctx.reply(`Prefixo proposto: ${ctx.args.get(&#39;valor&#39;)}. Use --confirmar para salvar.`);
+        return;
+      }
+      await ctx.data.guild.set(&#39;prefix&#39;, ctx.args.get(&#39;valor&#39;));
+      await ctx.reply(&#39;Prefixo salvo.&#39;);
+    },
+  })],
+});</code></pre>
+<p>Salvar o prefixo não altera uma configuração estática. Para usar esse dado no roteamento, configure a função <code>prefix</code> do bot para ler o store.</p>
+<p>Grupos não declaram <code>args</code> ou <code>flags</code>; cada folha define a entrada que recebe. Aliases são únicos entre irmãos, sem distinguir maiúsculas de minúsculas. Restrições de servidor (<code>guildOnly</code>), dono (<code>ownerOnly</code>), servidores de desenvolvimento (<code>devOnly</code>), permissões de autor/bot, checks, middleware e cooldown dos grupos continuam valendo nos filhos. Políticas HTTP só podem restringir as políticas ancestrais. O registro e a recarga validam a árvore inteira antes de substituir comandos.</p>
+<p>Flags usam os mesmos tipos, escolhas, valores padrão e validadores de <code>args</code>:</p>
+<pre><code class="language-ts">export const aviso = defineCommand({
+  name: &#39;aviso&#39;,
+  args: { membro: arg.user().required() },
+  flags: {
+    motivo: arg.text().alias(&#39;m&#39;).required(),
+    prioridade: arg.string().choices([&#39;normal&#39;, &#39;alta&#39;]).default(&#39;normal&#39;),
+    silencioso: arg.boolean().default(false),
+  },
+  examples: [&#39;!aviso @membro --motivo &quot;spam no chat&quot; --silencioso&#39;],
+  async run(ctx) {
+    const motivo: string = ctx.flags.get(&#39;motivo&#39;);
+    const prioridade: &#39;normal&#39; | &#39;alta&#39; = ctx.flags.get(&#39;prioridade&#39;);
+    const silencioso: boolean = ctx.flags.get(&#39;silencioso&#39;);
+    await ctx.reply(`${ctx.args.get(&#39;membro&#39;)}: ${motivo} (${prioridade}, ${silencioso})`);
+  },
+});</code></pre>
+<ul>
+<li>Valores aceitam <code>--motivo texto</code>, <code>--motivo=texto</code> ou <code>-m texto</code>.</li><li>Aspas agrupam valores com espaços, inclusive <code>--motivo=&quot;spam no chat&quot;</code>.</li><li>Uma flag booleana sem valor significa <code>true</code>; use <code>--silencioso=false</code> para <code>false</code>.</li><li><code>--</code> encerra a leitura de flags; o restante vira entrada posicional.</li><li>Números negativos continuam válidos como valores numéricos.</li><li>Flags desconhecidas, repetidas ou sem valor exigido são recusadas antes do handler.</li><li>Comandos sem declaração de flags preservam sua entrada posicional.</li>
+</ul>
+<p><code>bot.help()</code> mantém o catálogo de comandos visíveis. <code>bot.help(&#39;aviso&#39;, &#39;!&#39;)</code> e <code>bot.help(&#39;config prefixo&#39;, &#39;!&#39;)</code> mostram uso, argumentos, flags, escolhas, padrões, exemplos e subcomandos disponíveis; <code>helpRenderer</code> em <code>YuzuhaOptions</code> permite personalizar essa formatação preservando a filtragem de itens <code>hidden</code>. Erros de entrada acrescentam o uso esperado. <code>hidden</code> omite comandos da ajuda; isso não substitui autorização. Os metadados também estão no JSON de <code>yuzuha check</code>; veja <a href="cli.html">CLI.md</a>.</p>
+<h2 id="autorizacao-lotes-e-streaming">Autorização, lotes e streaming</h2>
+<p><code>ctx.resources.roles</code>, <code>channels</code> e <code>webhooks</code> compartilham as verificações de permissão do autor e do bot com scripts. O acesso direto por <code>bot.resources</code> ou <code>bot.client</code> continua usando a autoridade do bot. Veja as regras e limitações em <a href="parity.html">PARITY.md</a> e as mudanças de ports em <a href="versioning.html">VERSIONING.md</a>.</p>
+<p><code>bot.scriptEvent</code> e <code>plugin.scriptEvents</code> adicionam eventos de script com contexto próprio; eventos nativos continuam recebendo os objetos originais do SDK. Cron com fusos e retry/concorrência, HTTP em streaming/multipart e manutenção de estado têm guias específicos:</p>
+<ul>
+<li><a href="events.html">Eventos</a>: payloads parciais, principal de autorização e encerramento.</li><li><a href="scheduler.html">Scheduler</a>: expressão, timezone, atrasos e claims.</li><li><a href="http.html">HTTP</a>: limites, sinais e políticas por comando.</li><li><a href="storage.html">Estado</a>: limpeza com cursor, estatísticas e backup/restauração.</li><li><a href="cli.html">CLI</a>: lint, catálogos e cenários JSON sem conexão.</li>
+</ul>
+      </article>
+      <aside class="docs-toc" aria-label="Nesta página"><h2>Nesta página</h2><nav><a class="toc-level-2" href="#um-comando-com-argumentos-inferidos">Um comando com argumentos inferidos</a><a class="toc-level-2" href="#argumentos-e-validacao">Argumentos e validação</a><a class="toc-level-3" href="#tipos-de-argumento-customizados">Tipos de argumento customizados</a><a class="toc-level-2" href="#moderacao-com-um-servico-compartilhado">Moderação com um serviço compartilhado</a><a class="toc-level-2" href="#dados-por-escopo-e-atualizacoes-atomicas">Dados por escopo e atualizações atômicas</a><a class="toc-level-2" href="#mensagens-no-transporte-do-yuzuha">Mensagens no transporte do Yuzuha</a><a class="toc-level-2" href="#usar-o-sdk-diretamente">Usar o SDK diretamente</a><a class="toc-level-2" href="#recursos-nativos">Recursos nativos</a><a class="toc-level-2" href="#consulta-e-gestao-de-membros-e-mensagens">Consulta e gestão de membros e mensagens</a><a class="toc-level-3" href="#transacoes-entre-chaves">Transações entre chaves</a><a class="toc-level-2" href="#perfis-voz-e-execucao">Perfis, voz e execução</a><a class="toc-level-2" href="#agendamentos">Agendamentos</a><a class="toc-level-2" href="#http">HTTP</a><a class="toc-level-2" href="#testes-offline-com-recursos-simulados">Testes offline com recursos simulados</a><a class="toc-level-2" href="#checks-e-middleware-por-comando">Checks e middleware por comando</a><a class="toc-level-3" href="#cooldown-com-escopos-multiplos-usos-e-bypass-cooldownoptions">Cooldown com escopos, múltiplos usos e bypass (CooldownOptions)</a><a class="toc-level-2" href="#cancelamento-e-encerramento">Cancelamento e encerramento</a><a class="toc-level-2" href="#eventos-tipados-e-erros-assincronos">Eventos tipados e erros assíncronos</a><a class="toc-level-2" href="#plugins-que-agrupam-capacidades">Plugins que agrupam capacidades</a><a class="toc-level-2" href="#subcomandos-flags-e-ajuda">Subcomandos, flags e ajuda</a><a class="toc-level-2" href="#autorizacao-lotes-e-streaming">Autorização, lotes e streaming</a></nav></aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 horyworks — v0.9.0 (<a href="https://github.com/horizzon3507/yuzuha/commit/e1b39c880ffd70dde9f247cbd4ea4a21dde34e58">e1b39c8</a>)</p>
+      <div class="footer-controls">
+        <a class="language-switch" href="en/native.html" hreflang="en" data-language-choice="en" aria-label="Read this page in English">EN</a>
+        <details class="theme-menu" data-theme-menu>
+  <summary aria-label="Selecionar tema" title="Selecionar tema">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </summary>
+  <div class="theme-options" role="menu" aria-label="Selecionar tema">
+    <button type="button" role="menuitemradio" data-theme-choice="system">Sistema</button>
+    <button type="button" role="menuitemradio" data-theme-choice="dark">Escuro</button>
+    <button type="button" role="menuitemradio" data-theme-choice="light">Claro</button>
+  </div>
+</details>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/horizzon3507/yuzuha">GitHub</a>
+        <a href="https://www.npmjs.com/package/yuzuha">npm</a>
+        <a href="https://github.com/horizzon3507/yuzuha/blob/main/LICENSE">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

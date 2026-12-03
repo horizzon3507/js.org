@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR" data-page-lang="pt" data-language-counterpart="../en/functions/function-gaps.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobertura segura e exclusões — Documentação Yuzuha</title>
+  <meta name="description" content="Documentação estática do Yuzuha 0.9.0.">
+  <meta name="theme-color" content="#14120b">
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('yuzuha-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+      else root.removeAttribute('data-theme');
+      const storedLanguage = localStorage.getItem('yuzuha-language');
+      const systemLanguage = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const wantedLanguage = storedLanguage === 'pt' || storedLanguage === 'en' ? storedLanguage : systemLanguage;
+      if (wantedLanguage !== root.dataset.pageLang && root.dataset.languageCounterpart) {
+        location.replace(new URL(root.dataset.languageCounterpart, location.href).href);
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../index.html" aria-label="Yuzuha, início">
+        <img class="brand-mark" src="../../assets/logo.svg" alt="" width="28" height="28">
+        <span>yuzuha</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../../docs/quickstart.html">Começar</a>
+        <a href="../../docs/functions/functions.html">Funções</a>
+        <a href="../../docs/integrations.html">Recursos</a>
+        <a href="../../docs/changelog.html">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action" type="button" data-copy="npm install yuzuha@0.9.0" data-copied-label="Copiado" data-adopt>Adotar</button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" class="docs-main shell">
+    <div class="docs-layout has-toc">
+      <aside class="docs-sidebar" aria-label="Navegação da documentação">
+        <details open>
+          <summary>Documentação</summary>
+          <nav><section><h2>Começar</h2><div><a href="../index.html">Visão geral</a><a href="../quickstart.html">Guia inicial: primeiro bot em JavaScript ou TypeScript</a><a href="../cookbook.html">Receitas</a><a href="../tutorials/first-command.html">Primeiro comando: crie e teste `!hello`</a><a href="../tutorials/function-mode.html">Function mode: crie seu primeiro script</a><a href="../tutorials/data.html">Dados por servidor: contador com incrementos atômicos</a><a href="../tutorials/testing.html">Teste um comando sem token</a></div></section><section><h2>API nativa</h2><div><a href="../native.html">Guia principal: bots em JavaScript e TypeScript</a><a href="../framework.html">Framework JS/TS</a><a href="../api.html">API pública</a><a href="../events.html">Eventos no function mode</a><a href="../storage.html">Estado, falhas e execução</a><a href="../scheduler.html">Agendamentos</a><a href="../http.html">HTTP</a><a href="../embeds.html">Embeds e mensagens</a><a href="../bot-bases.html">Bases de bots</a></div></section><section><h2>Function mode</h2><div><a href="index.html">Function mode (opcional)</a><a href="language.html">Function mode: linguagem de scripts</a><a href="functions.html">Referência das funções</a><a href="language-extensions.html">Loops e operações de dados</a><a href="function-gaps.html" aria-current="page">Cobertura segura e exclusões</a><a href="sdk-values.html">Valores do SDK no function mode</a></div></section><section><h2>Funções</h2><div class="sidebar-function-groups"><details class="sidebar-function-category">
+  <summary>Contexto</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/context/index.html">Visão geral</a>
+    <a href="reference/context/arg.html">$arg</a><a href="reference/context/authorID.html">$authorID</a><a href="reference/context/authorName.html">$authorName</a><a href="reference/context/botID.html">$botID</a><a href="reference/context/caseID.html">$caseID</a><a href="reference/context/channelID.html">$channelID</a><a href="reference/context/guildID.html">$guildID</a><a href="reference/context/help.html">$help</a><a href="reference/context/mentioned.html">$mentioned</a><a href="reference/context/message.html">$message</a><a href="reference/context/messageID.html">$messageID</a><a href="reference/context/messageSlice.html">$messageSlice</a><a href="reference/context/ping.html">$ping</a><a href="reference/context/username.html">$username</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Fluxo</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/flow/index.html">Visão geral</a>
+    <a href="reference/flow/get.html">$get</a><a href="reference/flow/if.html">$if</a><a href="reference/flow/let.html">$let</a><a href="reference/flow/stop.html">$stop</a><a href="reference/flow/throw.html">$throw</a><a href="reference/flow/try.html">$try</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Guardas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/guards/index.html">Visão geral</a>
+    <a href="reference/guards/cooldown.html">$cooldown</a><a href="reference/guards/onlyBotPerms.html">$onlyBotPerms</a><a href="reference/guards/onlyIf.html">$onlyIf</a><a href="reference/guards/onlyPerms.html">$onlyPerms</a><a href="reference/guards/requireBotReady.html">$requireBotReady</a><a href="reference/guards/requireGuild.html">$requireGuild</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Valores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/values/index.html">Visão geral</a>
+    <a href="reference/values/and.html">$and</a><a href="reference/values/eq.html">$eq</a><a href="reference/values/join.html">$join</a><a href="reference/values/length.html">$length</a><a href="reference/values/lowercase.html">$lowercase</a><a href="reference/values/math.html">$math</a><a href="reference/values/ne.html">$ne</a><a href="reference/values/not.html">$not</a><a href="reference/values/or.html">$or</a><a href="reference/values/prop.html">$prop</a><a href="reference/values/random.html">$random</a><a href="reference/values/replace.html">$replace</a><a href="reference/values/timestamp.html">$timestamp</a><a href="reference/values/trim.html">$trim</a><a href="reference/values/uppercase.html">$uppercase</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Mensagens</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/messages/index.html">Visão geral</a>
+    <a href="reference/messages/acknowledgePins.html">$acknowledgePins</a><a href="reference/messages/attachment.html">$attachment</a><a href="reference/messages/bulkDelete.html">$bulkDelete</a><a href="reference/messages/bulkDeleteMyMessages.html">$bulkDeleteMyMessages</a><a href="reference/messages/bulkFetchMessages.html">$bulkFetchMessages</a><a href="reference/messages/cachedMessage.html">$cachedMessage</a><a href="reference/messages/clearReactions.html">$clearReactions</a><a href="reference/messages/clearReadState.html">$clearReadState</a><a href="reference/messages/createDM.html">$createDM</a><a href="reference/messages/crosspost.html">$crosspost</a><a href="reference/messages/crosspostSource.html">$crosspostSource</a><a href="reference/messages/deleteAttachment.html">$deleteAttachment</a><a href="reference/messages/deleteMessage.html">$deleteMessage</a><a href="reference/messages/dm.html">$dm</a><a href="reference/messages/editMessage.html">$editMessage</a><a href="reference/messages/fetchMessage.html">$fetchMessage</a><a href="reference/messages/fileBase64.html">$fileBase64</a><a href="reference/messages/forward.html">$forward</a><a href="reference/messages/messageOptions.html">$messageOptions</a><a href="reference/messages/messages.html">$messages</a><a href="reference/messages/pin.html">$pin</a><a href="reference/messages/pinnedMessages.html">$pinnedMessages</a><a href="reference/messages/pinnedMessagesPage.html">$pinnedMessagesPage</a><a href="reference/messages/preloadMessages.html">$preloadMessages</a><a href="reference/messages/purgeMessages.html">$purgeMessages</a><a href="reference/messages/react.html">$react</a><a href="reference/messages/reactionInfo.html">$reactionInfo</a><a href="reference/messages/reactionUsers.html">$reactionUsers</a><a href="reference/messages/reactionUsersPage.html">$reactionUsersPage</a><a href="reference/messages/refreshAttachmentUrls.html">$refreshAttachmentUrls</a><a href="reference/messages/removeReaction.html">$removeReaction</a><a href="reference/messages/reply.html">$reply</a><a href="reference/messages/searchMessages.html">$searchMessages</a><a href="reference/messages/searchMessagesAdvanced.html">$searchMessagesAdvanced</a><a href="reference/messages/sendAttachments.html">$sendAttachments</a><a href="reference/messages/sendFileBase64.html">$sendFileBase64</a><a href="reference/messages/sendFiles.html">$sendFiles</a><a href="reference/messages/sendMessage.html">$sendMessage</a><a href="reference/messages/unpin.html">$unpin</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Embeds</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/embeds/index.html">Visão geral</a>
+    <a href="reference/embeds/addEmbed.html">$addEmbed</a><a href="reference/embeds/addField.html">$addField</a><a href="reference/embeds/author.html">$author</a><a href="reference/embeds/color.html">$color</a><a href="reference/embeds/description.html">$description</a><a href="reference/embeds/editField.html">$editField</a><a href="reference/embeds/embed.html">$embed</a><a href="reference/embeds/embedFromObject.html">$embedFromObject</a><a href="reference/embeds/embeds.html">$embeds</a><a href="reference/embeds/embedTimestamp.html">$embedTimestamp</a><a href="reference/embeds/field.html">$field</a><a href="reference/embeds/fields.html">$fields</a><a href="reference/embeds/footer.html">$footer</a><a href="reference/embeds/footerIcon.html">$footerIcon</a><a href="reference/embeds/image.html">$image</a><a href="reference/embeds/imageAlt.html">$imageAlt</a><a href="reference/embeds/removeField.html">$removeField</a><a href="reference/embeds/thumbnail.html">$thumbnail</a><a href="reference/embeds/thumbnailAlt.html">$thumbnailAlt</a><a href="reference/embeds/title.html">$title</a><a href="reference/embeds/url.html">$url</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Moderação</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/moderation/index.html">Visão geral</a>
+    <a href="reference/moderation/ban.html">$ban</a><a href="reference/moderation/deafenMember.html">$deafenMember</a><a href="reference/moderation/kick.html">$kick</a><a href="reference/moderation/modBan.html">$modBan</a><a href="reference/moderation/modDeafenMember.html">$modDeafenMember</a><a href="reference/moderation/modKick.html">$modKick</a><a href="reference/moderation/modMoveMember.html">$modMoveMember</a><a href="reference/moderation/modMuteMember.html">$modMuteMember</a><a href="reference/moderation/modTimeout.html">$modTimeout</a><a href="reference/moderation/modUnban.html">$modUnban</a><a href="reference/moderation/moveMember.html">$moveMember</a><a href="reference/moderation/muteMember.html">$muteMember</a><a href="reference/moderation/timeout.html">$timeout</a><a href="reference/moderation/unban.html">$unban</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Armazenamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/storage/index.html">Visão geral</a>
+    <a href="reference/storage/case.html">$case</a><a href="reference/storage/dataTransaction.html">$dataTransaction</a><a href="reference/storage/deleteGuildVar.html">$deleteGuildVar</a><a href="reference/storage/deleteUserVar.html">$deleteUserVar</a><a href="reference/storage/deleteVar.html">$deleteVar</a><a href="reference/storage/expireGuildVar.html">$expireGuildVar</a><a href="reference/storage/expireUserVar.html">$expireUserVar</a><a href="reference/storage/expireVar.html">$expireVar</a><a href="reference/storage/getGuildVar.html">$getGuildVar</a><a href="reference/storage/getUserVar.html">$getUserVar</a><a href="reference/storage/getVar.html">$getVar</a><a href="reference/storage/queryVars.html">$queryVars</a><a href="reference/storage/setGuildVar.html">$setGuildVar</a><a href="reference/storage/setUserVar.html">$setUserVar</a><a href="reference/storage/setVar.html">$setVar</a><a href="reference/storage/ttlGuildVar.html">$ttlGuildVar</a><a href="reference/storage/ttlUserVar.html">$ttlUserVar</a><a href="reference/storage/ttlVar.html">$ttlVar</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Usuários</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/users/index.html">Visão geral</a>
+    <a href="reference/users/applyForDiscovery.html">$applyForDiscovery</a><a href="reference/users/auditLogs.html">$auditLogs</a><a href="reference/users/avatar.html">$avatar</a><a href="reference/users/banInfo.html">$banInfo</a><a href="reference/users/bans.html">$bans</a><a href="reference/users/channelCounts.html">$channelCounts</a><a href="reference/users/deleteMyMessages.html">$deleteMyMessages</a><a href="reference/users/discoveryStatus.html">$discoveryStatus</a><a href="reference/users/displayName.html">$displayName</a><a href="reference/users/editDiscoveryApplication.html">$editDiscoveryApplication</a><a href="reference/users/editGuild.html">$editGuild</a><a href="reference/users/editMember.html">$editMember</a><a href="reference/users/guild.html">$guild</a><a href="reference/users/guildBanner.html">$guildBanner</a><a href="reference/users/guildCounts.html">$guildCounts</a><a href="reference/users/guildFeatures.html">$guildFeatures</a><a href="reference/users/guildIcon.html">$guildIcon</a><a href="reference/users/guildMe.html">$guildMe</a><a href="reference/users/leaveGuild.html">$leaveGuild</a><a href="reference/users/member.html">$member</a><a href="reference/users/memberCount.html">$memberCount</a><a href="reference/users/members.html">$members</a><a href="reference/users/nickname.html">$nickname</a><a href="reference/users/searchMembers.html">$searchMembers</a><a href="reference/users/selfGuilds.html">$selfGuilds</a><a href="reference/users/selfLeaveGuild.html">$selfLeaveGuild</a><a href="reference/users/selfUser.html">$selfUser</a><a href="reference/users/setActivity.html">$setActivity</a><a href="reference/users/setPresence.html">$setPresence</a><a href="reference/users/setStatus.html">$setStatus</a><a href="reference/users/transferOwnership.html">$transferOwnership</a><a href="reference/users/user.html">$user</a><a href="reference/users/userBanner.html">$userBanner</a><a href="reference/users/userCreated.html">$userCreated</a><a href="reference/users/userProfile.html">$userProfile</a><a href="reference/users/withdrawDiscoveryApplication.html">$withdrawDiscoveryApplication</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cargos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/roles/index.html">Visão geral</a>
+    <a href="reference/roles/addRole.html">$addRole</a><a href="reference/roles/createRole.html">$createRole</a><a href="reference/roles/deleteRole.html">$deleteRole</a><a href="reference/roles/editRole.html">$editRole</a><a href="reference/roles/hasRole.html">$hasRole</a><a href="reference/roles/moveRole.html">$moveRole</a><a href="reference/roles/removeRole.html">$removeRole</a><a href="reference/roles/resetRoleHoistPositions.html">$resetRoleHoistPositions</a><a href="reference/roles/role.html">$role</a><a href="reference/roles/roleHasPermission.html">$roleHasPermission</a><a href="reference/roles/roles.html">$roles</a><a href="reference/roles/setMemberRoles.html">$setMemberRoles</a><a href="reference/roles/setRoleHoistPositions.html">$setRoleHoistPositions</a><a href="reference/roles/setRolePositions.html">$setRolePositions</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canais</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/channels/index.html">Visão geral</a>
+    <a href="reference/channels/addRecipient.html">$addRecipient</a><a href="reference/channels/announcementFollowerStats.html">$announcementFollowerStats</a><a href="reference/channels/canSend.html">$canSend</a><a href="reference/channels/channel.html">$channel</a><a href="reference/channels/channelPerms.html">$channelPerms</a><a href="reference/channels/channelPermsOf.html">$channelPermsOf</a><a href="reference/channels/channelPostData.html">$channelPostData</a><a href="reference/channels/channelRtcRegions.html">$channelRtcRegions</a><a href="reference/channels/channels.html">$channels</a><a href="reference/channels/channelSlowmode.html">$channelSlowmode</a><a href="reference/channels/createChannel.html">$createChannel</a><a href="reference/channels/createLinkChannel.html">$createLinkChannel</a><a href="reference/channels/deleteChannel.html">$deleteChannel</a><a href="reference/channels/deleteChannelOverwrite.html">$deleteChannelOverwrite</a><a href="reference/channels/editChannel.html">$editChannel</a><a href="reference/channels/editLinkChannel.html">$editLinkChannel</a><a href="reference/channels/fetchSlowmode.html">$fetchSlowmode</a><a href="reference/channels/followAnnouncement.html">$followAnnouncement</a><a href="reference/channels/moveChannel.html">$moveChannel</a><a href="reference/channels/removeRecipient.html">$removeRecipient</a><a href="reference/channels/rtcRegions.html">$rtcRegions</a><a href="reference/channels/sendTyping.html">$sendTyping</a><a href="reference/channels/setCategory.html">$setCategory</a><a href="reference/channels/setChannelPositions.html">$setChannelPositions</a><a href="reference/channels/setContentWarning.html">$setContentWarning</a><a href="reference/channels/setDefaultForumLayout.html">$setDefaultForumLayout</a><a href="reference/channels/slowmode.html">$slowmode</a><a href="reference/channels/typing.html">$typing</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Coletores</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/collectors/index.html">Visão geral</a>
+    <a href="reference/collectors/awaitMessage.html">$awaitMessage</a><a href="reference/collectors/awaitReaction.html">$awaitReaction</a><a href="reference/collectors/collectMessages.html">$collectMessages</a><a href="reference/collectors/collectReactions.html">$collectReactions</a><a href="reference/collectors/confirm.html">$confirm</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Webhooks</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/webhooks/index.html">Visão geral</a>
+    <a href="reference/webhooks/createWebhook.html">$createWebhook</a><a href="reference/webhooks/deleteWebhook.html">$deleteWebhook</a><a href="reference/webhooks/deleteWebhookMessage.html">$deleteWebhookMessage</a><a href="reference/webhooks/editWebhook.html">$editWebhook</a><a href="reference/webhooks/editWebhookMessage.html">$editWebhookMessage</a><a href="reference/webhooks/fetchWebhookMessage.html">$fetchWebhookMessage</a><a href="reference/webhooks/sendWebhook.html">$sendWebhook</a><a href="reference/webhooks/webhookInfo.html">$webhookInfo</a><a href="reference/webhooks/webhooks.html">$webhooks</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Expressões</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/expressions/index.html">Visão geral</a>
+    <a href="reference/expressions/cloneEmoji.html">$cloneEmoji</a><a href="reference/expressions/cloneSticker.html">$cloneSticker</a><a href="reference/expressions/createEmoji.html">$createEmoji</a><a href="reference/expressions/createEmojisBulk.html">$createEmojisBulk</a><a href="reference/expressions/createSticker.html">$createSticker</a><a href="reference/expressions/createStickersBulk.html">$createStickersBulk</a><a href="reference/expressions/deleteEmoji.html">$deleteEmoji</a><a href="reference/expressions/deleteSticker.html">$deleteSticker</a><a href="reference/expressions/editEmoji.html">$editEmoji</a><a href="reference/expressions/editSticker.html">$editSticker</a><a href="reference/expressions/emoji.html">$emoji</a><a href="reference/expressions/emojis.html">$emojis</a><a href="reference/expressions/sticker.html">$sticker</a><a href="reference/expressions/stickers.html">$stickers</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Threads</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/threads/index.html">Visão geral</a>
+    <a href="reference/threads/activeThreads.html">$activeThreads</a><a href="reference/threads/addThreadMember.html">$addThreadMember</a><a href="reference/threads/archivedThreads.html">$archivedThreads</a><a href="reference/threads/archiveThread.html">$archiveThread</a><a href="reference/threads/createThread.html">$createThread</a><a href="reference/threads/editThread.html">$editThread</a><a href="reference/threads/editThreadDefaults.html">$editThreadDefaults</a><a href="reference/threads/editThreadSelf.html">$editThreadSelf</a><a href="reference/threads/forumPost.html">$forumPost</a><a href="reference/threads/joinThread.html">$joinThread</a><a href="reference/threads/leaveThread.html">$leaveThread</a><a href="reference/threads/lockThread.html">$lockThread</a><a href="reference/threads/removeThreadMember.html">$removeThreadMember</a><a href="reference/threads/searchThreads.html">$searchThreads</a><a href="reference/threads/threadInfo.html">$threadInfo</a><a href="reference/threads/threadMember.html">$threadMember</a><a href="reference/threads/threadMembers.html">$threadMembers</a><a href="reference/threads/unarchiveThread.html">$unarchiveThread</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Convites</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/invites/index.html">Visão geral</a>
+    <a href="reference/invites/createInvite.html">$createInvite</a><a href="reference/invites/deleteInvite.html">$deleteInvite</a><a href="reference/invites/invite.html">$invite</a><a href="reference/invites/inviteInfo.html">$inviteInfo</a><a href="reference/invites/invites.html">$invites</a><a href="reference/invites/setVanity.html">$setVanity</a><a href="reference/invites/vanity.html">$vanity</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Linguagem</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/language/index.html">Visão geral</a>
+    <a href="reference/language/abs.html">$abs</a><a href="reference/language/array.html">$array</a><a href="reference/language/arrayChunk.html">$arrayChunk</a><a href="reference/language/arrayConcat.html">$arrayConcat</a><a href="reference/language/arrayDifference.html">$arrayDifference</a><a href="reference/language/arrayEvery.html">$arrayEvery</a><a href="reference/language/arrayFilter.html">$arrayFilter</a><a href="reference/language/arrayFind.html">$arrayFind</a><a href="reference/language/arrayFlat.html">$arrayFlat</a><a href="reference/language/arrayGet.html">$arrayGet</a><a href="reference/language/arrayIncludes.html">$arrayIncludes</a><a href="reference/language/arrayIndexOf.html">$arrayIndexOf</a><a href="reference/language/arrayIntersection.html">$arrayIntersection</a><a href="reference/language/arrayJoin.html">$arrayJoin</a><a href="reference/language/arrayLength.html">$arrayLength</a><a href="reference/language/arrayMap.html">$arrayMap</a><a href="reference/language/arrayPush.html">$arrayPush</a><a href="reference/language/arrayReduce.html">$arrayReduce</a><a href="reference/language/arrayReverse.html">$arrayReverse</a><a href="reference/language/arraySlice.html">$arraySlice</a><a href="reference/language/arraySome.html">$arraySome</a><a href="reference/language/arraySort.html">$arraySort</a><a href="reference/language/arraySortBy.html">$arraySortBy</a><a href="reference/language/arraySortWith.html">$arraySortWith</a><a href="reference/language/arrayUnion.html">$arrayUnion</a><a href="reference/language/arrayUnique.html">$arrayUnique</a><a href="reference/language/break.html">$break</a><a href="reference/language/caseCount.html">$caseCount</a><a href="reference/language/caseList.html">$caseList</a><a href="reference/language/ceil.html">$ceil</a><a href="reference/language/clamp.html">$clamp</a><a href="reference/language/continue.html">$continue</a><a href="reference/language/date.html">$date</a><a href="reference/language/decimal.html">$decimal</a><a href="reference/language/decimalCompare.html">$decimalCompare</a><a href="reference/language/decimalRound.html">$decimalRound</a><a href="reference/language/endsWith.html">$endsWith</a><a href="reference/language/escapeMarkdown.html">$escapeMarkdown</a><a href="reference/language/fixed.html">$fixed</a><a href="reference/language/floor.html">$floor</a><a href="reference/language/forEach.html">$forEach</a><a href="reference/language/formatBytes.html">$formatBytes</a><a href="reference/language/formatNumber.html">$formatNumber</a><a href="reference/language/fromBase.html">$fromBase</a><a href="reference/language/hasProp.html">$hasProp</a><a href="reference/language/includes.html">$includes</a><a href="reference/language/incrementGuildVar.html">$incrementGuildVar</a><a href="reference/language/incrementUserVar.html">$incrementUserVar</a><a href="reference/language/incrementVar.html">$incrementVar</a><a href="reference/language/jsonDecode.html">$jsonDecode</a><a href="reference/language/jsonDelete.html">$jsonDelete</a><a href="reference/language/jsonEncode.html">$jsonEncode</a><a href="reference/language/jsonEntries.html">$jsonEntries</a><a href="reference/language/jsonGet.html">$jsonGet</a><a href="reference/language/jsonKeys.html">$jsonKeys</a><a href="reference/language/jsonMerge.html">$jsonMerge</a><a href="reference/language/jsonSet.html">$jsonSet</a><a href="reference/language/jsonValues.html">$jsonValues</a><a href="reference/language/loopAccumulator.html">$loopAccumulator</a><a href="reference/language/loopIndex.html">$loopIndex</a><a href="reference/language/loopValue.html">$loopValue</a><a href="reference/language/mention.html">$mention</a><a href="reference/language/object.html">$object</a><a href="reference/language/padEnd.html">$padEnd</a><a href="reference/language/padStart.html">$padStart</a><a href="reference/language/paginate.html">$paginate</a><a href="reference/language/parseDate.html">$parseDate</a><a href="reference/language/percent.html">$percent</a><a href="reference/language/pullGuildVar.html">$pullGuildVar</a><a href="reference/language/pullUserVar.html">$pullUserVar</a><a href="reference/language/pullVar.html">$pullVar</a><a href="reference/language/pushGuildVar.html">$pushGuildVar</a><a href="reference/language/pushUserVar.html">$pushUserVar</a><a href="reference/language/pushVar.html">$pushVar</a><a href="reference/language/range.html">$range</a><a href="reference/language/regexMatch.html">$regexMatch</a><a href="reference/language/regexReplace.html">$regexReplace</a><a href="reference/language/regexTest.html">$regexTest</a><a href="reference/language/relativeTime.html">$relativeTime</a><a href="reference/language/repeat.html">$repeat</a><a href="reference/language/repeatText.html">$repeatText</a><a href="reference/language/round.html">$round</a><a href="reference/language/setGuildVarPath.html">$setGuildVarPath</a><a href="reference/language/setUserVarPath.html">$setUserVarPath</a><a href="reference/language/setVarPath.html">$setVarPath</a><a href="reference/language/sliceText.html">$sliceText</a><a href="reference/language/sortLeft.html">$sortLeft</a><a href="reference/language/sortRight.html">$sortRight</a><a href="reference/language/split.html">$split</a><a href="reference/language/startsWith.html">$startsWith</a><a href="reference/language/toBase.html">$toBase</a><a href="reference/language/truncate.html">$truncate</a><a href="reference/language/while.html">$while</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Agendamento</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/schedule/index.html">Visão geral</a>
+    <a href="reference/schedule/editSchedule.html">$editSchedule</a><a href="reference/schedule/failedSchedules.html">$failedSchedules</a><a href="reference/schedule/pauseSchedule.html">$pauseSchedule</a><a href="reference/schedule/resumeSchedule.html">$resumeSchedule</a><a href="reference/schedule/retrySchedule.html">$retrySchedule</a><a href="reference/schedule/schedule.html">$schedule</a><a href="reference/schedule/scheduleCron.html">$scheduleCron</a><a href="reference/schedule/scheduleEvery.html">$scheduleEvery</a><a href="reference/schedule/scheduleHistory.html">$scheduleHistory</a><a href="reference/schedule/schedules.html">$schedules</a><a href="reference/schedule/unschedule.html">$unschedule</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Rede</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/network/index.html">Visão geral</a>
+    <a href="reference/network/http.html">$http</a><a href="reference/network/httpChunk.html">$httpChunk</a><a href="reference/network/httpChunkIndex.html">$httpChunkIndex</a><a href="reference/network/httpJson.html">$httpJson</a><a href="reference/network/httpMultipart.html">$httpMultipart</a><a href="reference/network/httpStream.html">$httpStream</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Canvas</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/canvas/index.html">Visão geral</a>
+    <a href="reference/canvas/canvasAvatar.html">$canvasAvatar</a><a href="reference/canvas/canvasBadges.html">$canvasBadges</a><a href="reference/canvas/canvasCircle.html">$canvasCircle</a><a href="reference/canvas/canvasCreate.html">$canvasCreate</a><a href="reference/canvas/canvasDispose.html">$canvasDispose</a><a href="reference/canvas/canvasFont.html">$canvasFont</a><a href="reference/canvas/canvasImage.html">$canvasImage</a><a href="reference/canvas/canvasLine.html">$canvasLine</a><a href="reference/canvas/canvasProgress.html">$canvasProgress</a><a href="reference/canvas/canvasRect.html">$canvasRect</a><a href="reference/canvas/canvasSend.html">$canvasSend</a><a href="reference/canvas/canvasText.html">$canvasText</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Eventos</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/events/index.html">Visão geral</a>
+    <a href="reference/events/eventChannelID.html">$eventChannelID</a><a href="reference/events/eventContent.html">$eventContent</a><a href="reference/events/eventData.html">$eventData</a><a href="reference/events/eventEmoji.html">$eventEmoji</a><a href="reference/events/eventErrorCode.html">$eventErrorCode</a><a href="reference/events/eventErrorMessage.html">$eventErrorMessage</a><a href="reference/events/eventGuildID.html">$eventGuildID</a><a href="reference/events/eventMessageID.html">$eventMessageID</a><a href="reference/events/eventName.html">$eventName</a><a href="reference/events/eventOldContent.html">$eventOldContent</a><a href="reference/events/eventUserID.html">$eventUserID</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>SDK</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/sdk/index.html">Visão geral</a>
+    <a href="reference/sdk/cdnURL.html">$cdnURL</a><a href="reference/sdk/flags.html">$flags</a><a href="reference/sdk/instanceValue.html">$instanceValue</a><a href="reference/sdk/inviteURL.html">$inviteURL</a><a href="reference/sdk/sdkCacheLimit.html">$sdkCacheLimit</a><a href="reference/sdk/sdkCollection.html">$sdkCollection</a><a href="reference/sdk/sdkConstant.html">$sdkConstant</a><a href="reference/sdk/sdkError.html">$sdkError</a><a href="reference/sdk/sdkFormat.html">$sdkFormat</a><a href="reference/sdk/sdkParse.html">$sdkParse</a><a href="reference/sdk/snowflake.html">$snowflake</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Instância</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/instance/index.html">Visão geral</a>
+    <a href="reference/instance/applicationInfo.html">$applicationInfo</a><a href="reference/instance/botReadiness.html">$botReadiness</a><a href="reference/instance/discoveryCategories.html">$discoveryCategories</a><a href="reference/instance/emojiMetadata.html">$emojiMetadata</a><a href="reference/instance/emojiSource.html">$emojiSource</a><a href="reference/instance/experiments.html">$experiments</a><a href="reference/instance/gatewayInfo.html">$gatewayInfo</a><a href="reference/instance/instanceBadges.html">$instanceBadges</a><a href="reference/instance/instanceInfo.html">$instanceInfo</a><a href="reference/instance/oauthApplications.html">$oauthApplications</a><a href="reference/instance/resolveEmoji.html">$resolveEmoji</a><a href="reference/instance/searchDiscoveryGuilds.html">$searchDiscoveryGuilds</a><a href="reference/instance/stickerMetadata.html">$stickerMetadata</a><a href="reference/instance/stickerSource.html">$stickerSource</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Cache</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/cache/index.html">Visão geral</a>
+    <a href="reference/cache/cacheStats.html">$cacheStats</a><a href="reference/cache/cascadeCache.html">$cascadeCache</a><a href="reference/cache/evictCachedChannel.html">$evictCachedChannel</a><a href="reference/cache/sweepCache.html">$sweepCache</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Gateway</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/gateway/index.html">Visão geral</a>
+    <a href="reference/gateway/clusterInfo.html">$clusterInfo</a><a href="reference/gateway/fetchGatewayMembers.html">$fetchGatewayMembers</a><a href="reference/gateway/gatewayConstants.html">$gatewayConstants</a><a href="reference/gateway/gatewaySessionFresh.html">$gatewaySessionFresh</a><a href="reference/gateway/gatewayShouldReconnect.html">$gatewayShouldReconnect</a><a href="reference/gateway/gatewayStatus.html">$gatewayStatus</a><a href="reference/gateway/guildMatchesShard.html">$guildMatchesShard</a><a href="reference/gateway/normalizeGatewayPayload.html">$normalizeGatewayPayload</a><a href="reference/gateway/recommendedShardCount.html">$recommendedShardCount</a><a href="reference/gateway/requestChannelCounts.html">$requestChannelCounts</a><a href="reference/gateway/requestForumUnreads.html">$requestForumUnreads</a><a href="reference/gateway/requestGatewayMembers.html">$requestGatewayMembers</a><a href="reference/gateway/requestGuildCounts.html">$requestGuildCounts</a><a href="reference/gateway/restDefaults.html">$restDefaults</a><a href="reference/gateway/restRateLimits.html">$restRateLimits</a><a href="reference/gateway/shardIdForGuild.html">$shardIdForGuild</a><a href="reference/gateway/shardInfo.html">$shardInfo</a><a href="reference/gateway/subscribeThreads.html">$subscribeThreads</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Voz</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/voice/index.html">Visão geral</a>
+    <a href="reference/voice/botVoiceChannel.html">$botVoiceChannel</a><a href="reference/voice/botVoiceState.html">$botVoiceState</a><a href="reference/voice/voiceChannelOf.html">$voiceChannelOf</a><a href="reference/voice/voiceJoin.html">$voiceJoin</a><a href="reference/voice/voiceLeave.html">$voiceLeave</a><a href="reference/voice/voiceMembers.html">$voiceMembers</a><a href="reference/voice/voiceState.html">$voiceState</a><a href="reference/voice/voiceStates.html">$voiceStates</a><a href="reference/voice/voiceStatus.html">$voiceStatus</a><a href="reference/voice/voiceStop.html">$voiceStop</a><a href="reference/voice/voiceVolume.html">$voiceVolume</a>
+  </div>
+</details><details class="sidebar-function-category">
+  <summary>Música</summary>
+  <div>
+    <a class="sidebar-category-overview" href="reference/music/index.html">Visão geral</a>
+    <a href="reference/music/musicClear.html">$musicClear</a><a href="reference/music/musicFilters.html">$musicFilters</a><a href="reference/music/musicLoop.html">$musicLoop</a><a href="reference/music/musicMove.html">$musicMove</a><a href="reference/music/musicNowPlaying.html">$musicNowPlaying</a><a href="reference/music/musicPause.html">$musicPause</a><a href="reference/music/musicPlay.html">$musicPlay</a><a href="reference/music/musicQueue.html">$musicQueue</a><a href="reference/music/musicRemove.html">$musicRemove</a><a href="reference/music/musicResume.html">$musicResume</a><a href="reference/music/musicSearch.html">$musicSearch</a><a href="reference/music/musicSeek.html">$musicSeek</a><a href="reference/music/musicShuffle.html">$musicShuffle</a><a href="reference/music/musicSkip.html">$musicSkip</a><a href="reference/music/musicStop.html">$musicStop</a><a href="reference/music/musicVolume.html">$musicVolume</a>
+  </div>
+</details></div></section><section><h2>Recursos</h2><div><a href="../music.html">Música e voz</a><a href="../canvas.html">Canvas para cartões</a><a href="../images.html">Imagens e anexos por stream</a><a href="../integrations.html">Integrações e suporte da plataforma</a><a href="../observability.html">Logs, correlação e métricas</a></div></section><section><h2>Referência</h2><div><a href="../cli.html">Referência da CLI</a><a href="../testing.html">Testes e validação</a><a href="../troubleshooting.html">Problemas comuns</a><a href="../parity.html">Cobertura e compatibilidade</a><a href="../parity-matrix.html">Matriz automática de paridade</a><a href="../editor.html">Editor e diagnóstico local</a></div></section><section><h2>Histórico</h2><div><a href="../changelog.html">Changelog</a><a href="../versioning.html">Versionamento</a></div></section><section><h2>Projeto</h2><div><a href="../architecture.html">Arquitetura</a><a href="../benchmarks.html">Benchmarks locais</a><a href="../repository.html">Trabalhar no repositório</a><a href="../plan.html">Plano de implementação do Yuzuha</a><a href="../project.html">O projeto Yuzuha</a><a href="../validation.html">Validação local</a></div></section></nav>
+        </details>
+      </aside>
+      <article class="docs-content">
+<h1 id="cobertura-segura-e-exclusoes">Cobertura segura e exclusões</h1>
+<p>Contrato da v0.9.0 sobre o SDK fixado no lockfile: <strong>100,00% de cobertura segura (957/957), zero pending</strong> no inventário atual. As funções canônicas e seus aliases estão na <a href="functions.html">referência gerada</a>.</p>
+<p>A fonte de verdade é a <a href="../parity-matrix.html">matriz semântica</a>, gerada dos JSONL por área em <code>scripts/parity/</code>. Ela cobre core/builders/types e os satélites voice/sharding/sharding-redis/rest/ws/collection/util. Consulte a matriz para as contagens e a porcentagem atualizadas; este documento não as duplica.</p>
+<h2 id="areas-entregues">Áreas entregues</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Área / arquivo JSONL</th><th>Escopo seguro coberto</th><th>Base existente</th></tr></thead>
+<tbody><tr><td>pure</td><td>CDN, inviteUrl, constantes/flags/bitfields, parsing/guards, erros, helpers de instância e operações declarativas de coleção</td><td>ctx.cdn, helpers SDK e funções de arrays/texto; não é acesso JS arbitrário</td></tr><tr><td>resources</td><td>Sem entradas pendentes; operações administrativas usam guardas de dono e retornos normalizados</td><td>ctx.resources.instance/cache/self/gateway/webhooks/collectors e snapshots de shard/cluster</td></tr><tr><td>entities</td><td>Campos normalizados e operações de guild/canal/thread/membro/mensagem: discovery, transferência de dono, role hoist, grupo de DM, acks/read-state, self settings de thread, stickers em lote</td><td>Ports users/channels/threads/messages/roles/expressions; autorização e mocks compartilhados</td></tr><tr><td>events</td><td>Eventos seguros de ClientEvents com ator, contexto parcial e redação de dados sensíveis</td><td>Eventos contextuais nativos já abrangem o SDK; script-events.ts adapta os eventos seguros do SDK e seis eventos de voz</td></tr><tr><td>voice</td><td>Estados de voz, participantes e controle declarativo de áudio/música</td><td>VoiceStateTracker, ports voice/music, FluxerVoice, plugin Lavalink e filas</td></tr></tbody>
+</table></div>
+<p>As cinco áreas estão sem pendências nesta release. Para novas APIs do SDK, acrescente uma classificação explícita antes de implementar; não crie um segundo registro. Eventos de voz do pacote voice pertencem à área voice; eventos ClientEvents, inclusive estados de voz, pertencem à área events.</p>
+<h2 id="equivalencia-nao-e-coincidencia-de-nomes">Equivalência não é coincidência de nomes</h2>
+<p>Embeds usam partes tipadas (<code>$embed</code>, <code>$title</code>, <code>$fields</code>, etc.), não builders mutáveis. Payloads usam objetos validados e envio autorizado. Você lê dados expostos por recursos com <code>$prop</code>; a linha da matriz indica o recurso, a composição e as diferenças de normalização.</p>
+<p>Um método em <code>ctx.resources</code>, um nome parecido em um builtin ou um reexport em <code>yuzuha/sdk</code> <strong>não</strong> comprovam acesso por function mode. Por exemplo, coletores nativos oferecem streams e resultados completos; <code>$awaitMessage</code> retorna só o conteúdo e <code>$awaitReaction</code> só o usuário. <code>$collectMessages</code> e <code>$collectReactions</code> retornam resultados normalizados de uma janela limitada no canal atual, sem listeners arbitrários.</p>
+<h2 id="exclusoes-documentadas">Exclusões documentadas</h2>
+<p>Não implemente wrappers para: login/destroy/emit, raw ws/REST/Routes, broadcastEval/eval, construtores/iteradores, _patch/campos internos, credenciais e segredos sudo. Categorias: internal, credentials, lifecycle, eval, raw-transport e data-only. Tipos apagados e identidade de classes não representam operações de script; propriedades públicas úteis sem normalização continuam pending, em vez de serem descartadas como data-only.</p>
+<p>Não existe <code>$eval</code> de JavaScript nem reinterpretação de texto de usuário como código. Plugins JS/TS são código confiável e não alteram esta fronteira.</p>
+<h2 id="como-fechar-uma-pendencia">Como fechar uma pendência</h2>
+<p>Siga a <a href="../parity.html#adicionar-uma-funcao-e-atualizar-o-contrato">receita em PARITY.md</a>: implemente sobre ports autorizados, teste o caso normal, vazio e de erro, altere a linha existente do seu JSONL para function/equivalent e regenere os docs. Mantenha uma entrada por linha, sem reordenar áreas de outros PRs. <code>npm run check</code> permite pending, mas rejeita classificações ausentes, obsoletas ou duplicadas e funções inexistentes. A release exige <code>node scripts/parity-matrix.mjs --check --release</code> com zero pending.</p>
+<h2 id="limites-da-propria-linguagem">Limites da própria linguagem</h2>
+<p>Persistência ainda exige desenho para índices por propriedades; o SQLite já usa escritas pontuais de variáveis/casos. Upload de rede sem acumular bytes depende de suporte do SDK. Essas são evoluções de contrato próprias, não justificativas para expor transporte cru. Para operações nativas complexas, siga o <a href="../native.html">guia JS/TS</a>.</p>
+      </article>
+      <aside class="docs-toc" aria-label="Nesta página"><h2>Nesta página</h2><nav><a class="toc-level-2" href="#areas-entregues">Áreas entregues</a><a class="toc-level-2" href="#equivalencia-nao-e-coincidencia-de-nomes">Equivalência não é coincidência de nomes</a><a class="toc-level-2" href="#exclusoes-documentadas">Exclusões documentadas</a><a class="toc-level-2" href="#como-fechar-uma-pendencia">Como fechar uma pendência</a><a class="toc-level-2" href="#limites-da-propria-linguagem">Limites da própria linguagem</a></nav></aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 horyworks — v0.9.0 (<a href="https://github.com/horizzon3507/yuzuha/commit/e1b39c880ffd70dde9f247cbd4ea4a21dde34e58">e1b39c8</a>)</p>
+      <div class="footer-controls">
+        <a class="language-switch" href="../en/functions/function-gaps.html" hreflang="en" data-language-choice="en" aria-label="Read this page in English">EN</a>
+        <details class="theme-menu" data-theme-menu>
+  <summary aria-label="Selecionar tema" title="Selecionar tema">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </summary>
+  <div class="theme-options" role="menu" aria-label="Selecionar tema">
+    <button type="button" role="menuitemradio" data-theme-choice="system">Sistema</button>
+    <button type="button" role="menuitemradio" data-theme-choice="dark">Escuro</button>
+    <button type="button" role="menuitemradio" data-theme-choice="light">Claro</button>
+  </div>
+</details>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/horizzon3507/yuzuha">GitHub</a>
+        <a href="https://www.npmjs.com/package/yuzuha">npm</a>
+        <a href="https://github.com/horizzon3507/yuzuha/blob/main/LICENSE">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
